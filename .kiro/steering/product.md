@@ -6,7 +6,7 @@ inclusion: always
 
 ## What Is This
 
-Personal landing page dan portfolio site untuk **Ifan Jaya Suswanto Zalukhu** — seorang Senior C# .NET Backend Engineer, Head of Engineering di SimpliDOTS, dan AWS Community Builder di bidang AI Engineering.
+Personal landing page dan portfolio site untuk **Ifan Jaya Suswanto Zalukhu** — seorang Senior C# .NET Backend Engineer, Principal Engineer di SimpliDOTS, dan AWS Community Builder di bidang AI Engineering.
 
 **Domain:** [www.ifanzalukhu97.com](https://www.ifanzalukhu97.com)
 
