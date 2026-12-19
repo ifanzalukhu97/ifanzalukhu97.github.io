@@ -7,10 +7,13 @@ permalink: /sitemap.xml
   <url>
     <loc>{{ site.url }}/</loc>
   </url>
-  {% for slide in site.slides %}
   <url>
-    <loc>{{ site.url }}{{ slide.url }}</loc>
-    <lastmod>{{ slide.date | date_to_xmlschema }}</lastmod>
+    <loc>{{ site.url }}/talks/</loc>
+  </url>
+  {% for talk in site.talks %}
+  <url>
+    <loc>{{ site.url }}{{ talk.url }}</loc>
+    <lastmod>{{ talk.date | date_to_xmlschema }}</lastmod>
   </url>
   {% endfor %}
 </urlset>

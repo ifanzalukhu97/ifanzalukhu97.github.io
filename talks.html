@@ -1,0 +1,23 @@
+---
+layout: default
+title: Talks & Slides
+permalink: /talks/
+---
+{% assign talks = site.talks | sort: "date" | reverse %}
+{% assign years = talks | group_by_exp: "t", "t.date | date: '%Y'" %}
+<section class="band talk-detail">
+  <div class="wrap">
+    <a class="mono-meta talk-back" href="/#talks">← Home</a>
+    <p class="eyebrow">{{ talks.size }} talks &middot; conferences, meetups, campuses &amp; workshops</p>
+    <h1 class="talk-h1">Talks &amp; Slides</h1>
+    <p class="section-intro" style="margin-bottom: 48px;">Every talk I've given, newest first. Open one for the event details, links to the event page and coverage, documentation, and the full slides.</p>
+    {% for y in years %}
+    <div class="talk-year">
+      <h2 class="section-label">{{ y.name }} <span>&middot; {{ y.size }} talks</span></h2>
+      <div class="slides-grid">
+        {% for t in y.items %}{% include talk-card.html talk=t %}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

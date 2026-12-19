@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Coding 101 — Game Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1530;--glass:rgba(13,24,58,.78);--card:#13204A;--line:#24356B;--text:#F4F6FB;--body:#D5DCEE;--muted:#AAB5D3;--subtle:#8D99BC;--lime:#C8F169;--cobalt:#3D6BFF;--cobalt2:#8FAEFF;--warn:#FF9B8A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#scene{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;touch-action:none}
+.exhint{position:fixed;left:50%;top:84px;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:1px;color:#C8F169;background:rgba(11,21,48,.8);border:1px solid #24356B;border-radius:999px;padding:8px 16px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6}
+.exhint.show{opacity:1}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.sg{font-family:'Space Grotesk',Inter,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* HUD */
+.hud{position:fixed;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 32px;pointer-events:none;background:linear-gradient(180deg,rgba(11,21,48,.85),rgba(11,21,48,0))}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--lime);box-shadow:0 0 14px var(--lime);transform:rotate(45deg)}
+.chapters{display:flex;gap:6px}
+.chip{padding:5px 14px;border-radius:999px;font-size:14px;color:var(--subtle);border:1px solid transparent;transition:.35s}
+.chip.on{background:var(--lime);color:var(--bg);box-shadow:0 0 18px rgba(200,241,105,.45)}
+.chip.done{color:var(--lime);border-color:rgba(200,241,105,.35)}
+.stats{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.stats b{color:var(--lime);font-size:18px}
+.stars{display:flex;gap:3px}
+.stars span{width:7px;height:7px;border-radius:2px;background:var(--line);transition:.4s}
+.stars span.got{background:var(--lime);box-shadow:0 0 6px var(--lime)}
+
+/* Panel */
+.panel{position:fixed;z-index:5;left:40px;top:96px;bottom:104px;width:min(600px,42vw);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.4vh,30px);padding:clamp(24px,3vw,44px);border-radius:28px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.35);transition:opacity .45s ease, transform .45s ease}
+.panel.out{opacity:0;transform:translateX(-30px)}
+.panel.hide{opacity:0;transform:translateX(-60px);pointer-events:none}
+.kick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:clamp(12px,1vw,16px);letter-spacing:.14em;color:var(--lime)}
+.live{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:var(--lime);color:var(--bg);letter-spacing:.08em}
+.live i{width:9px;height:9px;border-radius:50%;background:#E5484D;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+.panel h1{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;font-size:clamp(28px,2.9vw,56px)}
+.panel h1 .hl{color:var(--lime)}
+.body{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,18px);font-size:clamp(15px,1.2vw,22px);line-height:1.45;color:var(--body)}
+.body p{margin:0}
+.lead{font-size:clamp(17px,1.4vw,26px)}
+.dim{color:var(--muted)}
+.hl{color:var(--lime)}
+.c2{color:var(--cobalt2)}
+.row{display:flex;gap:14px;align-items:baseline}
+.row .n{font-family:'JetBrains Mono',monospace;color:var(--cobalt2);min-width:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.card small{display:block;font-family:'JetBrains Mono',monospace;color:var(--cobalt2);font-size:.75em;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{padding:8px 16px;border-radius:999px;border:1px solid var(--line)}
+.pill.on{background:var(--lime);color:var(--bg);font-weight:600;border-color:var(--lime)}
+.pill.dash{border-style:dashed;color:var(--muted)}
+.code{font-family:'JetBrains Mono',monospace;font-size:.86em;line-height:1.55}
+.box{border-radius:16px;padding:14px 18px;border:1px solid var(--line)}
+.box.good{border:2px solid var(--lime);background:var(--card)}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.7em;letter-spacing:.08em}
+.btn{background:transparent;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:8px 18px;font-weight:600;transition:.2s}
+.btn:hover{background:var(--lime);color:var(--bg)}
+.reveal{display:flex;flex-wrap:wrap;gap:8px}
+.reveal span{padding:6px 12px;border-radius:999px;background:rgba(200,241,105,.12);color:var(--lime);border:1px solid rgba(200,241,105,.4);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+
+/* poll */
+.poll{display:flex;flex-direction:column;gap:10px}
+.opt{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.opt .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(200,241,105,.18);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.opt span,.opt b{position:relative}
+.opt b{font-family:'JetBrains Mono',monospace;color:var(--lime)}
+.opt:hover{border-color:var(--lime)}
+.opt em{display:block;font-style:normal;color:var(--muted);font-size:.85em}
+
+/* tasks */
+.task{display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 0;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.95em;color:var(--body)}
+.task i{width:22px;height:22px;border-radius:6px;border:2px solid var(--cobalt2);display:grid;place-items:center;font-style:normal;transition:.25s}
+.task.ok{color:var(--lime)}
+.task.ok i{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.meter{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter div{height:100%;background:var(--lime);transition:width .5s}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flip{perspective:800px;height:clamp(92px,13vh,130px);background:none;border:0;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:12px 14px;text-align:center}
+.flip .f{background:var(--card);border:1px solid var(--line);font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:1.25em;color:var(--lime)}
+.flip .f small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:.5em;color:var(--subtle);margin-top:4px}
+.flip .b{background:var(--lime);color:var(--bg);transform:rotateY(180deg);font-size:.8em;line-height:1.35}
+
+/* takeaway */
+.strike{position:relative;display:inline-block;color:var(--subtle);font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(20px,1.8vw,34px);font-weight:600}
+.strike::after{content:"";position:absolute;left:0;top:52%;height:4px;width:0;background:var(--warn);border-radius:4px;animation:draw .7s .6s forwards}
+@keyframes draw{to{width:100%}}
+.big{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,46px);line-height:1.12;color:var(--text);opacity:0;animation:rise .8s 1.3s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.late{opacity:0;animation:rise .8s 2s forwards}
+
+.nextline{margin-top:6px;display:flex;gap:12px;align-items:baseline;padding-top:14px;border-top:1px solid var(--line);font-size:clamp(13px,1vw,17px);color:var(--muted)}
+.nextline b{font-family:'JetBrains Mono',monospace;color:var(--lime);font-weight:500}
+
+/* bottom */
+.foot{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:0 32px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--subtle);pointer-events:none}
+.foot kbd{font-family:'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--muted);margin:0 2px}
+.navbtns{display:flex;gap:10px;pointer-events:auto}
+.nb{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:.2s}
+.nb:hover{border-color:var(--lime);color:var(--lime)}
+.progress{position:fixed;z-index:6;left:0;bottom:0;height:4px;background:var(--lime);box-shadow:0 0 12px var(--lime);transition:width .9s cubic-bezier(.4,0,.2,1);width:0}
+
+/* banner, toast, notes, title */
+.banner{position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);text-align:center;opacity:0;pointer-events:none;transition:.5s cubic-bezier(.2,1.4,.4,1)}
+.banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.banner small{display:block;font-family:'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--lime);font-size:16px;margin-bottom:10px}
+.banner div{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(48px,7vw,120px);letter-spacing:-.03em;text-shadow:0 0 40px rgba(200,241,105,.35)}
+.toast{position:fixed;z-index:8;right:32px;top:76px;padding:12px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--lime);font-size:14px;transform:translateX(130%);transition:.5s cubic-bezier(.2,1.3,.4,1)}
+.toast.show{transform:none}
+.toast b{color:var(--lime);font-family:'JetBrains Mono',monospace;font-weight:500;margin-right:8px}
+.notes{position:fixed;z-index:7;right:32px;bottom:84px;width:min(460px,34vw);padding:20px 22px;border-radius:20px;background:rgba(9,17,40,.94);border:1px solid var(--cobalt);font-size:15px;line-height:1.55;color:var(--body);transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s}
+.notes.show{transform:none;opacity:1}
+.notes b{display:block;font-family:'JetBrains Mono',monospace;color:var(--cobalt2);font-weight:500;font-size:12px;letter-spacing:.14em;margin-bottom:8px}
+.maphint{position:fixed;z-index:7;left:50%;top:84px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;color:var(--muted);opacity:0;transition:.3s;pointer-events:none}
+.maphint.show{opacity:1}
+.title{position:fixed;z-index:9;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;background:radial-gradient(ellipse at center,rgba(11,21,48,.35),rgba(11,21,48,.92) 70%);transition:opacity .8s;cursor:pointer}
+.title.gone{opacity:0;pointer-events:none}
+.title small{font-family:'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--lime);font-size:15px}
+.title h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(56px,9vw,150px);letter-spacing:-.04em;line-height:.95}
+.title h2 span{color:var(--lime);text-shadow:0 0 40px rgba(200,241,105,.5)}
+.title p{margin:0;color:var(--muted);font-size:18px}
+.start{margin-top:18px;font-family:'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--bg);background:var(--lime);padding:12px 28px;border-radius:999px;box-shadow:0 0 30px rgba(200,241,105,.5);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.55}}
+.keys{margin-top:8px;font-size:13px;color:var(--subtle)}
+.keys kbd{font-family:'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:0 2px;color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div class="hud">
+  <div class="brand sg"><i></i>VIBE CODING 101 <span class="mono" style="color:var(--subtle);font-weight:400;font-size:13px;letter-spacing:.12em">GAME MODE</span></div>
+  <div class="chapters mono" id="chapters"></div>
+  <div class="stats mono"><span>LEVEL <b id="lvl">01</b>/21</span><span>XP <b id="xp">0</b></span><div class="stars" id="stars"></div></div>
+</div>
+
+<section class="panel hide" id="panel"></section>
+
+<div class="foot">
+  <div><kbd>←</kbd><kbd>→</kbd> jalan &nbsp; <kbd>O</kbd> peta &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>F</kbd> fullscreen &nbsp; <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> explore 3D</div>
+  <div class="navbtns"><button class="nb" id="prev" aria-label="Slide sebelumnya">←</button><button class="nb" id="map" aria-label="Lihat peta">◎</button><button class="nb" id="next" aria-label="Slide berikutnya">→</button></div>
+</div>
+<div class="progress" id="progress"></div>
+
+<div class="banner" id="banner"><small id="bannerSmall">LEVEL UP</small><div id="bannerBig">Kenalan</div></div>
+<div class="toast" id="toast"></div>
+<aside class="notes" id="notes"></aside>
+<div class="exhint" id="exhint">EXPLORE MODE · W/S zoom · A/D putar 360° · Q/E naik-turun · drag mouse · R balik</div>
+<div class="maphint" id="maphint">Peta perjalanan · klik pulau mana pun untuk lompat ke sana · <span class="mono">O</span> untuk kembali</div>
+
+<div class="title" id="title">
+  <small>SHARING SESSION · SIMPLIDOTS</small>
+  <h2 class="sg">Vibe Coding <span>101</span></h2>
+  <p>Ifan Zalukhu · Principal Engineer, SimpliDOTS</p>
+  <div class="start">PRESS START</div>
+  <div class="keys">Klik atau tekan <kbd>Enter</kbd> · navigasi <kbd>←</kbd> <kbd>→</kbd> / clicker · <kbd>O</kbd> peta · <kbd>N</kbd> speaker notes · <kbd>WASD</kbd> explore 3D</div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="assets.js"></script>
+<script>
+(function(){
+'use strict';
+var A = window.VC_ASSETS || {};
+var CH = ['Kenalan','Konsep','Demo','Penutup'];
+
+var S = [
+ {id:'cover',ch:0,kick:'SHARING SESSION · SIMPLIDOTS',title:'Vibe Coding 101',
+  html:'<p class="lead">Bikin aplikasi cukup dengan <span class="hl">describe apa yang kamu mau</span> pakai bahasa sehari-hari, bukan nulis kode baris per baris.</p><p class="dim"><b style="color:var(--text)">Ifan Zalukhu</b> · Principal Engineer, SimpliDOTS</p>',
+  next:'Quick poll: siapa yang udah pernah vibe coding?',notes:'Buka santai, kenalan singkat. Vibe coding = bikin software cukup dengan describe apa yang kita mau pakai bahasa sehari-hari. Sesi direkam, jadi santai aja kalau ada yang ketinggalan.'},
+ {id:'poll',ch:0,kick:'QUICK POLL',title:'Siapa yang udah pernah vibe coding?',type:'poll',
+  next:'Fun fact: vibe coding lagi di mana-mana',notes:'Kasih jeda sekitar 20 detik, minta jawab di chat. Klik opsi untuk nambah suara sesuai jawaban di chat. Catat 2–3 alasan, nanti di-callback di key takeaway.'},
+ {id:'funfact',ch:0,kick:'FUN FACT',title:'Vibe coding udah bukan sekadar tren.',
+  html:'<div class="row"><span class="n">01</span><p>Micro apps lagi naik: non-developer bikin app buat kebutuhannya sendiri, bukan beli. <span class="tag dim">TECHCRUNCH</span></p></div><div class="row"><span class="n">02</span><p>Vibe coding mulai jadi skill, bahkan job, yang beneran dicari. <span class="tag dim">BUSINESS INSIDER</span></p></div><div class="row"><span class="n">03</span><p>Tech event sekarang juga ngajak <span class="hl"><b>builders</b></span>: PM, designer, consultant yang punya masalah nyata.</p></div>',
+  next:'Rundown: yang bakal kita obrolin',notes:'Micro apps lagi naik. Vibe coding juga udah jadi skill yang dicari. Tech event sekarang ngundang builders juga, bukan cuma engineer.'},
+ {id:'rundown',ch:0,kick:'RUNDOWN',title:'Yang bakal kita obrolin',
+  html:'<div class="row"><span class="n">01</span><p>Vibe coding itu apa sih</p></div><div class="row"><span class="n">02</span><p>Cara ngasih arahan yang jelas ke AI</p></div><div class="row"><span class="n">03</span><p>Cara kerja AI &amp; project memory</p></div><div class="row"><span class="n hl">04</span><p class="hl"><b>Demo live di Kiro IDE</b></p></div><div class="card"><span class="hl"><b>It’s okay</b></span> kalau belum langsung paham semua, apalagi yang non-engineer. Minimal pulang bawa konsepnya dan tahu teknologi ini ada.</div>',
+  next:'Dulu: jarak ide ke aplikasi itu jauh',notes:'Rundown tanpa menit, biar fleksibel. Tekankan: it’s okay kalau belum langsung paham semua.'},
+ {id:'dulu',ch:1,kick:'DULU',title:'Dulu, jarak ide ke aplikasi itu jauh.',
+  html:'<p class="dim">Apalagi kalau nggak bisa coding. Punya blueprint, tapi harus merangkap semuanya:</p><div class="grid2"><div class="card"><b>Arsitek</b><small>desain &amp; UX</small></div><div class="card"><b>Tukang</b><small>coding</small></div><div class="card"><b>Ahli listrik</b><small>database &amp; integrasi</small></div><div class="card"><b>Kontraktor</b><small>deploy</small></div></div><p class="hl"><b>Ujungnya: banyak ide cuma berhenti di kepala.</b></p>',
+  next:'Sekarang: describe, AI yang build',notes:'Analogi rumah: punya blueprint, tapi harus merangkap arsitek, tukang, ahli listrik, dan kontraktor. Hasilnya banyak ide berhenti di kepala.'},
+ {id:'sekarang',ch:1,kick:'SEKARANG',title:'Describe what you want, AI yang build.',
+  html:'<p class="dim">Itu vibe coding: ngarahin AI pakai bahasa sehari-hari, lalu cek dan perbaiki hasilnya bareng-bareng.</p><div class="row"><span class="tag" style="color:var(--warn)">BUKAN</span><p>sekali prompt langsung jadi</p></div><div class="row"><span class="tag" style="color:var(--warn)">BUKAN</span><p>“AI pasti benar”</p></div><div class="row"><span class="tag hl">TETAP</span><p>kamu yang pegang arah, keputusan, dan kualitas</p></div>',
+  next:'Tools-nya banyak, konsepnya sama',notes:'Sekarang jaraknya jauh lebih pendek. Tapi bukan sekali prompt langsung jadi, dan AI nggak selalu benar.'},
+ {id:'tools',ch:1,kick:'TOOLS',title:'Tools-nya banyak, konsepnya sama.',
+  html:'<div class="pills"><span class="pill on">Kiro IDE · demo hari ini</span><span class="pill">Claude Code</span><span class="pill">Antigravity</span><span class="pill">Google AI Studio</span><span class="pill dash">+ masih banyak lagi</span></div><p><span class="hl">—</span> Yang penting paham konsepnya, tool bisa ganti kapan aja</p><p><span class="hl">—</span> Kebanyakan berbayar, tapi free tier-nya cukup buat latihan</p>',
+  next:'Demo: buka workspace di Kiro',notes:'Hari ini demo pakai Kiro IDE. Banyak tools lain yang nggak kalah menarik. Cek lagi detail free tier masing-masing sebelum sesi.'},
+ {id:'workspace',ch:2,live:1,kick:'KIRO GETTING STARTED',title:'Workspace = folder yang “ingat” konteks.',
+  html:'<p><span class="hl">—</span> Konteks, file, dan instruksi ngumpul di satu tempat</p><p><span class="hl">—</span> Chat baru langsung nyambung, nggak perlu jelasin ulang</p><p><span class="hl">—</span> Tiap project terpisah, konteksnya nggak kecampur</p><div class="card"><span class="tag c2">CONTOH HARI INI</span><br>Workspace <span class="hl"><b>Net Worth Tracker</b></span>: app buat catat saldo bulanan di bank, investasi, dan tabungan.</div>',
+  next:'requirements.md: kontrak kita sama AI',notes:'Mulai demo: Kiro getting started, buka workspace Net Worth Tracker.'},
+ {id:'requirements',ch:2,live:1,kick:'REQUIREMENTS',title:'<span class="hl mono">requirements.md</span> = kontrak bareng.',
+  html:'<p><span class="hl">—</span> Satu sumber kebenaran: apa yang mau dibuat &amp; kenapa</p><p><span class="hl">—</span> Kamu ↔ AI, kamu ↔ tim, tim ↔ AI-nya tim: semua baca file yang sama</p><p><span class="hl">—</span> Ada yang nyebut PRD, spec, plan. Bebas, yang penting sepakat</p>',
+  next:'Prompt = brief, bukan tebak-tebakan',notes:'requirements.md = kontrak/alignment antara kita dan AI, dan nanti antara kita dan tim.'},
+ {id:'brief',ch:2,kick:'PROMPT = BRIEF',title:'AI nggak tahu yang nggak kamu ceritain.',
+  html:'<p class="dim">“Bikinin app keuangan yang bagus” = “terserah”, versi AI.</p><div class="grid2"><div class="card"><b class="hl">User</b><small>siapa yang pakai?</small></div><div class="card"><b class="hl">Masalah</b><small>apa yang ribet?</small></div><div class="card"><b class="hl">Tujuan</b><small>hasil yang dicari?</small></div><div class="card"><b class="hl">Batasan</b><small>apa yang nggak boleh?</small></div><div class="card"><b class="hl">Fitur awal</b><small>versi terkecil?</small></div><div class="card"><b class="hl">Cara cek</b><small>kapan dibilang oke?</small></div></div>',
+  next:'Bedah prompt: Net Worth Tracker',notes:'AI nggak tahu apa yang nggak kita ceritain. Lengkap ≠ panjang. Cukup yang relevan.'},
+ {id:'bedah',ch:2,kick:'BEDAH PROMPT',title:'Net Worth Tracker: kabur vs siap dibangun.',type:'quiz',
+  html:'<div class="box"><span class="tag" style="color:var(--warn)">TERLALU UMUM</span><p class="code">Buatin aplikasi buat catat keuangan.</p></div><div class="box good"><span class="tag hl">LEBIH SIAP</span><p class="code">Buat web app sederhana buat <span class="hl">aku sendiri</span> nyatat saldo <span class="c2">tiap bulan</span> di tiap bank, investasi, dan tabungan. Tampilkan <span class="c2">total net worth dalam IDR</span> dan grafik naik-turunnya. Simpan data di browser aja. <span class="hl">Pakai data contoh.</span></p></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="btn" data-quiz>Kuis: masih kurang apa?</button><div class="reveal" id="hints"></div></div>',
+  next:'Demo: AI jadi Product Manager',notes:'Tanya peserta: masih kurang apa? Klik tombol kuis untuk buka petunjuk satu per satu. Ingatkan: pakai data contoh, jangan saldo asli.'},
+ {id:'pm',ch:2,live:1,kick:'CHAT #1 · PM',title:'AI jadi Product Manager, kamu jadi customer.',
+  html:'<div class="row"><span class="n">1</span><p>Kamu tulis overview di requirements.md</p></div><div class="row"><span class="n">2</span><p>PM baca: udah lengkap belum? Kalau belum, dia nanya dulu</p></div><div class="row"><span class="n">3</span><p>Hasil diskusi ditulis balik ke requirements.md</p></div><div class="card"><span class="tag hl">KENAPA PERSONA?</span><br>Ngasih AI sudut pandang &amp; standar kerja. PM fokus ke “apa &amp; kenapa”, bukan langsung ngoding.</div>',
+  next:'Demo: session baru, persona Developer',notes:'Buka chat di Kiro, set persona Product Manager. Kita jadi customer yang nggak terlalu teknis.'},
+ {id:'dev',ch:2,live:1,kick:'CHAT #2 · DEV',title:'Session baru, persona baru: Developer.',
+  html:'<div class="row"><span class="n">1</span><p>Dev baca requirements.md: udah paham semua?</p></div><div class="row"><span class="n">2</span><p>Yang belum jelas, dia tanya ke kamu</p></div><div class="row"><span class="n">3</span><p>Jawabannya dicatat lagi ke requirements.md</p></div><p class="dim">Session terpisah = peran nggak campur aduk. Semua tetap sync lewat file yang sama.</p>',
+  next:'Model LLM: pilih “otak” yang pas',notes:'New chat session, persona Developer. Session terpisah = peran nggak campur aduk.'},
+ {id:'model',ch:2,kick:'MODEL LLM',title:'Model = “otak”-nya. Pilih yang pas.',
+  html:'<p class="dim">Ibarat perpustakaan raksasa yang jago nebak kata berikutnya. Makin besar, makin pintar, tapi makin lambat &amp; mahal.</p><div class="card" style="display:flex;justify-content:space-between;gap:12px"><b>Admin RS</b><span class="tag c2">LITE · CEPAT, MURAH</span></div><div class="card" style="display:flex;justify-content:space-between;gap:12px;border:2px solid var(--lime)"><b>Dokter spesialis</b><span class="tag hl">PRO/MAX · PINTAR, MAHAL</span></div><p>Dokter bisa jadi admin? Bisa, tapi nggak efektif.</p><p class="tag dim">DI DEMO: KIRO MODE AUTO</p>',
+  next:'Demo: breakdown ke tasks.md',notes:'Di demo pakai mode Auto. Analogi RS: admin = model lite, dokter spesialis = Pro/Max.'},
+ {id:'tasks',ch:2,live:1,kick:'TASKS',title:'Pecah jadi <span class="hl mono">tasks.md</span>, centang satu-satu.',type:'tasks',
+  next:'Tambah agent lain & iterasi',notes:'Minta Dev breakdown task ke tasks.md. Klik item untuk centang. Orang atau agent lain bisa cek progress.'},
+ {id:'agents',ch:2,kick:'ITERASI',title:'Butuh lebih? Tambah agent lain.',
+  html:'<div class="pills"><span class="pill">Developer</span><span class="pill">Code Reviewer</span><span class="pill">QA</span><span class="pill dash">+ sesuai kebutuhan</span></div><div class="row"><span class="n">1</span><p>Dev selesai ngerjain</p></div><div class="row"><span class="n">2</span><p>Reviewer / QA ngecek</p></div><div class="row"><span class="n">3</span><p>Kamu (customer) coba &amp; kasih feedback</p></div><div class="row"><span class="n hl">↺</span><p class="hl">Ulangi sampai cukup oke</p></div>',
+  next:'Tips: jadikan AI partner, bukan cuma pekerja',notes:'Bisa tambah agent lain: Code Reviewer, QA. Dev selesai, reviewer cek, kita kasih feedback, ulang.'},
+ {id:'tips',ch:3,kick:'TIPS',title:'Jangan cuma nyuruh. Ajak diskusi.',
+  html:'<p><span class="hl">—</span> Partner diskusi, sekaligus mentor</p><p><span class="hl">—</span> Nggak ngerti yang dia kerjain? Minta jelasin pakai bahasa simpel</p><p><span class="hl">—</span> Mau nanya berapa kali pun, sekonyol apa pun, dia nggak bakal bete</p><div class="card code hl">“Jelasin dong yang barusan kamu kerjain, anggap aku orang awam.”</div>',
+  next:'Istilah yang bakal sering kamu dengar',notes:'Jadikan AI partner diskusi sekaligus mentor.'},
+ {id:'istilah',ch:3,kick:'ISTILAH',title:'Istilah yang bakal sering muncul',type:'flip',
+  next:'Terus, mulai dari mana?',notes:'Klik tiap kartu untuk membalik dan baca definisinya. Agentic AI, Token, Skills, MCP.'},
+ {id:'mulai',ch:3,kick:'MULAI DARI MANA?',title:'Mulai dari pain point, bukan dari teknologi.',
+  html:'<div class="row"><span class="n">01</span><p>Siapa yang dibantu?</p></div><div class="row"><span class="n">02</span><p>Masalah spesifiknya apa?</p></div><div class="row"><span class="n">03</span><p>Versi terkecil yang bisa didemoin?</p></div><div class="row"><span class="n">04</span><p>Gimana tahu ini beneran membantu?</p></div><p class="dim">Cari proses yang bikin orang nunggu, input ulang, atau kehilangan konteks.</p>',
+  next:'Key takeaway',notes:'Jangan mulai dari app apa yang keren. Mulai dari proses yang bikin orang nunggu atau input ulang.'},
+ {id:'takeaway',ch:3,kick:'KEY TAKEAWAY',title:'',type:'takeaway',
+  next:'Next action buat kamu',notes:'Callback ke poll di awal: alasan aku nggak bisa coding. Sekarang kalimatnya diganti.'},
+ {id:'cta',ch:3,kick:'NEXT ACTION',title:'Habis ini, coba ini:',type:'cta',
+  html:'<div class="row"><span class="n hl">01</span><p>Pilih satu pain point yang kamu paham banget</p></div><div class="row"><span class="n hl">02</span><p>Tulis <span class="hl mono">requirements.md</span> versi kamu</p></div><div class="row"><span class="n hl">03</span><p>Build versi terkecil, minta teman nyobain</p></div><p class="sg" style="font-size:1.4em;font-weight:700;color:var(--text)">Terima kasih! Q&amp;A yuk.</p><p class="dim">[LINK: template requirements.md · rekaman · info challenge]</p>',
+  next:'Q&A',notes:'Next action: pilih satu pain point, tulis requirements.md, build versi terkecil. Lanjut Q&A.'}
+];
+var N = S.length;
+
+/* ---------- state ---------- */
+var cur = -1, started = false, overview = false, notesOn = false;
+var visited = {}, xp = 0, chapterSeen = {};
+var poll = [0,0,0], tasks = [true,true,false,false], hintIdx = 0;
+var HINTS = ['Mata uang & kurs','Jenis aset','Naik-turun per aset','Data disimpan di mana'];
+
+/* ---------- HUD ---------- */
+var chapEl = document.getElementById('chapters');
+CH.forEach(function(c){ var s=document.createElement('span'); s.className='chip'; s.textContent=c; chapEl.appendChild(s); });
+var starsEl = document.getElementById('stars');
+for (var i=0;i<N;i++){ starsEl.appendChild(document.createElement('span')); }
+var panel = document.getElementById('panel');
+
+function pad(n){ return (n<10?'0':'')+n; }
+
+function bodyFor(s){
+  if (s.type==='poll'){
+    var opts=[['Udah, dan masih lanjut','Pakai buat apa aja?'],['Belum pernah','Apa yang bikin belum mulai?'],['Pernah coba, terus berhenti','Kenapa nggak lanjut?']];
+    var tot = poll[0]+poll[1]+poll[2] || 1;
+    return '<div class="poll">'+opts.map(function(o,k){return '<button class="opt" data-vote="'+k+'"><i class="bar" style="width:'+(poll[k]/tot*100)+'%"></i><span>'+o[0]+'<em>'+o[1]+'</em></span><b>'+poll[k]+'</b></button>';}).join('')+'</div><p class="hl">Jawab di chat aja, bebas. Klik opsi buat nambah suara.</p>';
+  }
+  if (s.type==='tasks'){
+    var labels=['Setup halaman & penyimpanan','Master data aset','Input saldo bulanan','Dashboard & grafik net worth'];
+    var done=tasks.filter(Boolean).length;
+    return '<div class="card" style="display:flex;flex-direction:column;gap:4px">'+labels.map(function(l,k){return '<button class="task'+(tasks[k]?' ok':'')+'" data-task="'+k+'"><i>'+(tasks[k]?'✓':'')+'</i>'+l+'</button>';}).join('')+'<div class="meter" style="margin-top:8px"><div style="width:'+(done/4*100)+'%"></div></div><span class="tag dim">'+done+'/4 SELESAI</span></div><p><span class="hl">—</span> Kelihatan udah sampai mana, dan orang atau agent lain bisa ikut cek</p><p><span class="hl">—</span> Flow-nya mirip kerja manual, bedanya dibantu AI</p>';
+  }
+  if (s.type==='flip'){
+    var t=[['Skills','resep kerja','Resep kerja yang bisa dipanggil ulang, biar nggak nulis prompt panjang yang sama terus.'],['MCP','konektor','Konektor biar AI bisa ambil konteks dari luar: email, kalender, drive, dll.'],['Agentic AI','bisa action','AI yang nggak cuma ngobrol, tapi bisa action: buka file, jalanin command, browsing.'],['Token','bensin AI','Tiap baca & nulis makan token, kuotanya bisa habis.']];
+    return '<div class="flips">'+t.map(function(x){return '<button class="flip"><div class="in"><div class="f"><div>'+x[0]+'<small>klik buat buka · '+x[1]+'</small></div></div><div class="b">'+x[2]+'</div></div></button>';}).join('')+'</div>';
+  }
+  if (s.type==='takeaway'){
+    return '<span class="strike">“…tapi aku nggak bisa coding.”</span><div class="big">“…dan aku tahu masalah apa yang mau aku selesaikan.”</div><div class="late" style="display:flex;flex-direction:column;gap:6px"><p>You don’t have to be a developer to start building.</p><p class="hl">But you still need to know what you’re building — and why.</p></div>';
+  }
+  return s.html || '';
+}
+
+function renderPanel(){
+  var s=S[cur];
+  var kick = (s.live?'<span class="live"><i></i>LIVE DEMO</span>':'')+'<span>'+s.kick+'</span>';
+  panel.innerHTML = '<div class="kick mono">'+kick+'</div>'+(s.title?'<h1>'+s.title+'</h1>':'')+'<div class="body">'+bodyFor(s)+'</div><div class="nextline"><b>NEXT →</b><span>'+s.next+'</span></div>';
+}
+
+function updateHud(){
+  var s=S[cur];
+  document.getElementById('lvl').textContent=pad(cur+1);
+  Array.prototype.forEach.call(chapEl.children,function(el,k){ el.className='chip'+(k===s.ch?' on':(chapterSeen[k]&&k<s.ch?' done':'')); });
+  Array.prototype.forEach.call(starsEl.children,function(el,k){ el.className=visited[k]?'got':''; });
+  document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
+  var nt=document.getElementById('notes'); nt.innerHTML='<b>SPEAKER NOTES · '+pad(cur+1)+'</b>'+s.notes;
+}
+
+function countXP(to){
+  var el=document.getElementById('xp'), from=+el.textContent, t0=performance.now();
+  (function step(t){ var k=Math.min(1,(t-t0)/700); el.textContent=Math.round(from+(to-from)*k); if(k<1) requestAnimationFrame(step); })(t0);
+}
+var toastT;
+function toast(html){ var t=document.getElementById('toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('show');},2600); }
+var bannerT;
+function banner(small,big){ var b=document.getElementById('banner'); document.getElementById('bannerSmall').textContent=small; document.getElementById('bannerBig').textContent=big; b.classList.add('show'); clearTimeout(bannerT); bannerT=setTimeout(function(){b.classList.remove('show');},1700); }
+
+panel.addEventListener('click',function(e){
+  var v=e.target.closest('[data-vote]'); if(v){ poll[+v.dataset.vote]++; renderPanel(); return; }
+  var tk=e.target.closest('[data-task]'); if(tk){ var k=+tk.dataset.task; tasks[k]=!tasks[k]; renderPanel(); if(tasks.every(Boolean)) toast('<b>+50 XP</b>Semua task beres!'); return; }
+  var f=e.target.closest('.flip'); if(f){ f.classList.toggle('on'); return; }
+  if(e.target.closest('[data-quiz]')){ if(hintIdx<HINTS.length){ var h=document.getElementById('hints'); var sp=document.createElement('span'); sp.textContent=HINTS[hintIdx++]; h.appendChild(sp);} return; }
+});
+
+/* ---------- 3D ---------- */
+var canvas=document.getElementById('scene');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+var scene=new THREE.Scene();
+var BG=0x0B1530;
+scene.background=new THREE.Color(BG);
+scene.fog=new THREE.Fog(BG,46,170);
+var camera=new THREE.PerspectiveCamera(45,1,0.1,600);
+
+scene.add(new THREE.AmbientLight(0x8FAEFF,0.55));
+var sun=new THREE.DirectionalLight(0xffffff,0.85); sun.position.set(30,60,40); scene.add(sun);
+
+// layout: snake board, 6 per row
+var POS=[], COLS=6, DX=19, DZ=24;
+for (var i=0;i<N;i++){
+  var r=Math.floor(i/COLS), c=i%COLS; if(r%2) c=COLS-1-c;
+  POS.push(new THREE.Vector3(c*DX, Math.sin(i*1.3)*1.6, -r*DZ));
+}
+var CEN=new THREE.Vector3((COLS-1)*DX/2,0,-1.5*DZ);
+
+// edge-fade alpha map
+function edgeAlpha(){
+  var w=256,h=144,cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+  var ctx=cv.getContext('2d'), im=ctx.createImageData(w,h);
+  for(var y=0;y<h;y++) for(var x=0;x<w;x++){
+    var e=Math.min(x/(w*0.08),(w-1-x)/(w*0.08),y/(h*0.1),(h-1-y)/(h*0.1),1); e=e*e*(3-2*e);
+    var v=Math.round(e*255), k=(y*w+x)*4; im.data[k]=im.data[k+1]=im.data[k+2]=v; im.data[k+3]=255;
+  }
+  ctx.putImageData(im,0,0); return new THREE.CanvasTexture(cv);
+}
+var ALPHA=edgeAlpha();
+var GLOW=(function(){ var cv=document.createElement('canvas'); cv.width=cv.height=256; var c=cv.getContext('2d');
+  var gr=c.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,'rgba(61,107,255,0.55)'); gr.addColorStop(0.45,'rgba(61,107,255,0.18)'); gr.addColorStop(1,'rgba(61,107,255,0)');
+  c.fillStyle=gr; c.fillRect(0,0,256,256); return new THREE.CanvasTexture(cv); })();
+var loader=new THREE.TextureLoader();
+var CHCOL=[0xC8F169,0x8FAEFF,0x3D6BFF,0xC8F169];
+
+var stations=[], pickables=[];
+S.forEach(function(s,i){
+  var g=new THREE.Group(); g.position.copy(POS[i]); scene.add(g);
+  // billboard
+  var isShot = s.id==='funfact';
+  var bw=isShot?10:9.6, bh=isShot?5.37:5.4;
+  var face=new THREE.Group(); g.add(face);
+  var mat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:isShot,alphaTest:isShot?0:0.02});
+  if(A[s.id]){ loader.load(A[s.id],function(t){ t.encoding=THREE.sRGBEncoding; t.anisotropy=4; mat.map=t; mat.needsUpdate=true; }); }
+  var bb=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),mat); bb.renderOrder=2; face.add(bb);
+  if(isShot){ var fr=new THREE.Mesh(new THREE.PlaneGeometry(bw+0.25,bh+0.25),new THREE.MeshBasicMaterial({color:0x3D6BFF})); fr.position.z=-0.02; face.add(fr); }
+  else { var gl=new THREE.Mesh(new THREE.PlaneGeometry(bw*1.15,bh*1.25),new THREE.MeshBasicMaterial({map:GLOW,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending})); gl.position.z=-0.4; gl.renderOrder=1; face.add(gl); }
+  // platform
+  var plat=new THREE.Mesh(new THREE.CylinderGeometry(2.4,1.9,0.6,48),new THREE.MeshStandardMaterial({color:0x13204A,metalness:0.25,roughness:0.55}));
+  plat.position.set(0,-5.6,-4); g.add(plat);
+  var top=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,0.05,48),new THREE.MeshStandardMaterial({color:0x1A2A5C,metalness:0.2,roughness:0.4}));
+  top.position.set(0,-5.28,-4); g.add(top);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(2.45,0.06,8,96),new THREE.MeshBasicMaterial({color:0x24356B}));
+  ring.rotation.x=Math.PI/2; ring.position.set(0,-5.27,-4); g.add(ring);
+  var under=new THREE.Mesh(new THREE.ConeGeometry(1.9,2.0,6),new THREE.MeshStandardMaterial({color:0x101C42,roughness:0.9,flatShading:true}));
+  under.rotation.x=Math.PI; under.position.set(0,-6.9,-4); g.add(under);
+  // number sprite (for map)
+  var cv=document.createElement('canvas'); cv.width=256; cv.height=128; var cx=cv.getContext('2d');
+  cx.fillStyle='rgba(11,21,48,0.85)'; cx.beginPath(); if(cx.roundRect){cx.roundRect(8,8,240,112,56);}else{cx.rect(8,8,240,112);} cx.fill();
+  cx.strokeStyle='#C8F169'; cx.lineWidth=5; cx.stroke();
+  cx.fillStyle='#C8F169'; cx.font='bold 64px monospace'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(pad(i+1),128,68);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,opacity:0,depthTest:false}));
+  sp.scale.set(4,2,1); sp.position.set(0,4.4,0); g.add(sp);
+  bb.userData.idx=i; plat.userData.idx=i; pickables.push(bb,plat);
+  stations.push({g:g,bb:face,mat:mat,ring:ring,sprite:sp,phase:Math.random()*6});
+});
+
+// path
+var curvePts=POS.map(function(p){return new THREE.Vector3(p.x,p.y-5.2,p.z-4);});
+var curve=new THREE.CatmullRomCurve3(curvePts,false,'catmullrom',0.4);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,600,0.09,6,false),new THREE.MeshBasicMaterial({color:0x3D6BFF,transparent:true,opacity:0.55})));
+var FLOW=180, flowGeo=new THREE.BufferGeometry(), flowArr=new Float32Array(FLOW*3), flowT=[];
+for(i=0;i<FLOW;i++) flowT.push(Math.random());
+flowGeo.setAttribute('position',new THREE.BufferAttribute(flowArr,3));
+scene.add(new THREE.Points(flowGeo,new THREE.PointsMaterial({color:0xC8F169,size:0.28,transparent:true,opacity:0.9})));
+
+// stars
+var SG=new THREE.BufferGeometry(), sa=new Float32Array(2400*3);
+for(i=0;i<2400;i++){ var v=new THREE.Vector3().randomDirection ? new THREE.Vector3().randomDirection() : new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize(); v.multiplyScalar(180+Math.random()*120).add(CEN); sa[i*3]=v.x; sa[i*3+1]=v.y; sa[i*3+2]=v.z; }
+SG.setAttribute('position',new THREE.BufferAttribute(sa,3));
+scene.add(new THREE.Points(SG,new THREE.PointsMaterial({color:0x8FAEFF,size:0.9,transparent:true,opacity:0.7,fog:false})));
+
+// floating cubes
+var cubes=[], CC=[0xC8F169,0x3D6BFF,0x8FAEFF];
+for(i=0;i<110;i++){
+  var sz=0.25+Math.random()*0.6;
+  var m=new THREE.Mesh(new THREE.BoxGeometry(sz,sz,sz),new THREE.MeshStandardMaterial({color:CC[i%3],emissive:CC[i%3],emissiveIntensity:0.35,roughness:0.35,metalness:0.1}));
+  m.position.set(-20+Math.random()*(COLS*DX+30),-9+Math.random()*22,-4*DZ+Math.random()*(4*DZ+20));
+  m.userData={by:m.position.y,s:Math.random()*6,r:0.2+Math.random()*0.6};
+  scene.add(m); cubes.push(m);
+}
+
+// player orb
+var orb=new THREE.Group(); scene.add(orb);
+orb.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,1),new THREE.MeshStandardMaterial({color:0xC8F169,emissive:0xC8F169,emissiveIntensity:0.9,flatShading:true})));
+var halo=new THREE.Mesh(new THREE.SphereGeometry(0.85,24,16),new THREE.MeshBasicMaterial({color:0xC8F169,transparent:true,opacity:0.06}));
+orb.add(halo);
+var orbLight=new THREE.PointLight(0xC8F169,1.6,24); orb.add(orbLight);
+var orbT=0, orbFrom=0, orbTo=0, orbK=1;
+
+// confetti
+var confetti=[];
+function burst(p){
+  for(var k=0;k<160;k++){
+    var c=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.22,0.06),new THREE.MeshBasicMaterial({color:CC[k%3],transparent:true}));
+    c.position.copy(p); c.userData={v:new THREE.Vector3((Math.random()-0.5)*0.5,0.35+Math.random()*0.45,(Math.random()-0.5)*0.5),life:1,spin:new THREE.Vector3(Math.random(),Math.random(),Math.random())};
+    scene.add(c); confetti.push(c);
+  }
+}
+
+/* ---------- camera ---------- */
+var camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
+var fromPos=new THREE.Vector3(), fromLook=new THREE.Vector3(), toPos=new THREE.Vector3(), toLook=new THREE.Vector3(), camK=1, camDur=1.5;
+function stationView(i){
+  var aspect=window.innerWidth/window.innerHeight;
+  var dist=13.5/Math.min(1.25,Math.max(0.8,aspect/1.6));
+  var shift=-4.6*Math.min(1.2,aspect/1.78);
+  var p=POS[i];
+  return {pos:new THREE.Vector3(p.x+shift,p.y+0.6,p.z+dist), look:new THREE.Vector3(p.x+shift,p.y+0.3,p.z)};
+}
+function mapView(){ return {pos:new THREE.Vector3(CEN.x,66,CEN.z+104), look:new THREE.Vector3(CEN.x,-6,CEN.z-4)}; }
+function flyTo(v,dur){ fromPos.copy(camPos); fromLook.copy(camLook); toPos.copy(v.pos); toLook.copy(v.look); camK=0; camDur=dur||1.5; }
+var EX={on:false,k:0,yaw:0,pitch:0.08,zoom:0}, held={};
+function exploreView(i){
+  var p=POS[i], r=Math.max(5,(stationView(i).pos.z-p.z)*0.85+EX.zoom);
+  var cy=Math.cos(EX.pitch);
+  return {pos:new THREE.Vector3(p.x+Math.sin(EX.yaw)*cy*r, p.y+Math.sin(EX.pitch)*r, p.z+Math.cos(EX.yaw)*cy*r), look:new THREE.Vector3(p.x,p.y-0.2,p.z)};
+}
+function setExplore(on){
+  if(!started||overview||on===EX.on) return;
+  EX.on=on;
+  if(!on){ EX.yaw=Math.atan2(Math.sin(EX.yaw),Math.cos(EX.yaw)); }
+  document.getElementById('exhint').classList.toggle('show',on);
+  if(on){ panel.classList.add('hide'); }
+  else { panel.classList.remove('hide'); }
+}
+function resetExplore(){ EX.on=false; EX.k=0; EX.yaw=0; EX.pitch=0.08; EX.zoom=0; document.getElementById('exhint').classList.remove('show');  }
+function ease(t){ return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+
+/* ---------- navigation ---------- */
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur && !overview) return;
+  var prev=cur; cur=i;
+  if(EX.on||EX.k>0){ resetExplore(); }
+  if(overview) setOverview(false,true);
+  flyTo(stationView(i), prev<0?2.4:(Math.abs(i-prev)>1?2:1.5));
+  orbFrom=orbT; orbTo=i/(N-1); orbK=0;
+  panel.classList.add('out');
+  setTimeout(function(){ renderPanel(); panel.classList.remove('out','hide'); }, prev<0?900:420);
+  var s=S[i];
+  if(!visited[i]){ visited[i]=1; xp+=100; countXP(xp); }
+  if(!chapterSeen[s.ch]){ chapterSeen[s.ch]=1; setTimeout(function(){ banner('LEVEL '+(s.ch+1)+' / 4', CH[s.ch]); }, 500); if(s.ch>0) setTimeout(function(){ toast('<b>ZONA BARU</b>Masuk bab '+CH[s.ch]); }, 1700); }
+  if(s.live) setTimeout(function(){ toast('<b>● LIVE</b>Saatnya pindah ke Kiro'); }, 1200);
+  if(i===N-1){ setTimeout(function(){ burst(POS[i].clone().add(new THREE.Vector3(0,-2.5,0))); banner('GAME COMPLETE', 'Terima kasih!'); }, 1500); }
+  updateHud();
+}
+function setOverview(on,silent){
+  overview=on;
+  document.getElementById('maphint').classList.toggle('show',on);
+  if(on){ if(EX.on||EX.k>0){ camPos.copy(camera.position); resetExplore(); } panel.classList.add('hide'); flyTo(mapView(),1.8); }
+  else if(!silent){ panel.classList.remove('hide'); flyTo(stationView(cur),1.6); }
+}
+function start(){
+  if(started) return; started=true;
+  document.getElementById('title').classList.add('gone');
+  go(0);
+}
+
+document.getElementById('title').addEventListener('click',start);
+document.getElementById('next').addEventListener('click',function(){ started?go(cur+1):start(); });
+document.getElementById('prev').addEventListener('click',function(){ if(started) go(cur-1); });
+document.getElementById('map').addEventListener('click',function(){ if(started) setOverview(!overview); });
+
+var EXK={w:1,a:1,s:1,d:1,q:1,e:1};
+window.addEventListener('keyup',function(e){ held[e.key.toLowerCase()]=false; });
+window.addEventListener('blur',function(){ held={}; });
+window.addEventListener('keydown',function(e){
+  var k=e.key, lk=k.toLowerCase();
+  if(started && !overview && EXK[lk] && !e.metaKey && !e.ctrlKey){ held[lk]=true; setExplore(true); e.preventDefault(); return; }
+  if(started && lk==='r' && EX.on){ setExplore(false); return; }
+  if(started && k==='Escape' && EX.on){ setExplore(false); return; }
+  if(!started){ if(k==='Enter'||k===' '||k==='ArrowRight'||k==='PageDown'){ e.preventDefault(); start(); } return; }
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){ e.preventDefault(); if(overview) setOverview(false); else go(cur+1); }
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); go(cur-1); }
+  else if(k==='Home'){ go(0); } else if(k==='End'){ go(N-1); }
+  else if(k==='o'||k==='O'||k==='Escape'&&overview){ setOverview(!overview); }
+  else if(k==='n'||k==='N'){ notesOn=!notesOn; document.getElementById('notes').classList.toggle('show',notesOn); }
+  else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+});
+
+var ray=new THREE.Raycaster(), mouse=new THREE.Vector2();
+var drag=null, dragMoved=false;
+canvas.addEventListener('pointerdown',function(e){ if(!started||overview) return; drag={x:e.clientX,y:e.clientY}; dragMoved=false; });
+window.addEventListener('pointermove',function(e){
+  if(!drag) return; var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!dragMoved && Math.abs(dx)+Math.abs(dy)<6) return;
+  dragMoved=true; setExplore(true);
+  EX.yaw-=dx*0.006; EX.pitch=Math.max(-0.35,Math.min(0.95,EX.pitch+dy*0.004));
+  drag.x=e.clientX; drag.y=e.clientY;
+});
+window.addEventListener('pointerup',function(){ drag=null; });
+canvas.addEventListener('wheel',function(e){ if(!started||overview) return; e.preventDefault(); setExplore(true); EX.zoom=Math.max(-6,Math.min(14,EX.zoom+e.deltaY*0.01)); },{passive:false});
+canvas.addEventListener('click',function(e){
+  if(!started) return;
+  if(dragMoved){ dragMoved=false; return; }
+  if(EX.on) return;
+  mouse.x=e.clientX/window.innerWidth*2-1; mouse.y=-(e.clientY/window.innerHeight)*2+1;
+  ray.setFromCamera(mouse,camera);
+  var hit=ray.intersectObjects(pickables,false)[0];
+  if(hit) go(hit.object.userData.idx);
+});
+canvas.addEventListener('mousemove',function(e){
+  if(!overview){ canvas.style.cursor='default'; return; }
+  mouse.x=e.clientX/window.innerWidth*2-1; mouse.y=-(e.clientY/window.innerHeight)*2+1;
+  ray.setFromCamera(mouse,camera);
+  canvas.style.cursor=ray.intersectObjects(pickables,false).length?'pointer':'default';
+});
+
+function resize(){
+  var w=window.innerWidth,h=window.innerHeight;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+  if(started && !overview && camK>=1){ var v=stationView(cur); camPos.copy(v.pos); camLook.copy(v.look); }
+}
+window.addEventListener('resize',resize);
+
+// title camera
+var mv=mapView(); camPos.copy(mv.pos); camLook.copy(mv.look);
+resize();
+
+/* ---------- loop ---------- */
+var clock=new THREE.Clock(), elapsed=0;
+function tick(){
+  var dt=Math.min(clock.getDelta(),0.05); elapsed+=dt;
+  if(!started){
+    var a=elapsed*0.06; camPos.set(CEN.x+Math.sin(a)*110,55+Math.sin(elapsed*0.2)*6,CEN.z+Math.cos(a)*110); camLook.copy(CEN);
+  } else if(camK<1){
+    camK=Math.min(1,camK+dt/camDur); var e=ease(camK);
+    camPos.lerpVectors(fromPos,toPos,e); camLook.lerpVectors(fromLook,toLook,e);
+    if(!overview) camPos.y+=Math.sin(e*Math.PI)*4;
+  } else if(!overview && (EX.on||EX.k>0)){
+    var sp_=dt*1.4;
+    if(held.a) EX.yaw-=sp_; if(held.d) EX.yaw+=sp_;
+    if(held.w) EX.zoom=Math.max(-6,EX.zoom-dt*9); if(held.s) EX.zoom=Math.min(14,EX.zoom+dt*9);
+    if(held.e) EX.pitch=Math.min(0.95,EX.pitch+dt*0.8); if(held.q) EX.pitch=Math.max(-0.35,EX.pitch-dt*0.8);
+    if(EX.on){ EX.k+=(1-EX.k)*Math.min(1,dt*4); }
+    else { var f_=Math.min(1,dt*3.5); EX.yaw-=EX.yaw*f_; EX.zoom-=EX.zoom*f_; EX.pitch+=(0.08-EX.pitch)*f_;
+      if(Math.abs(EX.yaw)<0.06) EX.k-=EX.k*Math.min(1,dt*4); if(EX.k<0.002){ resetExplore(); } }
+    var b0=stationView(cur), ev=exploreView(cur), kk=ease(Math.min(1,EX.k));
+    camPos.lerpVectors(b0.pos,ev.pos,kk); camLook.lerpVectors(b0.look,ev.look,kk);
+  } else if(!overview){
+    var base=stationView(cur); camPos.set(base.pos.x+Math.sin(elapsed*0.35)*0.35,base.pos.y+Math.sin(elapsed*0.5)*0.2,base.pos.z); camLook.copy(base.look);
+  }
+  var wantFar=(overview||!started)?420:170; scene.fog.far+=(wantFar-scene.fog.far)*0.06; scene.fog.near=scene.fog.far*0.3;
+  camera.position.copy(camPos); camera.lookAt(camLook);
+  var _cq=camera.quaternion;
+
+  if(orbK<1){ orbK=Math.min(1,orbK+dt/1.4); orbT=orbFrom+(orbTo-orbFrom)*ease(orbK); }
+  var op=curve.getPoint(Math.max(0,Math.min(1,orbT)));
+  orb.position.set(op.x-5.4,op.y+2.4+Math.sin(elapsed*3)*0.18,op.z+2.4);
+  orb.rotation.y+=dt*1.5; orb.rotation.x+=dt*0.7;
+  halo.scale.setScalar(1+Math.sin(elapsed*4)*0.12);
+
+  for(var k=0;k<FLOW;k++){ flowT[k]=(flowT[k]+dt*0.012)%1; var q=curve.getPoint(flowT[k]); flowArr[k*3]=q.x; flowArr[k*3+1]=q.y+0.05; flowArr[k*3+2]=q.z; }
+  flowGeo.attributes.position.needsUpdate=true;
+
+  stations.forEach(function(st,j){
+    var col = j===cur ? 0xC8F169 : (visited[j] ? CHCOL[S[j].ch] : 0x24356B);
+    st.ring.material.color.setHex(col);
+    var s=j===cur ? 1+Math.sin(elapsed*3)*0.03 : 1; st.ring.scale.set(s,s,s);
+    st.g.position.y=POS[j].y+Math.sin(elapsed*0.8+st.phase)*0.15;
+    st.bb.quaternion.slerp(_cq,Math.min(1,dt*6));
+    var wantO=(overview||!started||j===cur)?1:0.12; st.mat.opacity+=(wantO-st.mat.opacity)*Math.min(1,dt*3);
+    st.bb.visible=st.mat.opacity>0.02;
+    var targetOp=overview||!started?1:0; st.sprite.material.opacity+=(targetOp-st.sprite.material.opacity)*0.08;
+  });
+  cubes.forEach(function(m){ m.rotation.x+=dt*m.userData.r; m.rotation.y+=dt*m.userData.r*0.8; m.position.y=m.userData.by+Math.sin(elapsed*0.7+m.userData.s)*0.6; });
+  for(var c=confetti.length-1;c>=0;c--){ var cf=confetti[c]; cf.userData.v.y-=dt*0.5; cf.position.add(cf.userData.v); cf.rotation.x+=cf.userData.spin.x*0.2; cf.rotation.y+=cf.userData.spin.y*0.2; cf.userData.life-=dt*0.3; cf.material.opacity=Math.max(0,cf.userData.life); if(cf.userData.life<=0){ scene.remove(cf); confetti.splice(c,1);} }
+
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+tick();
+})();
+</script>
+</body>
+</html>

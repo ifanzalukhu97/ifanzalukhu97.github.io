@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Udah Punya AWS Credits, Kok Masih Kena Charge? — Kiro &amp; Amazon Bedrock</title>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+
+<div id="stage">
+
+<!-- =====================================================================
+     CHAPTER 1 — HOOK
+     ===================================================================== -->
+
+<!-- S1 · Cover -->
+<section class="slide layout-cover" data-id="s01" data-title="Udah punya AWS credits, kok masih kena charge?" data-chapter="hook" data-scene="cover" data-no-footer>
+  <div class="scene" data-scene-host></div>
+  <div class="cover-illu rise"><div class="illu" data-img="01" data-desc="Header artikel: karakter bingung di antara AWS Credits dan BILL."></div></div>
+  <div class="cover-text rise">
+    <div class="kicker">AWS Credits × Kiro × Amazon Bedrock</div>
+    <h1 class="cover-title">Udah Punya AWS Credits,<br><span class="lime">Kok Masih Kena Charge?</span></h1>
+    <p class="cover-by">by Ifan Jaya Suswanto Zalukhu · AWS Community Builder</p>
+  </div>
+  <aside class="notes">Halo semuanya! Hari ini saya mau bahas satu hal yang kelihatannya sepele, tapi bikin deg-degan tiap akhir bulan: udah punya AWS credits, tapi kok tagihan Kiro dan Amazon Bedrock tetap masuk ke kartu kredit?
+→ Ceritanya dimulai dari satu chat.</aside>
+</section>
+
+<!-- S2 · Chat hook -->
+<section class="slide layout-chat" data-id="s02" data-title="Chat dari seorang teman" data-chapter="hook">
+  <div class="chat-window rise">
+    <div class="chat-head"><span class="avatar">B</span><div><b>Bro (founder startup)</b><span>online</span></div></div>
+    <div class="chat-body">
+      <div class="bubble in" data-step="1">Bro, saya ada <b>AWS credits</b></div>
+      <div class="bubble in" data-step="2">tapi kok akhir bulan tetap kena tagihan <b>Kiro</b> &amp; <b>Amazon Bedrock</b> ya? 😵</div>
+      <div class="bubble in" data-step="3">Kalian pakai AWS &amp; Kiro juga kan?</div>
+      <div class="typing" data-step="3" data-off-step="4" style="--d:500ms"><i></i><i></i><i></i></div>
+      <div class="bubble out" data-step="4">Iya betul bro, kami pakai juga. <span class="lime">Tenang, jangan panik dulu.</span></div>
+    </div>
+  </div>
+  <div class="chat-side rise">
+    <div class="kicker">The question</div>
+    <h2 class="title">Pertanyaan yang lagi <span class="lime">sering banget</span> mampir</h2>
+    <div class="card coral-b worry" data-step="5">
+      <span class="label coral">The real worry</span>
+      <p>“Akhir bulan nanti kena charge lagi nggak ya di kartu kredit saya?”</p>
+    </div>
+  </div>
+  <aside class="notes">Ini chat yang beneran sering saya dapat akhir-akhir ini, sampai akhirnya saya tulis jadi artikel. (Klik untuk munculin chat satu per satu.)
+Yang bikin dia khawatir bukan cuma tagihan bulan ini, tapi: bulan depan kena lagi nggak?
+→ Sebelum lanjut, saya mau tahu dulu posisi teman-teman.</aside>
+</section>
+
+<!-- S3 · Poll -->
+<section class="slide layout-poll" data-id="s03" data-title="Kamu di posisi mana?" data-chapter="hook" data-poll>
+  <div class="poll-head rise">
+    <div class="kicker-row" style="justify-content:center"><span class="kicker">Quick poll</span><span class="badge-qq">✋ ANGKAT TANGAN</span></div>
+    <h2 class="title">Kamu di posisi mana?</h2>
+  </div>
+  <div class="poll-illu"><div class="illu" data-img="02" data-desc="Tiga karakter: kiri kaget lihat tagihan panjang, tengah pegang kotak hadiah koin yang belum dibuka, kanan santai di bean bag."></div></div>
+  <div class="poll-cards">
+    <div class="card poll-card" data-step="1" style="--d:0ms"><span class="dot" style="background:var(--coral)"></span><p>Pernah <b>kaget</b> lihat bill</p><span class="poll-count num" data-key="1">0</span></div>
+    <div class="card poll-card" data-step="1" style="--d:120ms"><span class="dot" style="background:var(--cobalt-lt)"></span><p>Punya credits, <b>belum pernah cek</b></p><span class="poll-count num" data-key="2">0</span></div>
+    <div class="card poll-card" data-step="1" style="--d:240ms"><span class="dot" style="background:var(--lime)"></span><p><b>Aman</b>, bill selalu nol</p><span class="poll-count num" data-key="3">0</span></div>
+  </div>
+  <aside class="notes">Angkat tangan ya: siapa yang pernah kaget lihat bill? Siapa yang punya credits tapi belum pernah buka halaman credits-nya? Siapa yang yakin aman? (Tekan 1/2/3 untuk isi counter, 0 untuk reset.)
+Santai, semua posisi valid. Yang "aman" juga tetap boleh cek ulang habis ini.
+→ Sebelum masuk teknis, kenalan dulu sebentar.</aside>
+</section>
+
+<!-- S4 · About me -->
+<section class="slide layout-mirror" data-id="s04" data-title="Tentang saya" data-chapter="hook">
+  <div class="figure"><div class="illu" data-img="03" data-desc="Foto kamu (assets/ilustrasi/foto-ifan.jpg) ATAU ilustrasi tangga karier."></div></div>
+  <div class="text-col rise about-col">
+    <div class="kicker">Hi, I'm Ifan</div>
+    <h2 class="title">Suka sharing, <span class="lime">excited belajar hal baru.</span></h2>
+    <div class="stack about-list">
+      <div class="about-item" data-step="1" style="--d:0ms"><span class="num">01</span><div><b>AWS Community Builder</b><span>tahun kedua di 2026</span></div></div>
+      <div class="about-item" data-step="1" style="--d:150ms"><span class="num">02</span><div><b>Co-Lead AWS User Group Medan</b><span>meetup &amp; komunitas cloud</span></div></div>
+      <div class="about-item" data-step="1" style="--d:300ms"><span class="num">03</span><div><b>Principal Engineer · SimpliDOTS</b><span>kami pakai AWS &amp; Kiro sehari-hari</span></div></div>
+    </div>
+    <div class="chips" data-step="2"><span class="pill outline-lime">Cloud</span><span class="pill outline-lime">AI</span><span class="pill outline-lime">Engineering productivity</span></div>
+  </div>
+  <aside class="notes">Saya Ifan. Tahun ini tahun kedua saya sebagai AWS Community Builder, sekaligus Co-Lead AWS User Group Medan. Sehari-hari saya Principal Engineer di SimpliDOTS, dan tim kami juga pakai AWS dan Kiro.
+Minat saya ada di irisan cloud, AI, dan engineering productivity, makanya kasus tagihan Kiro dan Bedrock ini nyambung banget.
+→ Oke, balik ke teman kita yang lagi panik.</aside>
+</section>
+
+<!-- S5 · Rundown -->
+<section class="slide layout-rundown" data-id="s05" data-title="3 hal yang dicek duluan" data-chapter="hook">
+  <div class="rundown-head rise">
+    <div class="kicker">Tenang dulu</div>
+    <h2 class="title">Sebelum panik, <span class="lime">cek 3 hal ini</span></h2>
+  </div>
+  <div class="rundown-illu"><div class="illu" data-img="04" data-desc="Karakter detektif dengan kaca pembesar menyusuri jalur dengan 3 pedestal: tumpukan koin, clipboard checklist, pintu + kunci."></div></div>
+  <div class="timeline">
+    <div class="tl-line"><i></i></div>
+    <div class="tl-item" data-step="1" style="--d:0ms"><span class="tl-dot"></span><span class="num">01</span><b>Credits udah masuk?</b><span>account yang benar</span></div>
+    <div class="tl-item" data-step="2" style="--d:0ms"><span class="tl-dot"></span><span class="num">02</span><b>Applicable ke product?</b><span>Kiro · Bedrock · model</span></div>
+    <div class="tl-item" data-step="3" style="--d:0ms"><span class="tl-dot"></span><span class="num">03</span><b>Login Kiro lewat mana?</b><span>individual vs organization</span></div>
+  </div>
+  <aside class="notes">Ini urutan yang saya pakai waktu bantu teman tadi. Tiga pengecekan, dari yang paling basic.
+Satu, credits-nya beneran udah masuk ke account yang benar belum. Dua, credits itu berlaku untuk product yang dipakai nggak. Tiga, Kiro-nya login pakai cara apa.
+→ Mulai dari yang paling sepele dulu.</aside>
+</section>
+
+<!-- =====================================================================
+     CHAPTER 2 — CREDITS
+     ===================================================================== -->
+
+<!-- S6 · Cek #1 credits masuk -->
+<section class="slide layout-shot" data-id="s06" data-title="Cek #1: credits udah masuk?" data-chapter="credits" data-open="creditsConsoleUrl,creditsDocsUrl">
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="kicker">Cek #1</span><span class="pill small-pill">D → buka console</span></div>
+    <h2 class="title">Credits-nya <span class="lime">udah masuk</span> belum?</h2>
+    <div class="stack">
+      <div class="path-chip" data-step="1"><span class="mono">Billing</span><span class="arrow">›</span><span class="mono lime">Credits</span></div>
+      <p class="body" data-step="2">Cek ada <b>Credit ID</b>, <b>name</b>, <b>amount</b>, <b>start</b> &amp; <b>expire</b></p>
+      <p class="body coral" data-step="3">Sering kejadian: lupa redeem, atau beda account</p>
+    </div>
+  </div>
+  <div class="shot-frame rise"><div class="illu screen" data-img="01-credits" data-dir="assets/screens" data-desc="Screenshot halaman Billing › Credits (gambar 'account credits' dari artikel)."></div></div>
+  <aside class="notes">Hal paling basic: pastikan credits-nya memang ada di AWS account itu. Buka Billing, menu Credits. Kalau udah masuk, ada Credit ID, nama credit, amount, tanggal mulai dan expired.
+Kedengarannya sepele, tapi sering kejadian: lupa di-redeem, atau ke-redeem di account yang beda. (Tekan D untuk buka console, D lagi untuk docs.)
+Di case teman saya, ini ternyata udah aman.
+→ Tapi kalau punya kamu belum masuk?</aside>
+</section>
+
+<!-- S7 · Redeem -->
+<section class="slide layout-mirror" data-id="s07" data-title="Belum masuk? Redeem dulu" data-chapter="credits" data-open="redeemUrl,activateUrl">
+  <div class="figure"><div class="illu" data-img="05" data-desc="Karakter memasukkan tiket voucher ke vending machine berbentuk awan yang menuang koin ke peti; panggung meetup kecil di belakang."></div></div>
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="kicker">Belum masuk?</span><span class="pill small-pill">D → redeem page</span></div>
+    <h2 class="title">Redeem dulu pakai <span class="lime">promo code</span></h2>
+    <div class="stack">
+      <div class="card src-card" data-step="1" style="--d:0ms"><span class="label">Dari mana?</span><p>Event &amp; meetup AWS, offline maupun online</p></div>
+      <div class="card src-card glow" data-step="2" style="--d:0ms"><span class="label">Case teman saya</span><p><b>AWS Activate</b> for Startups</p></div>
+    </div>
+    <p class="small mono" data-step="2">aws.amazon.com/awscredits</p>
+  </div>
+  <aside class="notes">Kalau credits belum muncul, redeem dulu pakai promo atau voucher code di halaman AWS Credits. Code-nya biasanya didapat dari event atau meetup AWS, baik offline maupun online. (Tekan D untuk buka halaman redeem, D lagi untuk AWS Activate.)
+Teman saya sendiri dapat credits-nya dari program AWS Activate for Startups.
+→ Credits udah ada. Terus kenapa masih kena charge?</aside>
+</section>
+
+<!-- S8 · Cek #2 applicable -->
+<section class="slide layout-shot2" data-id="s08" data-title="Cek #2: applicable ke product?" data-chapter="credits">
+  <div class="text-col rise">
+    <div class="kicker">Cek #2</div>
+    <h2 class="title">Credits-nya <span class="lime">berlaku</span> buat product yang dipakai?</h2>
+    <ol class="steps-list">
+      <li data-step="1" style="--d:0ms"><span class="num">01</span>Tabel Active credits</li>
+      <li data-step="1" style="--d:120ms"><span class="num">02</span>Scroll kanan → <b>Applicable products</b></li>
+      <li data-step="2" style="--d:0ms"><span class="num">03</span>Klik <b>See complete list of services</b></li>
+    </ol>
+    <div class="chips" data-step="3"><span class="pill lime">Kiro ✓</span><span class="pill lime">Amazon Bedrock ✓</span></div>
+  </div>
+  <div class="shot-stack">
+    <div class="shot-frame s-a" data-dim-step="2"><div class="illu screen" data-img="02-applicable" data-dir="assets/screens" data-desc="Screenshot tabel Active credits dengan kolom Applicable products."></div></div>
+    <div class="shot-frame s-b" data-step="2"><div class="illu screen" data-img="03-service-list" data-dir="assets/screens" data-desc="Screenshot 'Complete list of services — These services can be used with the associated credit'."></div></div>
+  </div>
+  <aside class="notes">Teman saya kena charge di Kiro dan Amazon Bedrock. Jadi pertanyaan berikutnya: credits dia nge-cover dua product itu nggak?
+Caranya: dari menu Credits tadi, di tabel Active credits, scroll ke kanan sampai kolom Applicable products. Klik "See complete list of services", nanti muncul daftar service yang bisa pakai credit itu.
+Setelah di-scroll, Kiro dan Amazon Bedrock ada di sana.
+→ Lho, kalau Bedrock ada, kenapa masih kena charge?</aside>
+</section>
+
+<!-- S9 · Twist: model 3P -->
+<section class="slide layout-flow" data-id="s09" data-title="Bedrock ✓, tapi kok Claude kena charge?" data-chapter="credits" data-scene="flow">
+  <div class="flow-head rise">
+    <div class="kicker">Plot twist</div>
+    <h2 class="title">Bedrock ✓, tapi <span class="lime">nggak semua model</span> ikut ke-cover</h2>
+  </div>
+  <div class="flow-stage">
+    <div class="scene flow-scene" data-scene-host data-flow='{"routes":[
+      {"from":[330,120],"to":[1270,60],"color":"lime","on":1,"bend":-20},
+      {"from":[330,120],"to":[1270,190],"color":"lime","on":1,"bend":10},
+      {"from":[330,120],"to":[1270,360],"color":"lime","on":1,"blockOn":2,"gate":0.55,"bend":30},
+      {"from":[330,380],"to":[1270,360],"color":"coral","on":2,"speed":1.2}
+    ]}'></div>
+    <div class="node src lime-node" style="left:20px;top:80px"><span class="label">Sumber</span><b>AWS Credits</b></div>
+    <div class="node src coral-node" data-step="2" style="left:20px;top:340px"><span class="label">Sumber</span><b>Kartu kredit</b></div>
+    <div class="node dst" style="left:1290px;top:20px"><span class="tag">1P</span><b>Amazon Nova</b></div>
+    <div class="node dst" style="left:1290px;top:150px"><span class="tag">1P</span><b>Amazon Titan</b></div>
+    <div class="node dst warn-node" style="left:1290px;top:320px"><span class="tag coral">3P</span><b>Claude</b><span class="sub">via AWS Marketplace</span></div>
+    <div class="gate-x" data-step="2" style="left:819px;top:208px">✕</div>
+  </div>
+  <div class="flow-caption">
+    <p class="body" data-step="1">Asumsi awal: <b>semua model</b> di Bedrock kepotong credits</p>
+    <p class="body" data-step="3"><span class="lime">Faktanya:</span> umumnya model <b>3rd-party</b> punya billing sendiri. Cek list service di credits kamu.</p>
+  </div>
+  <aside class="notes">Ini plot twist-nya. Bedrock memang ada di daftar, tapi di Bedrock nggak semua model otomatis ke-cover credits. (Klik 1: asumsi awal, semua koin credits ngalir ke semua model.)
+(Klik 2) Kenyataannya, model 3rd-party seperti Claude umumnya punya kondisi billing sendiri. Teman saya pakai Claude lewat AWS Marketplace, jadi charge-nya lari ke kartu kredit. Model first-party seperti Amazon Nova dan Titan bisa jadi tercover, tergantung jenis credits.
+(Klik 3) Jadi selalu cek daftar service di credits masing-masing, jangan diasumsikan.
+→ Itu Bedrock. Sekarang Kiro, yang ternyata beda lagi masalahnya.</aside>
+</section>
+
+<!-- =====================================================================
+     CHAPTER 3 — KIRO ORG
+     ===================================================================== -->
+
+<!-- S10 · Cek #3 login -->
+<section class="slide layout-flow layout-login" data-id="s10" data-title="Cek #3: login Kiro lewat mana?" data-chapter="kiro" data-scene="flow">
+  <div class="flow-head rise">
+    <div class="kicker">Cek #3</div>
+    <h2 class="title">Login Kiro lewat mana, <span class="lime">tagihannya lari ke situ</span></h2>
+  </div>
+  <div class="flow-stage">
+    <div class="scene flow-scene" data-scene-host data-flow='{"routes":[
+      {"from":[400,50],"to":[1230,120],"color":"coral","on":1,"bend":-10},
+      {"from":[400,150],"to":[1230,120],"color":"coral","on":1},
+      {"from":[400,250],"to":[1230,120],"color":"coral","on":1,"bend":10},
+      {"from":[400,390],"to":[1230,390],"color":"lime","on":2}
+    ]}'></div>
+    <div class="node login" style="left:40px;top:14px"><b>Google</b></div>
+    <div class="node login" style="left:40px;top:114px"><b>GitHub</b></div>
+    <div class="node login" style="left:40px;top:214px"><b>AWS Builder ID</b></div>
+    <div class="node login org" style="left:40px;top:350px"><b>Your organization</b></div>
+    <div class="node dst coral-node" data-step="1" style="left:1250px;top:70px"><span class="label coral">Individual paid</span><b>Kartu kredit pribadi</b></div>
+    <div class="node dst lime-node" data-step="2" style="left:1250px;top:340px"><span class="label">Kiro Enterprise</span><b>AWS account → credits</b></div>
+  </div>
+  <div class="flow-caption">
+    <p class="body" data-step="1">Case teman saya: login <b>Google</b> + bayar pakai kartu kredit sendiri</p>
+    <p class="body" data-step="2"><span class="lime">Mau pakai credits?</span> Login lewat <b>Your organization</b></p>
+  </div>
+  <aside class="notes">Waktu login Kiro, ada beberapa pilihan: Google, GitHub, Builder ID, dan Your organization.
+(Klik 1) Teman saya login pakai Google, terus bayar subscription terpisah pakai kartu kredit dia. Akibatnya semua tagihan Kiro nggak nyentuh AWS credits sama sekali, langsung ke kartu kredit.
+(Klik 2) Kalau mau kepotong credits, login-nya harus lewat Your organization, alias Kiro Enterprise yang di-manage dari AWS account.
+→ Terus gimana cara aktifin yang versi organization?</aside>
+</section>
+
+<!-- S11 · Setup Kiro org (stepper + screenshot) -->
+<section class="slide layout-setup" data-id="s11" data-title="Setup Kiro organization" data-chapter="kiro" data-open="kiroSubscribeDocsUrl,kiroSigninUrl,kiroManageDocsUrl">
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="badge-live">LIVE DEMO</span><span class="kicker">Overview</span><span class="pill small-pill">D → docs Kiro</span></div>
+    <h2 class="title">Aktifin Kiro <span class="lime">organization</span> dalam 4 langkah</h2>
+    <ol class="setup-steps">
+      <li data-dim-step="1"><span class="num">01</span><div><b>Console → cari "Kiro"</b><span>pertama kali: create Kiro profile</span></div></li>
+      <li data-step="1" data-dim-step="2"><span class="num">02</span><div><b>Tab Subscriptions</b><span>muncul kalau credits sharing aktif</span></div></li>
+      <li data-step="2" data-dim-step="3"><span class="num">03</span><div><b>Add user → pilih plan</b><span>mulai dari Kiro Pro, bisa upgrade</span></div></li>
+      <li data-step="3"><span class="num">04</span><div><b>Login: Your organization</b><span>Start URL + region yang sama</span></div></li>
+    </ol>
+  </div>
+  <div class="shot-frame setup-shot rise">
+    <div class="illu screen abs" data-off-step="1" data-img="05-kiro-search" data-dir="assets/screens" data-desc="Screenshot pencarian 'Kiro' di AWS Console."></div>
+    <div class="illu screen abs swap" data-step="1" data-off-step="2" data-img="06-kiro-profile" data-dir="assets/screens" data-desc="Screenshot 'Create the Kiro profile' / tab Subscriptions."></div>
+    <div class="illu screen abs swap" data-step="2" data-off-step="3" data-img="07-kiro-detail" data-dir="assets/screens" data-desc="Screenshot detail Kiro: Add user, pilih plan, Start URL &amp; region."></div>
+    <div class="illu screen abs swap" data-step="3" data-img="04-signin-options" data-dir="assets/screens" data-desc="Screenshot 'Choose a way to sign in / sign up' → Your organization."></div>
+  </div>
+  <aside class="notes">Detail lengkapnya ada di dokumentasi Kiro (tekan D: docs Subscribe, D lagi: halaman sign in, D lagi: docs Managing subscriptions), di sini overview-nya aja.
+(Awal) Login ke AWS Console, cari Kiro. Kalau pertama kali, biasanya diminta create Kiro profile dulu.
+(Klik 1) Pastikan pilih tab Subscriptions. Kalau credits sharing nggak aktif, tab paling atasnya biasanya nggak muncul.
+(Klik 2) Klik Add user, pilih plan: Pro, Pro+, dan seterusnya. Kalau ragu, mulai dari Kiro Pro dulu, nanti masih bisa di-upgrade. Assign user, klik Done.
+(Klik 3) Balik ke app.kiro.dev/signin, pilih Your organization. Isi Start URL dari halaman Kiro di console, region-nya isi sama dengan yang tadi. Next-next, login.
+→ Kalau berhasil, tampilannya kayak gini.</aside>
+</section>
+
+<!-- S12 · Login berhasil -->
+<section class="slide layout-success" data-id="s12" data-title="Tanda login org berhasil" data-chapter="kiro">
+  <div class="success-head rise">
+    <div class="kicker">Berhasil?</div>
+    <h2 class="title">Cari tulisan ini di profile Kiro kamu</h2>
+    <div class="admin-pill" data-step="1">“Profiles are created by your organization admin”</div>
+  </div>
+  <div class="pair">
+    <div class="shot-frame" data-step="2" style="--d:0ms"><div class="illu screen" data-img="08-kiro-web" data-dir="assets/screens" data-desc="Screenshot Kiro Web setelah login organization."></div></div>
+    <div class="shot-frame" data-step="2" style="--d:180ms"><div class="illu screen" data-img="09-kiro-enterprise" data-dir="assets/screens" data-desc="Screenshot profile Kiro Enterprise."></div></div>
+  </div>
+  <aside class="notes">Kalau sukses, di login atau profile Kiro kamu umumnya ada tulisan "Profiles are created by your organization admin".
+Kalau tulisan itu ada, selamat: Kiro kamu udah jalan lewat organization, dan seterusnya tagihannya kepotong dari credits.
+→ Terakhir: gimana kalau mau nambah atau ngurangin anggota tim?</aside>
+</section>
+
+<!-- S13 · Manage team -->
+<section class="slide layout-standard" data-id="s13" data-title="Add / remove team & upgrade" data-chapter="kiro" data-open="kiroManageDocsUrl">
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="kicker">Manage team</span><span class="pill small-pill">D → docs</span></div>
+    <h2 class="title">Add, remove, upgrade: <span class="lime">ikut docs aja</span></h2>
+    <div class="stack">
+      <div class="card" data-step="1"><span class="label">Admin</span><p>Ikuti <b>Managing Kiro subscriptions</b></p></div>
+      <div class="card glow" data-step="2"><span class="label">Tim yang di-invite</span><p>Login lewat <b>Your organization</b>, <span class="coral">bukan Gmail</span></p></div>
+    </div>
+  </div>
+  <div class="figure"><div class="illu" data-img="06" data-desc="Admin di meja kontrol menambahkan figur anggota tim ke kursi bercahaya di meja bundar; satu figur upgrade dengan panah ke atas."></div></div>
+  <aside class="notes">Mau tambah atau hapus anggota tim, atau upgrade plan? Semuanya ada di dokumentasi Managing Kiro subscriptions (tekan D untuk buka).
+Satu yang sering kelewat: tim yang di-invite juga harus login pakai opsi Your organization dengan username dan password yang di-setup, jangan login pakai Gmail. Kalau login pakai Gmail, ya balik lagi ke kartu kredit pribadi.
+→ Oke, kita rangkum.</aside>
+</section>
+
+<!-- =====================================================================
+     CHAPTER 4 — WRAP-UP
+     ===================================================================== -->
+
+<!-- S14 · Checklist -->
+<section class="slide layout-checklist" data-id="s14" data-title="Checklist anti kaget tagihan" data-chapter="wrap">
+  <div class="check-head rise">
+    <div class="kicker">Recap</div>
+    <h2 class="title">Checklist anti kaget tagihan</h2>
+  </div>
+  <div class="checklist">
+    <div class="check-item" data-step="1"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Credits ada di account yang benar</b><span>Billing › Credits · redeem kalau belum</span></div></div>
+    <div class="check-item" data-step="2"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Product &amp; model ada di list</b><span>Applicable products · hati-hati model 3P</span></div></div>
+    <div class="check-item" data-step="3"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Kiro login via Your organization</b><span>bukan Google / GitHub / Builder ID + kartu pribadi</span></div></div>
+  </div>
+  <aside class="notes">Tiga hal ini aja yang saya cek. Satu, credits ada di account yang benar. Dua, product dan model yang dipakai memang ada di list applicable. Tiga, Kiro login lewat Your organization, bukan login personal yang dibayar pakai kartu kredit sendiri.
+→ Jadi pelajaran utamanya apa?</aside>
+</section>
+
+<!-- S15 · Key takeaway -->
+<section class="slide layout-takeaway" data-id="s15" data-title="Key takeaway" data-chapter="wrap" data-scene="takeaway">
+  <div class="tk-backdrop"><div class="illu" data-img="01" data-desc=""></div></div>
+  <div class="scene" data-scene-host style="inset:0;opacity:.28"></div>
+  <div class="takeaway rise">
+    <div class="kicker">Key takeaway</div>
+    <p class="old-line strike" data-strike-step="1">“Punya credits = semua otomatis gratis.”</p>
+    <h2 class="new-line" data-step="2">Credits cuma kepotong kalau <span class="lime">account, product &amp; login-nya pas.</span></h2>
+    <div class="bubble out callback" data-step="3">Udah dicek bro, aman. Bulan depan nggak kaget lagi 🙌</div>
+  </div>
+  <aside class="notes">Ingat gambar di awal tadi, yang bingung di antara credits dan bill? Masalahnya bukan credits-nya nggak jalan. Credits-nya ada, tapi nggak semua jalur pemakaian nyambung ke credits.
+Credits cuma kepotong kalau account-nya benar, product dan model-nya masuk list, dan login Kiro-nya lewat organization.
+→ Terima kasih, sekarang waktunya tanya-tanya.</aside>
+</section>
+
+<!-- S16 · Thanks -->
+<section class="slide layout-thanks2" data-id="s16" data-title="Terima kasih + Q&A" data-chapter="wrap" data-open="articleIdUrl,articleEnUrl">
+  <div class="text-col thanks-col rise">
+    <div class="kicker">Q&amp;A</div>
+    <h2 class="cover-title thanks-title">Terima kasih! 🙌</h2>
+    <p class="cover-tagline">Semoga bermanfaat, dan bulan depan nggak kaget lagi.</p>
+    <div class="stack thanks-meta">
+      <span class="mono lime">ifanzalukhu97.com</span>
+      <span class="mono muted">AWS User Group Medan · kiro.dev/docs</span>
+      <span class="pill small-pill">D → buka artikel</span>
+    </div>
+  </div>
+  <div class="article-pair">
+    <div class="article-card" data-step="1" style="--d:0ms">
+      <div class="phone"><div class="illu screen" data-img="10-devto-mobile" data-dir="assets/screens" data-desc="Screenshot HP: artikel di dev.to (versi Indonesia), portrait."></div></div>
+      <div class="article-qr"><div class="qr" data-url-key="articleIdUrl"></div><div><b>dev.to</b><span>Versi Indonesia</span></div></div>
+    </div>
+    <div class="article-card" data-step="1" style="--d:180ms">
+      <div class="phone"><div class="illu screen" data-img="11-builder-mobile" data-dir="assets/screens" data-desc="Screenshot HP: artikel di AWS Builder Center (versi English), portrait."></div></div>
+      <div class="article-qr"><div class="qr" data-url-key="articleEnUrl"></div><div><b>AWS Builder Center</b><span>English version</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">Itu cerita singkat kami. Semoga bermanfaat, dan semoga nggak ada lagi yang kaget lihat tagihan akhir bulan.
+(Klik) Artikel lengkapnya ada dua versi: Indonesia di dev.to dan English di AWS Builder Center. Tinggal scan QR-nya. (Tekan D untuk buka artikel ID, D lagi untuk EN.) Silakan kalau ada pertanyaan!</aside>
+</section>
+
+<!-- Footer (diisi oleh deck.js) -->
+<div id="footer">
+  <div id="progress"></div>
+  <div class="f-left"><span class="f-count"></span><div class="f-chips"></div><span class="f-hint">N notes · P presenter · ? help</span></div>
+  <div class="f-right"><span class="f-prev"></span><span class="f-dots"></span><span class="f-next"></span></div>
+</div>
+
+</div><!-- /#stage -->
+
+<div id="blank"></div>
+<div id="toast"></div>
+<div id="notes-overlay"><div class="n-title"></div><div class="n-body"></div></div>
+<div id="grid-overlay"></div>
+<div id="help">
+  <b>→ / Space</b>next step / slide<br>
+  <b>←</b>back<br>
+  <b>P</b>presenter view<br>
+  <b>N</b>notes overlay<br>
+  <b>G</b>grid semua slide<br>
+  <b>B</b>blank screen<br>
+  <b>F</b>fullscreen<br>
+  <b>Z / klik</b>zoom screenshot<br>
+  <b>D</b>buka link slide (console / docs / artikel)<br>
+  <b>1 2 3 · 0</b>poll counter · reset (S3)<br>
+  <b>?</b>tutup bantuan
+</div>
+
+<script src="../shared/vendor/three.min.js"></script>
+<script src="../shared/vendor/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/zoom.js"></script>
+</body>
+</html>

@@ -33,7 +33,8 @@ Personal landing page dan portfolio site untuk **Ifan Jaya Suswanto Zalukhu** â€
 | What I Do | 4 cards: Backend, AI/Automation, Cloud, Leadership |
 | Speaking & Community | Photo grid + badges (AWS CB, GDG Speaker, AWS UG Co-organizer) |
 | Recent Articles | Auto-fetch dari Dev.to API (4 artikel terbaru) |
-| Recent Slides | Collection dari `_slides/` â€” sorted by date |
+| Talks & Slides | 4 talk terbaru dari `_talks/`, klik â†’ `/talks/<slug>/`; semua talk di `/talks/` (per tahun, terbaru di atas) |
+| Community & Volunteering | Foto komunitas + badge (AWS UG Medan, GDG, BWAI) |
 | Tech Stack | Categorized pills (Backend, DB, AWS, Azure, DevOps, etc.) |
 | Developer Card | daily.dev DevCard |
 | Certifications & Badges | Cert cards + links ke profil platform |
@@ -50,5 +51,5 @@ Personal landing page dan portfolio site untuk **Ifan Jaya Suswanto Zalukhu** â€
 
 - **Certifications/Badges:** Di-update periodik via `/update-badges-certs` command
 - **Articles:** Auto-fetch realtime dari Dev.to API (client-side JS)
-- **Slides:** Ditambahkan manual sebagai HTML files + markdown metadata di `_slides/`
+- **Talks:** Metadata di `_talks/`, deck HTML (opsional) di `slides/`
 - **General content:** Update manual di `index.html`

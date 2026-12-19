@@ -15,15 +15,27 @@ Key areas of expertise: C# / .NET Core, AWS (ECS, Lambda, SQS), Azure, AI/LLM in
 - [Medium](https://medium.com/@ifanzalukhu97): Additional technical writing
 - [AWS Community Builder profile](https://builder.aws.com/community/@ifanzalukhu97): AWS articles and badges
 
-## Slides
+## Talks
 
-- [From Problem to Product](https://www.ifanzalukhu97.com/slides/from-problem-to-product.html): Presented at IEC 2026 (Jun 2026)
-- [Kiro for .NET: MS SQL Server Optimization in Hours, Not Days](https://www.ifanzalukhu97.com/slides/demo-aws-summit-jkt-2026.html): Presented at AWS Summit Jakarta 2026 (Aug 2026)
+Each talk has a detail page at `/talks/<slug>/` (topic, event, venue, date, event page and coverage links, documentation) with a link to its slide deck. Full list: https://www.ifanzalukhu97.com/talks/
+
+- [Udah Punya AWS Credits, Kok Masih Kena Charge?](https://www.ifanzalukhu97.com/talks/aws-credits-kiro-bedrock/): AWS User Group Medan · 19 Dec 2026
+- [From Idea to MVP — Build Less, Learn Faster](https://www.ifanzalukhu97.com/talks/from-idea-to-mvp/): Pre-Inkubasi Binus @Medan × Garuda Spark · 11 Dec 2026
+- [Stopping Prompt Injection & Off-Topic Requests with Amazon Bedrock Guardrails](https://www.ifanzalukhu97.com/talks/bedrock-guardrails-prompt-injection/): AWS User Group Medan Meetup — Nov 2026 · 20 Nov 2026 — [Meetup: Event page](https://www.meetup.com/aws-user-group-medan/events/317425412/), [LinkedIn: Photos & recap](https://www.linkedin.com/feed/update/urn:li:activity:7531062323051016192)
+- [Vibe Coding 101](https://www.ifanzalukhu97.com/talks/vibe-coding-101/): SimpliDOTS Internal Sharing Session · 13 Nov 2026
+- [You Have the Idea. AI Can Help You Build It.](https://www.ifanzalukhu97.com/talks/you-have-the-idea/): Sumatera Tech-Logic 2026, Politeknik Negeri Medan · 12 Oct 2026 — [Instagram: Event post](https://www.instagram.com/p/DeRm71tzPYB/), [LinkedIn: Photos & recap](https://www.linkedin.com/posts/ifanzalukhu97_punya-ide-bagus-tapi-nggak-bisa-coding-ugcPost-7519001647650340864-W-ZX)
+- [Automate the Boring Stuff](https://www.ifanzalukhu97.com/talks/automate-the-boring-stuff/): Sekolah Beta — Kelas Hacker Medan (Garuda Spark) · 10 Oct 2026 — [Garuda Spark: Event page](https://app.garudaspark.id/events/sekolah-beta-kelas-hacker-automate-the-boring-stuff), [Instagram: Event post](https://www.instagram.com/p/DeJOQP2IgQU/)
+- [Kiro for .NET: MS SQL Server Optimization in Hours, Not Days](https://www.ifanzalukhu97.com/talks/demo-aws-summit-jkt-2026/): AWS Summit Jakarta 2026, Demo booth · 6 Aug 2026 — [LinkedIn: Event post](https://www.linkedin.com/posts/ifanzalukhu97_awssummit-aws-kiro-ugcPost-7489247028003135489-hC5X/), [LinkedIn: Video & photos](https://www.linkedin.com/posts/ifanzalukhu97_mau-bersih-bersih-galeri-eh-ternyata-masih-ugcPost-7494422537049931776-a3TN/)
+- [Spec Driven Development with Kiro: Why AI Needs Specs, Not Better Prompts](https://www.ifanzalukhu97.com/talks/spec-driven-development-kiro/): Debug Life Indonesia · 24 Jul 2026 — [LinkedIn: Event post](https://www.linkedin.com/feed/update/urn:li:activity:7485880487929057280)
+- [From Problem to Product](https://www.ifanzalukhu97.com/talks/from-problem-to-product/): IEC 2026, Universitas Satya Terra Bhinneka, Medan · 22 Jun 2026 — [Instagram: Event post](https://www.instagram.com/p/DZlxF-GS30F/), [LinkedIn: Photos & recap](https://www.linkedin.com/posts/ifanzalukhu97_senin-kemarin-dapat-kesempatan-untuk-sharing-ugcPost-7475956744578433025-tQPD)
 
 ## Certifications
 
-- [Credly profile](https://www.credly.com/users/ifanzalukhu97): 24 verified badges (Google Cloud & AWS)
-- [AWS Skill Builder](https://skillsprofile.skillbuilder.aws/user/ifanzalukhu97/certification-badges): AWS SimuLearn - AI Practitioner
+- [AWS Certified Solutions Architect – Associate](https://www.credly.com/badges/09a13088-193b-4785-a8a3-508f51d00068): earned Nov 2026, valid until Nov 2029
+- [AWS Certified AI Practitioner](https://www.credly.com/badges/2a6d5493-66a5-4eca-a971-75ec662a01ea): earned Nov 2026, valid until Nov 2029
+- [Future AWS Agent Engineer Nanodegree](https://www.udacity.com/certificate/e/b540b14a-900d-11f1-b473-97c4a04d3f51): Udacity × AWS, Oct 2026 — capstone: multi-agent AI system on AWS (Amazon Bedrock, orchestration, RAG, guardrails, memory, observability)
+- [Credly profile](https://www.credly.com/users/ifanzalukhu97): 26 verified badges (23 Google Cloud, 3 AWS)
+- [AWS Skill Builder](https://skillsprofile.skillbuilder.aws/user/ifanzalukhu97/certification-badges): 2 AWS Certifications, AWS SimuLearn - AI Practitioner training badge, 10 SimuLearn solutions built
 - [Google Cloud Skills Boost](https://www.skills.google/public_profiles/ed12b36a-c4cb-466b-bfb8-83f5fd0b74d1): Diamond League · 47 badges
 - [Microsoft Learn](https://learn.microsoft.com/en-us/users/ifanzalukhu97): Azure AI Engineer Associate, Azure AI Fundamentals · Level 12 · 184 badges
 

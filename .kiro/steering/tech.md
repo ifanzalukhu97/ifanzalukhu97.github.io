@@ -43,8 +43,8 @@ inclusion: always
 
 ## Jekyll Features Used
 
-- **Layouts:** Single layout (`_layouts/default.html`) — all CSS inline di head
-- **Collections:** `_slides` collection (output: false, sort_by: date)
+- **Layouts:** `_layouts/default.html` (all CSS inline di head) + `_layouts/talk.html` (halaman detail talk)
+- **Collections:** `_talks` collection (output: true, permalink /talks/:name/, sort_by: date)
 - **Liquid templating:** Untuk iterate slides di index.html
 - **Front matter:** YAML metadata di slides dan pages
 
@@ -60,7 +60,7 @@ inclusion: always
 
 - **Self-contained HTML** — Setiap slide adalah standalone HTML file (no external deps)
 - **Custom slide engine** — Vanilla JS: keyboard nav, touch gestures, speaker notes, dark/light toggle
-- **Location:** `slides/*.html` (built files) dan `_slides/*.md` (metadata)
+- **Location:** `slides/` (deck, shared assets di `slides/shared/`) dan `_talks/*.md` (metadata)
 
 ## Constraints
 

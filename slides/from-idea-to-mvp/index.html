@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Idea to MVP — Build Less, Learn Faster</title>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+
+<div id="stage">
+
+<!-- =====================================================================
+     CHAPTER 1 — KICKOFF
+     ===================================================================== -->
+
+<!-- S1 · Cover -->
+<section class="slide layout-cover" data-id="s01" data-title="From Idea to MVP" data-chapter="kickoff" data-scene="cover" data-no-footer data-until="13:35">
+  <div class="scene" data-scene-host></div>
+  <div class="cover-illu rise"><div class="illu" data-img="01" data-desc="Kubus lime kecil menyala di atas pedestal, di depan menara blok abu-abu raksasa yang belum jadi. Karakter memilih kubus kecil."></div></div>
+  <div class="cover-text rise">
+    <div class="kicker">Pre-Inkubasi Binus @Medan × Garuda Spark</div>
+    <h1 class="cover-title">From Idea to MVP</h1>
+    <p class="cover-tagline">Build Less, Learn Faster</p>
+    <p class="cover-by">by Ifan Jaya Suswanto Zalukhu</p>
+  </div>
+  <aside class="notes">Halo teman-teman! Kalian udah punya Lean Canvas, udah pitching, udah upload prototype. Jadi hari ini saya nggak akan ngajarin "apa itu MVP" dari nol. Kita bahas satu hal: dari semua yang ada di Lean Canvas kalian, mana yang harus dibangun duluan.
+→ Tapi sebelum itu, saya mau tahu dulu kalian udah sampai mana.</aside>
+</section>
+
+<!-- S2 · Poll -->
+<section class="slide layout-poll" data-id="s02" data-title="Prototype kalian udah sampai mana?" data-chapter="kickoff" data-poll data-until="13:35">
+  <div class="journey" data-step="1">
+    <span class="pill">Lean Canvas ✓</span><span class="arrow">→</span>
+    <span class="pill">Pitching ✓</span><span class="arrow">→</span>
+    <span class="pill lime pulse-pill">MVP · kita di sini</span><span class="arrow">→</span>
+    <span class="pill">Demo Day</span>
+  </div>
+  <div class="poll-head rise">
+    <div class="kicker-row" style="justify-content:center"><span class="kicker">Where we are</span><span class="badge-qq">✋ QUICK QUESTION</span></div>
+    <h2 class="title">Prototype kalian udah sampai mana?</h2>
+  </div>
+  <div class="poll-illu"><div class="illu" data-img="02" data-desc="Tiga karakter di tiga stasiun: kiri pegang HP dengan app jalan, tengah menyusun sketsa wireframe kertas, kanan di papan sticky notes."></div></div>
+  <div class="poll-cards">
+    <div class="card poll-card" data-step="2" style="--d:0ms"><span class="dot" style="background:var(--mint)"></span><p>Udah bisa <b>diklik / dipakai</b></p><span class="poll-count num" data-key="1">0</span></div>
+    <div class="card poll-card" data-step="2" style="--d:120ms"><span class="dot" style="background:#F2C94C"></span><p>Masih <b>desain / screenshot</b></p><span class="poll-count num" data-key="2">0</span></div>
+    <div class="card poll-card" data-step="2" style="--d:240ms"><span class="dot" style="background:var(--muted)"></span><p>Masih <b>konsep di Lean Canvas</b></p><span class="poll-count num" data-key="3">0</span></div>
+  </div>
+  <p class="poll-hope" data-step="3">🎯 Harapannya: habis sesi ini, <span class="lime">semua tim bisa punya prototype / MVP</span>, dibantu AI.</p>
+  <aside class="notes">Lean Canvas itu isinya hipotesis. Pitching itu meyakinkan orang hipotesisnya masuk akal. MVP itu fase membuktikan.
+[QUICK QUESTION] Angkat tangan ya: yang prototype-nya udah bisa diklik? Yang masih desain? Yang masih konsep? Santai, semua posisi valid. (Tekan 1/2/3 untuk isi counter, 0 untuk reset.)
+[Klik terakhir] Harapannya, habis sesi ini semua tim bisa punya prototype / MVP, dibantu AI.
+→ Dan hari ini kita juga bakal build bareng pakai AI.</aside>
+</section>
+
+<!-- S3 · Build with AI teaser -->
+<section class="slide layout-standard" data-id="s03" data-title="Hari ini kita juga build pakai AI" data-chapter="kickoff" data-until="13:35">
+  <div class="text-col rise">
+    <div class="kicker">Build with AI</div>
+    <h2 class="title">Prototype &amp; MVP sekarang bisa dibangun dalam hitungan menit</h2>
+    <p class="small mono">Kiro IDE · Spec-Driven Development</p>
+    <div class="spec-steps">
+      <div class="spec-step" data-step="1" style="--d:0ms"><span class="num">01</span>Requirements</div>
+      <div class="spec-step" data-step="1" style="--d:150ms"><span class="num">02</span>Design</div>
+      <div class="spec-step" data-step="1" style="--d:300ms"><span class="num">03</span>Tasks</div>
+      <div class="spec-step lime-step" data-step="1" style="--d:450ms"><span class="num">04</span>Build</div>
+    </div>
+    <p class="body lime" data-step="2">Nanti kita coba live pakai ide salah satu tim di sini 👀</p>
+  </div>
+  <div class="figure"><div class="illu" data-img="03" data-desc="Karakter menulis di blueprint menyala; tiga kartu (dokumen, diagram, checklist) mengalir ke robot ramah yang merakit panel web page kecil."></div></div>
+  <aside class="notes">Sekilas dulu: hari ini saya pakai Kiro IDE dengan fitur spec-driven development. Bedanya sama asal prompt: kita tulis dulu APA yang mau dibangun dan APA YANG NGGAK dibangun, baru AI yang ngerjain. Detailnya nanti pas demo.
+Info: Binus terpilih jadi satu-satunya universitas di Indonesia di program Kiro Students (akses AI development eksklusif buat Binusian):
+https://binus.ac.id/2026/09/binus-university-terpilih-sebagai-satu-satunya-universitas-di-indonesia-dalam-kiro-students-buka-akses-ai-development-eksklusif-bagi-binusian
+→ Oh iya, saya belum kenalan.</aside>
+</section>
+
+<!-- S4 · About me -->
+<section class="slide layout-mirror" data-id="s04" data-title="Tentang saya" data-chapter="kickoff" data-until="13:35">
+  <div class="figure"><div class="illu" data-img="04" data-desc="Foto kamu (assets/ilustrasi/foto-ifan.jpg) ATAU ilustrasi tangga karier."></div></div>
+  <div class="text-col rise about-col">
+    <div class="kicker">Hi, I'm Ifan</div>
+    <h2 class="title">Awalnya cuma mau ngoding. <span class="lime">Eh, nyasar ke people &amp; product.</span></h2>
+    <ol class="career">
+      <li data-step="1" style="--d:600ms" class="now"><span class="role">Principal Engineer</span><span class="yr">Aug 2026 – now</span></li>
+      <li data-step="1" style="--d:400ms"><span class="role">Head of Engineering</span><span class="yr">Dec 2022 – Jul 2026</span></li>
+      <li data-step="1" style="--d:200ms"><span class="role">Project Manager</span><span class="yr">Mar 2020 – Dec 2022</span></li>
+      <li data-step="1" style="--d:0ms" class="start"><span class="role">Junior Android Developer</span><span class="yr">Aug 2019 – Mar 2020</span></li>
+    </ol>
+    <div class="about-bottom" data-step="2">
+      <div class="journey-chips"><span class="pill outline-lime">Technical</span><span class="arrow">→</span><span class="pill outline-lime">People</span><span class="arrow">→</span><span class="pill outline-lime">Product</span></div>
+      <p class="body white">Satu masalah, <span class="lime">banyak sudut pandang.</span></p>
+    </div>
+    <p class="community" data-step="2" style="--d:200ms">AWS Community Builder · Organizer AWS User Group Medan · Coreteam GDG Medan</p>
+  </div>
+  <aside class="notes">Saya sekarang Principal Engineer di SimpliDOTS, SaaS SFA & DMS untuk distributor dan principal FMCG.
+Awalnya saya murni technical: masuk sebagai Junior Android Developer. Terus "nggak sengaja" ke-involve ngurus orang dan produk: jadi Project Manager, lalu Head of Engineering, dan sekarang balik lebih ke technical sebagai Principal Engineer.
+Campuran technical, people, dan product ini yang bikin saya terbiasa lihat satu masalah dari beberapa sisi. Di luar kantor, saya juga aktif di komunitas: AWS Community Builder, organizer AWS User Group Medan, dan coreteam GDG Medan.
+→ Dan dari sisi-sisi itu, ada satu pelajaran yang paling sering kami temui.</aside>
+</section>
+
+<!-- =====================================================================
+     CHAPTER 2 — STORIES
+     ===================================================================== -->
+
+<!-- S5 · User nggak peduli tech stack -->
+<section class="slide layout-statement" data-id="s05" data-title="User nggak peduli tech stack kita" data-chapter="stories" data-until="13:55">
+  <div class="figure"><div class="illu" data-img="05" data-desc="User hanya melihat HP dengan chart sederhana, sementara di belakangnya developer berdebat di atas tumpukan blok tools teknologi warna-warni."></div></div>
+  <div class="statement-col rise">
+    <div class="kicker">Lesson #0</div>
+    <h2 class="title-xl">User nggak peduli kita pakai teknologi apa.</h2>
+    <p class="lead lime" data-step="1">Teknologi cuma tools. Yang user peduli: masalahnya beres.</p>
+    <div class="card quote-card" data-step="2">
+      <p class="quote">“Gimana caranya saya bisa akses report customer saya dari HP, tablet, iOS, Android…?”</p>
+      <p class="quote-src">— SUPERVISOR DISTRIBUTOR</p>
+    </div>
+  </div>
+  <aside class="notes">Ini salah satu use case di kami. User itu nggak peduli teknologi apa yang kita pakai, teknologi itu cuma tools. Yang dia peduli: masalah dia beres.
+Dulu ada kebutuhan dari supervisor distributor: gimana caranya saya bisa akses report data customer saya dari HP, tablet, iOS, Android, dan lain-lain.
+→ Kira-kira kalau kalian jadi developernya, kalian bikin apa?</aside>
+</section>
+
+<!-- S6 · Story #1 PWA + showcase -->
+<section class="slide layout-standard" data-id="s06" data-title="Kami nggak bikin 3 aplikasi" data-chapter="stories" data-open="showcaseSmhUrl,showcaseSpvUrl" data-until="13:55">
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="kicker">Story #1</span><span class="badge-live" data-step="5">LIVE SHOWCASE</span></div>
+    <h2 class="title">Kami nggak bikin 3 aplikasi</h2>
+    <div class="row three-apps" data-step="1">
+      <div class="card app-card strike" data-strike-step="3" data-dim-step="3"><b>Android</b><span>Kotlin</span></div>
+      <div class="card app-card strike" data-strike-step="3" data-dim-step="3"><b>iOS</b><span>Swift</span></div>
+      <div class="card app-card strike" data-strike-step="3" data-dim-step="3"><b>Web</b><span>App</span></div>
+    </div>
+    <p class="body" data-step="2">User minta aplikasi native… atau minta <span class="hl">bisa akses dengan nyaman</span>?</p>
+    <div class="card glow pwa-card" data-step="3">
+      <span class="label">Yang kami bangun</span>
+      <h3>1 Web App · Responsive · PWA</h3>
+      <div class="chips"><span class="pill">📱 HP</span><span class="pill">📲 Tablet</span><span class="pill">💻 Laptop</span></div>
+    </div>
+    <div class="stack" data-step="4">
+      <p class="lead white">…dan masih dipakai sampai sekarang.</p>
+      <span class="tag-gr">Getting Real · Scale Later · It's a Problem When It's a Problem</span>
+    </div>
+  </div>
+  <div class="figure">
+    <div class="illu" data-img="06" data-off-step="5" data-desc="Satu jendela browser menyala di tengah memancarkan cahaya ke HP, tablet, dan laptop; tiga crane konstruksi kecil terbengkalai di belakang."></div>
+    <div class="showcase" data-step="5">
+      <div class="browser-frame">
+        <div class="bf-bar"><i></i><i></i><i></i><span>SMH · app.simplidots.co.id</span></div>
+        <div class="illu shot" data-img="smh" data-dir="assets/showcase" data-desc="Screenshot SMH → assets/showcase/smh.png"></div>
+      </div>
+      <div class="phone-frame">
+        <div class="illu shot" data-img="spv" data-dir="assets/showcase" data-desc="Screenshot SPV → assets/showcase/spv.png"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Insting developer: bikin native Android pakai Kotlin, iOS pakai Swift, plus web. Tim kecil, tiga codebase, kewalahan.
+Tapi user nggak pernah minta Kotlin. Dia minta bisa akses dengan nyaman. Jadi kami bikin satu web app responsive dengan PWA, bisa di-install ke home screen. Dan itu dipakai sampai sekarang.
+[Step 5 = SHOWCASE: tekan D → buka SMH (app.simplidots.co.id), D lagi → buka SPV (spv.simplidots.co.id). Pakai akun demo / data dummy!]
+→ Kasus berikutnya: user minta A, ternyata butuhnya B.</aside>
+</section>
+
+<!-- S7 · Story #2a network -->
+<section class="slide layout-standard" data-id="s07" data-title="Mereka minta sistem baru" data-chapter="stories" data-scene="network" data-until="13:55">
+  <div class="text-col rise">
+    <div class="kicker">Story #2</div>
+    <h2 class="title">Mereka minta sistem baru. Kami interview dulu.</h2>
+    <div class="legend"><span><i style="background:var(--lime)"></i>Principal</span><span><i style="background:var(--cobalt)"></i>Distributor</span></div>
+    <div class="card caption" data-step="1" data-dim-step="2">
+      <span class="label">Request principal</span>
+      <p>“Semua distributor pakai aplikasi kami ya.”</p>
+      <div class="chips" style="margin-top:12px"><span class="pill">Excel</span><span class="pill">CSV</span><span class="pill">XML</span><span class="pill">TXT</span></div>
+    </div>
+    <div class="card caption cobalt-b" data-step="2">
+      <span class="label">Realita lapangan</span>
+      <p><b>Banyak distributor ⇄ banyak principal.</b> Tiap principal bawa aplikasinya sendiri.</p>
+    </div>
+    <p class="body lime" data-step="3">“Selama ini kirim datanya gimana?” → <b class="lime">“By file, tiap sore.”</b></p>
+  </div>
+  <div class="figure">
+    <div class="scene" data-scene-host style="inset:0"></div>
+    <div class="scene-fallback">
+      <div class="illu" data-off-step="2" data-desc="Satu menara korporat tinggi terhubung garis menyala ke banyak gudang kecil di bawah (1 principal → banyak distributor)."></div>
+      <div class="illu abs" data-step="2" data-desc="Banyak gudang distributor dan banyak menara principal saling terhubung silang (many-to-many), tiap gudang tertimbun jendela aplikasi warna-warni."></div>
+    </div>
+  </div>
+  <aside class="notes">Principal minta: data dari distributor formatnya beda-beda, ada Excel, CSV, XML, TXT, nama kolomnya beda. Mau semua distributor pakai aplikasi kita. Kebanyakan orang langsung build.
+[Klik 2 — plot twist] Tapi waktu kami interview distributor… ternyata hubungannya many-to-many: 1 principal punya banyak distributor, dan 1 distributor juga pegang banyak principal. Tiap principal bawa aplikasinya sendiri. Tambah 1 aplikasi lagi? Makin ribet, nggak bakal dipakai.
+Lalu kami tanya: selama ini kirim data gimana? "By file, tiap sore."
+→ Dari jawaban itu solusinya berubah total.</aside>
+</section>
+
+<!-- S8 · Story #2b middleware -->
+<section class="slide layout-diagram" data-id="s08" data-title="Bukan sistem baru, cukup middleware" data-chapter="stories" data-scene="middleware" data-until="13:55">
+  <div class="diagram-head rise">
+    <div class="kicker">Story #2 · The solution</div>
+    <h2 class="title">Bukan sistem baru. Cukup middleware.</h2>
+  </div>
+  <div class="diagram-stage">
+    <div class="scene" data-scene-host style="inset:0"></div>
+    <div class="scene-fallback"><div class="illu" data-desc="File beda bentuk masuk ke mesin sortir ramah di tengah, keluar jadi kubus lime seragam di conveyor menuju menara."></div></div>
+  </div>
+  <div class="flow-labels" data-step="1">
+    <div><span class="num">01</span>Distributor upload file<br><span class="muted">seperti biasa</span></div>
+    <div class="mid"><span class="num">02</span>Mapper<br><span class="muted">mapping · cleaning</span></div>
+    <div><span class="num">03</span>Format sesuai<br><span class="muted">tiap principal</span></div>
+  </div>
+  <div class="winwin">
+    <div class="card" data-step="2" style="--d:0ms"><span class="label">Distributor</span><p>Flow nggak berubah</p></div>
+    <div class="card" data-step="2" style="--d:120ms"><span class="label">Principal</span><p>Data rapi &amp; seragam</p></div>
+    <div class="card" data-step="2" style="--d:240ms"><span class="label">Tim dev</span><p>Low effort</p></div>
+    <div class="lesson" data-step="3"><p class="lead lime">User sering bawa solusi, bukan masalah.</p><span class="tag-gr">Getting Real · What's the Problem?</span></div>
+  </div>
+  <aside class="notes">Distributor cukup upload file yang udah biasa mereka kirim, middleware yang mapping dan cleaning sesuai format tiap principal. Distributor happy karena flow-nya nggak berubah, principal dapat data, kami development-nya ringan.
+Pelajarannya: interview SEMUA pihak, bukan cuma yang bayar. Kalau solusi kalian punya 2–3 pihak, udah interview semua pihak, atau baru satu sisi?
+→ Cerita ketiga: soal fitur yang "nanti aja".</aside>
+</section>
+
+<!-- S9 · Story #3 invoice -->
+<section class="slide layout-mirror" data-id="s09" data-title="Cash dulu, QRIS belakangan" data-chapter="stories" data-until="13:55">
+  <div class="figure"><div class="illu" data-img="09" data-desc="Salesman menyerahkan amplop cash di konter toko kecil; jalan setapak menuju pedestal menyala dengan pola tile mirip QR di kejauhan."></div></div>
+  <div class="text-col rise">
+    <div class="kicker">Story #3</div>
+    <h2 class="title">Cash dulu, QRIS belakangan</h2>
+    <ol class="vtimeline">
+      <li data-step="1"><span class="vt-dot"></span><b>Rilis core:</b> catat tagihan &amp; collection (cash)</li>
+      <li data-step="2"><span class="vt-dot"></span><b>Feedback lapangan</b>
+        <div class="chips findings">
+          <span class="pill coral" data-step="2" style="--d:150ms">Uang dibawa lari</span>
+          <span class="pill coral" data-step="2" style="--d:300ms">Setor ≠ input</span>
+          <span class="pill coral" data-step="2" style="--d:450ms">Uang palsu</span>
+          <span class="pill coral" data-step="2" style="--d:600ms">Tagih tanpa ke toko</span>
+        </div>
+      </li>
+      <li data-step="3"><span class="vt-dot lime"></span><b>Baru:</b> VA / QRIS</li>
+    </ol>
+    <div class="stack" data-step="3" style="--d:200ms">
+      <p class="body lime">Tanpa core yang dirilis, insight ini nggak akan pernah kami dapat.</p>
+      <span class="tag-gr">Getting Real · Build Less · Rinse and Repeat</span>
+    </div>
+  </div>
+  <aside class="notes">Fitur penagihan awalnya simpel: salesman terima cash dari toko, dicatat di sistem. VA, QRIS, report real-time, itu semua nanti.
+Setelah core dipakai, baru muncul request QRIS. Kami interview kenapa: ternyata ada salesman bawa lari uang, nominal setor beda sama input, uang palsu, dan dengan QRIS penagihan bisa online tanpa ke toko.
+Kalau QRIS kami bikin dari awal, itu berdasarkan tebakan, bukan masalah nyata.
+→ Cerita terakhir: kami pernah jualan fitur yang belum ada.</aside>
+</section>
+
+<!-- S10 · Story #4 landing page -->
+<section class="slide layout-standard" data-id="s10" data-title="Jual dulu, bangun belakangan" data-chapter="stories" data-open="roUrl" data-until="13:55">
+  <div class="text-col rise">
+    <div class="kicker">Story #4</div>
+    <h2 class="title">Jual dulu, bangun belakangan</h2>
+    <p class="small mono">Portal Principal &amp; Route Optimization (RO) · <a class="slide-link" href="https://www.simplidots.com/produk-delivery-route-optimization/" target="_blank" rel="noopener">lihat halaman RO ↗</a></p>
+    <ol class="steps-list">
+      <li data-step="1" style="--d:0ms"><span class="num">01</span>Bikin landing page</li>
+      <li data-step="1" style="--d:150ms"><span class="num">02</span>Calon client daftar</li>
+      <li data-step="2" style="--d:0ms"><span class="num">03</span>Sales call</li>
+      <li data-step="2" style="--d:150ms"><span class="num">04</span>Validasi kebutuhan</li>
+      <li data-step="2" style="--d:300ms"><span class="num">05</span>Baru tentukan scope</li>
+    </ol>
+    <div class="card cobalt-b" data-step="3"><p>Ini bukan MVP. Ini <b>smoke test</b>: ngetes minat sebelum invest development.</p></div>
+    <p class="body lime" data-step="4">Cara yang sama, kita praktikkan live sebentar lagi →</p>
+  </div>
+  <div class="figure"><div class="illu" data-img="10" data-desc="Etalase toko kecil tertutup tirai (vibe coming soon, tanpa teks); antrean pendek karakter menulis nama di clipboard."></div></div>
+  <aside class="notes">Untuk Portal Principal dan RO, kami bikin landing page dulu. Yang daftar ditelpon sales, digali kebutuhannya: rencana kita cocok nggak, udah cover semua nggak.
+[Klik link "lihat halaman RO ↗" atau tekan D → https://www.simplidots.com/produk-delivery-route-optimization/]
+Ingat ya, landing page itu bukan MVP, itu smoke test. Dan ini insight penting: nggak semua validasi butuh software.
+→ Sebelum lanjut, saya mau jujur soal sumber pelajaran-pelajaran ini.</aside>
+</section>
+
+<!-- S11 · Getting Real -->
+<section class="slide layout-mirror" data-id="s11" data-title="Belajar & validasi dari Getting Real" data-chapter="stories" data-until="13:55">
+  <div class="figure"><div class="illu" data-img="11" data-desc="Buku terbuka menyala dengan lampu bohlam naik dari dalamnya; karakter bertransformasi dari memegang laptop menjadi memegang kompas. JANGAN gambar cover buku asli."></div></div>
+  <div class="text-col rise">
+    <div class="kicker">Credit where it's due</div>
+    <h2 class="title">Banyak dari cerita &amp; lesson tadi, saya belajar dan dapat validasinya dari sini</h2>
+    <div class="card book-card">
+      <h3>Getting Real</h3>
+      <p class="muted">Basecamp · <span class="mono lime">basecamp.com/gettingreal</span></p>
+    </div>
+    <div class="shift" data-step="1">
+      <span class="pill strike" data-strike-step="1" style="--d:200ms">Software developer</span>
+      <span class="arrow mono lime">→</span>
+      <span class="pill lime">Product engineer</span>
+    </div>
+    <div class="gr-table" data-step="2">
+      <div><span>Scale Later</span><b>Story #1</b></div>
+      <div><span>What's the Problem?</span><b>Story #2</b></div>
+      <div><span>Build Less</span><b>Story #3</b></div>
+      <div><span>Launch on Time &amp; on Budget</span><b>nanti</b></div>
+    </div>
+  </div>
+  <aside class="notes">Cerita-cerita tadi memang pengalaman kami sendiri. Tapi banyak lesson-nya saya pelajari, dan dapat validasinya, dari Getting Real dari Basecamp.
+Dulu saya mikirnya gimana bikin software yang bagus secara teknis. Setelah baca ini, pertanyaannya berubah: apa yang sebenarnya dibutuhkan, dan cara paling sederhana ngasih value-nya. Bisa dibaca gratis online.
+→ Oke, cukup cerita. Sekarang kita praktik.</aside>
+</section>
+
+<!-- =====================================================================
+     CHAPTER 3 — BUILD
+     ===================================================================== -->
+
+<!-- S12 · LIVE DEMO kickoff -->
+<section class="slide layout-standard" data-id="s12" data-title="Landing page dulu, app belakangan" data-chapter="build" data-copy="#prompt-washhub" data-until="14:05">
+  <div class="text-col rise demo-col">
+    <div class="kicker-row"><span class="badge-live">LIVE DEMO</span><span class="kicker">Kiro · Spec-driven</span></div>
+    <h2 class="title">Sebelum bikin app WashHub, tes dulu: ada yang mau nggak?</h2>
+    <div class="card glow" data-step="1">
+      <span class="label">Riskiest assumption</span>
+      <p>“Pemilik mobil di Medan mau booking slot cuci <b>online</b>?”</p>
+    </div>
+    <div class="anatomy" data-step="2">
+      <span class="pill" style="--d:0ms">Produk</span>
+      <span class="pill" style="--d:60ms">Pain point</span>
+      <span class="pill" style="--d:120ms">Unique value</span>
+      <span class="pill" style="--d:180ms">Cara kerja</span>
+      <span class="pill outline-lime" style="--d:240ms">CTA · Early access</span>
+      <span class="pill outline-lime" style="--d:300ms">CTA · Schedule call</span>
+    </div>
+    <div class="not-build" data-step="3">
+      <span class="small mono">Yang TIDAK kita bangun:</span>
+      <div class="chips">
+        <span class="pill coral strike" data-strike-step="3">login</span>
+        <span class="pill coral strike" data-strike-step="3">booking system</span>
+        <span class="pill coral strike" data-strike-step="3">payment</span>
+        <span class="pill coral strike" data-strike-step="3">dashboard</span>
+      </div>
+    </div>
+  </div>
+  <div class="figure"><div class="illu" data-img="12" data-desc="Robot ramah membangun satu panel web page di panggung sementara karakter memegang checklist pendek; blueprint aplikasi besar tergeletak dicoret di lantai."></div></div>
+  <template id="prompt-washhub">Buatkan landing page marketing untuk validasi ide startup "WashHub".
+Tujuan: menguji apakah pemilik mobil di Medan tertarik booking slot cuci mobil (doorsmeer) secara online.
+Ini BUKAN aplikasi. Cukup 1 halaman statis, mobile-first, bahasa Indonesia, tone santai.
+
+Section yang wajib ada:
+1. Hero: nama produk, headline "Cuci mobil tanpa antre", subheadline, tombol CTA.
+2. Pain point: 3 masalah (antre lama, tidak tahu slot kosong, susah bandingkan harga).
+3. Unique value: kenapa WashHub beda dari datang langsung / chat WA / Google Maps.
+4. Solusi: cara kerja 3 langkah (pilih doorsmeer → pilih jam → datang).
+5. CTA "Daftar Early Access": form nama, no WhatsApp, area/kecamatan, frekuensi cuci per bulan.
+6. CTA "Jadwalkan Call 15 Menit": tombol ke link penjadwalan (pakai placeholder URL).
+7. Section kecil untuk pemilik doorsmeer: "Gabung jadi mitra pertama" (tombol ke WhatsApp, placeholder).
+8. Footer.
+
+Form early access cukup kirim ke Google Form / placeholder endpoint. Jangan buat backend.
+JANGAN buat: login, sistem booking, payment, dashboard, database, peta.
+Copy harus jujur: sebut "segera hadir / early access", jangan klaim fitur sudah tersedia.</template>
+  <aside class="notes">Kita pakai ide WashHub dari salah satu tim di sini, terima kasih ya udah mau jadi kelinci percobaan 🙏. Riskiest assumption-nya: orang mau booking cuci online nggak? Itu belum perlu dijawab pakai sistem booking. Kita bikin landing page dulu.
+[Tekan D → prompt ter-copy. Paste di Kiro (Spec), tunjukkan requirements.md, hapus live kalau AI nambahin login/payment, jalankan tasks.]
+Kita biarin dia kerja, kita lanjut.
+→ Sambil nunggu: sebenarnya bedanya prototype sama MVP apa?</aside>
+</section>
+
+<!-- S13 · Prototype ≠ MVP -->
+<section class="slide layout-standard" data-id="s13" data-title="Prototype ≠ MVP" data-chapter="build" data-until="14:25">
+  <div class="text-col rise">
+    <div class="kicker">Toolkit #1</div>
+    <h2 class="title-xl">Prototype ≠ MVP</h2>
+    <div class="card cobalt-b" data-step="1">
+      <span class="label">Prototype</span>
+      <h3>Menguji konsep &amp; alur</h3>
+      <p class="muted">Sketsa, Figma, clickable · feedback dari tester</p>
+    </div>
+    <div class="card glow" data-step="2">
+      <span class="label" style="color:var(--lime)">MVP</span>
+      <h3>Menguji ada yang pakai / bayar</h3>
+      <p class="muted">Dipakai user nyata (boleh manual di belakang) · feedback dari early adopter</p>
+    </div>
+    <p class="body" data-step="3"><span class="lime">“Better half a product than a half-assed product.”</span> <span class="small">— Getting Real</span></p>
+  </div>
+  <div class="figure"><div class="illu" data-img="13" data-desc="Kiri: model mobil kardus cantik di atas stand display. Kanan: karakter senang naik skateboard sederhana di jalan."></div></div>
+  <aside class="notes">Prototype Figma yang cantik itu bagus, tapi baru jawab "orang ngerti cara pakainya nggak". Belum jawab "orang butuh nggak".
+Kebanyakan yang kalian upload masih di level prototype, dan itu wajar. Next step-nya: taruh di depan user beneran.
+→ Terus yang dites duluan apa? Ini pertanyaan paling penting hari ini.</aside>
+</section>
+
+<!-- S14 · Riskiest assumption -->
+<section class="slide layout-center" data-id="s14" data-title="Tes asumsi paling menakutkan duluan" data-chapter="build" data-until="14:25">
+  <div class="backdrop"><div class="illu faint" data-img="14" data-desc="Menara blok yang goyah; karakter hati-hati mengecek satu blok lime menyala di dasar pakai kaca pembesar."></div></div>
+  <div class="center-head rise">
+    <div class="kicker">Toolkit #2 · Riskiest assumption</div>
+    <h2 class="title-xl">“Kalau asumsi ini salah, ide saya mati.”</h2>
+  </div>
+  <div class="risk-cards">
+    <div class="card" data-step="1"><span class="label">Desirability</span><h3>Orang mau nggak?</h3><p class="muted">contoh: sewa baju vs beli</p></div>
+    <div class="card" data-step="2"><span class="label">Feasibility</span><h3>Bisa dibikin nggak?</h3><p class="muted">contoh: daya alat portable cukup?</p></div>
+    <div class="card" data-step="3"><span class="label">Viability</span><h3>Ada yang bayar nggak?</h3><p class="muted">contoh: perusahaan mau bayar komisi?</p></div>
+  </div>
+  <p class="center-takeaway lead" data-step="4"><span class="lime">MVP</span> = eksperimen termurah untuk tes asumsi paling berisiko.</p>
+  <aside class="notes">MVP itu bukan "fitur paling sedikit". MVP itu eksperimen paling murah untuk ngetes asumsi paling berisiko.
+Contoh dari Lean Canvas kalian (sebut lisan): sewa vs beli (SLOUNGER), daya Peltier dari power bank (HYDRO CHARGE), perusahaan mau bayar komisi 12 bulan (Merit).
+Kalau risiko terbesar kalian "orang mau bayar nggak", bikin app canggih duluan itu ngetes hal yang salah.
+→ Dan cara ngetesnya nggak harus bikin app.</aside>
+</section>
+
+<!-- S15 · Menu MVP -->
+<section class="slide layout-grid" data-id="s15" data-title="Nggak semua MVP itu aplikasi" data-chapter="build" data-until="14:25">
+  <div class="grid-head rise">
+    <div class="kicker">Toolkit #3</div>
+    <h2 class="title">Nggak semua MVP itu aplikasi</h2>
+  </div>
+  <div class="grid-illu"><div class="illu" data-img="15" data-desc="Papan menu food-truck dengan 7 tile ikon (landing page, chat bubble, topi penyihir, gear, puzzle, circuit board, tenda pop-up)."></div></div>
+  <div class="menu-grid">
+    <div class="card glow" data-step="1" style="--d:0ms"><span class="label">01 · Smoke test</span><h3>Landing page</h3><p>Tes minat <span class="lime">← yang barusan kita bikin</span></p></div>
+    <div class="card" data-step="1" style="--d:80ms"><span class="label">02 · Concierge</span><h3>Layani manual</h3><p>WA + Google Sheet</p></div>
+    <div class="card" data-step="1" style="--d:160ms"><span class="label">03 · Wizard of Oz</span><h3>Kelihatan AI</h3><p>Di belakang: manusia</p></div>
+    <div class="card" data-step="1" style="--d:240ms"><span class="label">04 · Single-feature</span><h3>1 fitur inti</h3><p>Dibangun beneran</p></div>
+    <div class="card" data-step="1" style="--d:320ms"><span class="label">05 · No / low-code</span><h3>Rakit, bukan coding</h3><p>Google Form, n8n, Activepieces</p></div>
+    <div class="card" data-step="1" style="--d:400ms"><span class="label">06 · Hardware</span><h3>Works-like</h3><p>Breadboard jalan + pre-order</p></div>
+    <div class="card" data-step="1" style="--d:480ms"><span class="label">07 · Pop-up / pilot</span><h3>1 lokasi</h3><p>1 weekend, skala kecil</p></div>
+  </div>
+  <aside class="notes">Ingat middleware tadi? Solusinya lebih kecil dari request. MVP kalian juga boleh lebih kecil dari aplikasi.
+Kalau AI-nya belum ada, kalian sendiri dulu yang jadi AI-nya. Kalau 10 user pertama bisa dilayani via WhatsApp, kenapa bikin app?
+→ Oke, tapi gimana kalau deadline mepet dan fitur banyak?</aside>
+</section>
+
+<!-- S16 · Time People Scope -->
+<section class="slide layout-mirror" data-id="s16" data-title="Time fix? Turunkan scope" data-chapter="build" data-until="14:25">
+  <div class="figure"><div class="illu" data-img="16" data-desc="Segitiga besar: dua sudut dikunci gembok (jam, orang), sudut ketiga berupa slider elastis; karakter memangkas tumpukan blok berlebih."></div></div>
+  <div class="text-col rise">
+    <div class="kicker">Toolkit #4</div>
+    <h2 class="title">Time fix? Yang diturunkan scope.</h2>
+    <div class="card">
+      <div class="scenario"><span class="pill"><span class="num">8</span> fitur</span><span class="pill">estimasi <span class="num">3</span> bulan</span><span class="pill">user mau <span class="num">1</span> bulan</span></div>
+      <p class="lead white" style="margin-top:14px">Kalian ngapain? 🤔</p>
+    </div>
+    <div class="tps" data-step="1">
+      <div class="tps-item"><span>🔒</span><b>TIME</b></div>
+      <div class="tps-item"><span>🔒</span><b>PEOPLE</b><em>nambah orang ≠ lebih cepat</em></div>
+      <div class="tps-item glow-item"><span>↔</span><b>SCOPE</b></div>
+    </div>
+    <div class="must-later" data-step="2">
+      <div class="card glow"><span class="label" style="color:var(--lime)">Must</span><p>3 fitur supaya bisnis jalan</p></div>
+      <div class="card"><span class="label">Later</span><p>5 sisanya, fase berikutnya</p></div>
+    </div>
+    <span class="tag-gr" data-step="2">Getting Real · Launch on Time and on Budget</span>
+  </div>
+  <aside class="notes">[Pause, tanya ruangan dulu.] Time udah fix, mau nambah orang? Harus hiring, belum tentu cocok, harus onboarding, bisa malah memperlambat. Jadi yang realistis: scope.
+Tanya user: dari 8 fitur, kalau cuma bisa 3, mana yang wajib supaya bisnis jalan?
+Buat kalian: Demo Day itu fix, tim 3–4 orang itu fix. Satu-satunya tuas: scope.
+→ Ini juga alasan cara kerja kita berubah dari dulu ke sekarang.</aside>
+</section>
+
+<!-- S17 · Waterfall vs iterative -->
+<section class="slide layout-flows" data-id="s17" data-title="Waterfall vs iterative" data-chapter="build" data-until="14:25">
+  <div class="flows-illu"><div class="illu" data-img="17" data-desc="Kiri: air terjun tangga dengan blok jatuh di ujung. Kanan: lintasan melingkar dengan kereta kecil berputar terus."></div></div>
+  <div class="flows-head rise">
+    <div class="kicker">Before · After</div>
+    <h2 class="title">Dulu: rencanain semua.<br>Sekarang: belajar tiap putaran.</h2>
+  </div>
+  <div class="flow-row waterfall" data-step="1">
+    <span class="flow-label mono">DULU</span>
+    <div class="flow">
+      <span class="pill" style="--d:0ms">Requirement</span><span class="arrow">→</span>
+      <span class="pill">Design</span><span class="arrow">→</span>
+      <span class="pill">Build</span><span class="arrow">→</span>
+      <span class="pill">Test</span><span class="arrow">→</span>
+      <span class="pill">Launch</span><span class="arrow">→</span>
+      <span class="coral wf-end">…ternyata nggak ada yang pakai? 😶</span>
+    </div>
+  </div>
+  <div class="flow-row iterative" data-step="2">
+    <span class="flow-label mono lime">SEKARANG</span>
+    <div class="flow">
+      <span class="pill outline-lime">Idea</span><span class="arrow">→</span>
+      <span class="pill outline-lime">Prototype</span><span class="arrow">→</span>
+      <span class="pill outline-lime">Feedback</span><span class="arrow">→</span>
+      <span class="pill outline-lime">Improve</span>
+      <svg class="loop-icon" viewBox="0 0 48 48"><path d="M38 14a16 16 0 1 0 4 12" fill="none" stroke="#C8F169" stroke-width="4" stroke-linecap="round"/><path d="M40 4v11H29" fill="none" stroke="#C8F169" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="lime mono" style="font-size:24px">repeat</span>
+    </div>
+  </div>
+  <p class="flows-note small" data-step="3">Waterfall nggak selalu jelek, cocok kalau requirement udah jelas. Startup tahap kalian? <span class="lime">Masih penuh ketidakpastian.</span> <span class="tag-gr" style="margin-left:12px">Getting Real · Rinse and Repeat</span></p>
+  <aside class="notes">Dulu kita bayangin software itu linear: kumpulin requirement, desain, develop, test, launch. Masalahnya, kalau asumsi awal salah, kita baru tahu di akhir.
+Iterative bikin kita tahu lebih cepat. Bukan berarti waterfall salah, tapi untuk tahap kalian, feedback cepat jauh lebih berharga.
+→ [Opsional: switch ke Kiro, cek hasil landing page WashHub, sesuaikan dengan kondisi di lapangan.] Terakhir soal AI: vibe coding vs spec.</aside>
+</section>
+
+<!-- S19 · Vibe vs Spec -->
+<section class="slide layout-compare" data-id="s19" data-title="Vibe coding vs spec-driven" data-chapter="build" data-until="14:35">
+  <div class="backdrop"><div class="illu faint" data-img="19" data-desc="Kiri: karakter freestyle dengan cipratan cat dan robot meniru berantakan. Kanan: karakter dengan blueprint dan robot mengikuti rapi. Perisai kecil melayang di tengah."></div></div>
+  <div class="compare-head rise">
+    <div class="kicker">Toolkit #5 · AI</div>
+    <h2 class="title">AI mempercepat build.<br>Bukan memastikan yang di-build benar.</h2>
+  </div>
+  <div class="compare-cols">
+    <div class="card cobalt-b" data-step="1">
+      <span class="label">Vibe coding</span>
+      <div class="flow"><span class="pill">Prompt</span><span class="arrow">→</span><span class="pill">Generate</span><span class="arrow">→</span><span class="pill">Coba</span><span class="arrow">→</span><span class="pill">Fix</span></div>
+      <p class="muted" style="margin-top:18px">Cocok: eksplorasi cepat, 1 layar, throwaway</p>
+    </div>
+    <div class="card mint-b shield" data-step="3">
+      <div class="shield-icon">🛡️</div>
+      <p><b>Build less ≠ skip quality.</b></p>
+      <p class="muted">Data pribadi &amp; uang → security dari hari pertama.</p>
+    </div>
+    <div class="card glow" data-step="2">
+      <span class="label" style="color:var(--lime)">Spec-driven</span>
+      <div class="flow"><span class="pill">Requirements</span><span class="arrow">→</span><span class="pill">Design</span><span class="arrow">→</span><span class="pill">Tasks</span><span class="arrow">→</span><span class="pill lime">Build</span></div>
+      <p class="muted" style="margin-top:18px">Cocok: fitur saling terkait, mau dilanjut</p>
+    </div>
+  </div>
+  <aside class="notes">Spec itu tempat kalian menulis keputusan scope, termasuk apa yang nggak dibangun.
+Dan build less bukan berarti skip kualitas: kalau MVP kalian pegang data pribadi atau uang, security tetap wajib dari awal. Yang dikurangi itu scope, bukan tanggung jawab.
+Buat tim hardware: AI bisa bantu app companion, tapi MVP kalian adalah bukti alatnya jalan.
+→ Sekarang giliran karya kalian.</aside>
+</section>
+
+<!-- =====================================================================
+     CHAPTER 4 — YOUR MVP
+     ===================================================================== -->
+
+<!-- S20 · 5 pola -->
+<section class="slide layout-grid" data-id="s20" data-title="5 pola dari Lean Canvas kalian" data-chapter="mvp" data-until="14:45">
+  <div class="backdrop"><div class="illu faint" data-img="20" data-desc="Cermin besar memantulkan lima pulau kecil melayang, masing-masing dengan objek berbeda (tumpukan app, jembatan dua sisi, otak robot, circuit board, booth pop-up)."></div></div>
+  <div class="grid-head rise" style="width:1500px">
+    <div class="kicker">Your MVP · Patterns</div>
+    <h2 class="title">Saya baca 18 Lean Canvas kalian. Ini polanya.</h2>
+  </div>
+  <div class="pattern-grid">
+    <div class="card" data-step="1"><span class="label">01</span><h3>Super-app syndrome</h3><p>→ Pilih <b>1 fitur</b> yang jawab problem #1</p></div>
+    <div class="card" data-step="2"><span class="label">02</span><h3>Marketplace ayam-telur</h3><p>→ Mulai <b>1 sisi</b> + concierge</p></div>
+    <div class="card" data-step="3"><span class="label">03</span><h3>AI sebagai core</h3><p>→ <b>Wizard of Oz</b> dulu</p></div>
+    <div class="card" data-step="4"><span class="label">04</span><h3>Hardware</h3><p>→ <b>Works-like</b> prototype + pre-order</p></div>
+    <div class="card" data-step="5"><span class="label">05</span><h3>Bisnisnya bukan app</h3><p>→ <b>Jalanin jasanya</b> skala kecil</p></div>
+  </div>
+  <aside class="notes">Ini bukan kritik, ini pola. Dan pola ini juga terjadi di perusahaan beneran, termasuk di kami dulu. Coba cek tim kalian masuk pola yang mana.
+(Kalau mau, sebut tim secara lisan.) Bonus: kalau pasar kalian udah ramai, pertanyaan MVP-nya "kenapa orang pindah ke kalian, bukan ke yang gratis?"
+→ Sekarang kita bedah langsung beberapa karya.</aside>
+</section>
+
+<!-- S22 · MVP One-Pager -->
+<section class="slide layout-form" data-id="s22" data-title="MVP One-Pager" data-chapter="mvp" data-until="15:20">
+  <div class="form-head rise">
+    <div class="kicker">Your turn</div>
+    <h2 class="title">Isi MVP One-Pager tim kalian</h2>
+  </div>
+  <div class="form-timer"><span class="timer big" data-seconds="600">10:00</span><span class="small mono">TEKAN T</span></div>
+  <div class="form-grid">
+    <div class="card"><span class="num">1</span>Problem #1</div>
+    <div class="card"><span class="num">2</span>Early adopter</div>
+    <div class="card"><span class="num">3</span>Riskiest assumption<em>D / F / V</em></div>
+    <div class="card"><span class="num">4</span>Jenis MVP</div>
+    <div class="card"><span class="num">5</span>MUST<em>maks 3</em></div>
+    <div class="card"><span class="num">6</span>LATER</div>
+    <div class="card hl7"><span class="num">7</span>Eksperimen 14 hari<em>+ angka sukses</em></div>
+    <div class="card"><span class="num">8</span>Kalau gagal?</div>
+  </div>
+  <div class="form-foot">
+    <p class="lead" data-step="1"><span class="lime">Nggak ada angka sukses</span> = bukan eksperimen, tapi harapan.</p>
+    <div class="form-qr"><div class="qr" data-url-key="onePagerUrl" style="width:150px;height:150px"></div><span class="small">Template &amp; upload<br>ke folder GDrive tim</span></div>
+  </div>
+  <aside class="notes">10 menit ya (tekan T). Nomor 7 paling penting. Hasilnya upload ke folder GDrive tim masing-masing, nanti dipakai buat follow-up.
+→ Oke, kita tutup.</aside>
+</section>
+
+<!-- S23 · Key takeaway -->
+<section class="slide layout-takeaway" data-id="s23" data-title="Buktikan masalahnya dulu" data-chapter="mvp" data-scene="takeaway" data-until="15:30">
+  <div class="scene" data-scene-host style="inset:0;opacity:.32"></div>
+  <div class="scene-fallback" style="opacity:.25"><div class="illu" data-img="01" data-desc=""></div></div>
+  <div class="takeaway rise">
+    <div class="kicker">Key takeaway</div>
+    <p class="old-line strike" data-strike-step="1">“Bikin aplikasinya dulu.”</p>
+    <h2 class="new-line" data-step="2">“Buktikan masalahnya dulu.”</h2>
+    <ol class="tk-points" data-step="3">
+      <li style="--d:0ms">Cari masalahnya, bukan request-nya</li>
+      <li style="--d:0ms">Tes asumsi paling menakutkan duluan</li>
+      <li style="--d:0ms">MVP boleh bukan aplikasi</li>
+      <li style="--d:0ms">Time fix → turunkan scope</li>
+      <li style="--d:0ms">Rilis core → dengar → ulangi</li>
+    </ol>
+  </div>
+  <aside class="notes">User nggak pernah minta Kotlin. Distributor nggak minta aplikasi baru. Tukang tagih nggak minta QRIS di hari pertama. Mereka cuma mau masalahnya beres.
+Tugas kalian sampai Demo Day: buktikan kalian ngerti masalahnya, dan punya bukti dari user nyata, sekecil apapun.
+Ingat kubus kecil di awal tadi? Build less. Learn faster.</aside>
+</section>
+
+<!-- S24 · Thanks -->
+<section class="slide layout-thanks" data-id="s24" data-title="Terima kasih + Q&A" data-chapter="mvp" data-until="15:30">
+  <div class="thanks-illu rise"><div class="illu" data-img="24" data-desc="Karakter-karakter melambai di samping roket kecil yang lepas landas dari launch pad."></div></div>
+  <div class="thanks-text rise">
+    <h2 class="cover-title" style="font-size:104px">Terima kasih! 🙏</h2>
+    <p class="cover-tagline" style="font-size:38px">Q&amp;A · Semangat buat Demo Day!</p>
+    <div class="thanks-links">
+      <div class="qr" data-url-key="contactUrl" style="width:150px;height:150px"></div>
+      <div class="stack">
+        <span class="mono lime" style="font-size:26px">ifanzalukhu97.com</span>
+        <span class="mono muted" style="font-size:22px">basecamp.com/gettingreal · kiro.dev</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Terima kasih banyak udah mau dengerin dan aktif. Silakan kalau ada pertanyaan. Semangat buat Demo Day!</aside>
+</section>
+
+<!-- Footer (diisi oleh deck.js) -->
+<div id="footer">
+  <div id="progress"></div>
+  <div class="f-left"><span class="f-count"></span><div class="f-chips"></div><span class="f-hint">N notes · P presenter · ? help</span></div>
+  <div class="f-right"><span class="f-prev"></span><span class="f-dots"></span><span class="f-next"></span></div>
+</div>
+
+</div><!-- /#stage -->
+
+<div id="blank"></div>
+<div id="toast"></div>
+<div id="notes-overlay"><div class="n-title"></div><div class="n-body"></div></div>
+<div id="grid-overlay"></div>
+<div id="help">
+  <b>→ / Space</b>next step / slide<br>
+  <b>←</b>back<br>
+  <b>P</b>presenter view<br>
+  <b>N</b>notes overlay<br>
+  <b>G</b>grid semua slide<br>
+  <b>B</b>blank screen<br>
+  <b>F</b>fullscreen<br>
+  <b>T</b>timer (one-pager)<br>
+  <b>D</b>copy prompt (S12) / buka SMH → SPV (S6)<br>
+  <b>1 2 3 · 0</b>poll counter · reset<br>
+  <b>?</b>tutup bantuan
+</div>
+
+<script src="../shared/vendor/three.min.js"></script>
+<script src="../shared/vendor/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

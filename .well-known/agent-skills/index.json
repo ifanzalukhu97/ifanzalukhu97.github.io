@@ -18,9 +18,9 @@
     {
       "name": "talks",
       "type": "skill-md",
-      "description": "List Ifan Zalukhu's conference talks and slide decks.",
+      "description": "List Ifan Zalukhu's talks, slide decks, and event links.",
       "url": "https://www.ifanzalukhu97.com/.well-known/agent-skills/talks/SKILL.md",
-      "digest": "sha256:55622d55a7dca049832e09cf2a82403962e7cea7ac8323479acdc1bcb7b5307e"
+      "digest": "sha256:813145db7a378fb606759e4b6c743c43f062035635ad53b93e2a29accaf79e0a"
     }
   ]
 }

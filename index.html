@@ -82,12 +82,27 @@ layout: default
   </div>
 </section>
 
-<!-- Speaking & Community -->
-<section class="band alt" id="speaking">
+<!-- Talks & Slides -->
+<section class="band alt" id="talks">
   <div class="wrap">
     <div class="split align-end" style="margin-bottom: 40px;">
-      <h2 class="section-label">03 — Speaking &amp; Community</h2>
-      <p class="section-intro">Workshops and talks across the Medan tech community — GDG DevFest, Build with AI, and the AWS User Group I help organize.</p>
+      <h2 class="section-label">03 — Talks &amp; Slides</h2>
+      <p class="section-intro">Talks and workshops at conferences, meetups, and campuses — each with its slides, event page, and coverage.</p>
+    </div>
+    {% assign latest_talks = site.talks | sort: "date" | reverse %}
+    <div class="slides-grid">
+      {% for t in latest_talks limit:4 %}{% include talk-card.html talk=t %}{% endfor %}
+    </div>
+    <div class="read-more-links slides-more"><a href="/talks/">All {{ site.talks.size }} talks →</a></div>
+  </div>
+</section>
+
+<!-- Community & Volunteering -->
+<section class="band" id="community">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 40px;">
+      <h2 class="section-label">04 — Community &amp; Volunteering</h2>
+      <p class="section-intro">Organizing and volunteering across the Medan tech community — AWS User Group Medan, GDG Medan, and Build with AI.</p>
     </div>
     <div class="photo-grid">
       <figure>
@@ -109,16 +124,17 @@ layout: default
     </div>
     <div class="badges">
       <a class="badge badge-link" href="https://builder.aws.com/community/@ifanzalukhu97?tab=badges" target="_blank" rel="noopener">AWS Community Builder — AI Engineering</a>
-      <span class="badge">GDG DevFest Speaker</span>
+      <a class="badge badge-link" href="https://gdg.community.dev/events/details/google-gdg-medan-presents-google-cloud-roadshows-x-build-with-ai-medan-2025/" target="_blank" rel="noopener">GDG DevFest Speaker</a>
       <a class="badge badge-link" href="https://www.meetup.com/aws-user-group-medan/" target="_blank" rel="noopener">AWS User Group Medan — Co-Organizer</a>
+      <a class="badge badge-link" href="https://gdg.community.dev/gdg-medan/" target="_blank" rel="noopener">Google Developer Group Medan — Core Team</a>
     </div>
   </div>
 </section>
 
-<!-- Recent Articles + Slides -->
-<section class="band" id="writing">
+<!-- Recent Articles -->
+<section class="band alt" id="writing">
   <div class="wrap split">
-    <h2 class="section-label">04 — Recent Articles</h2>
+    <h2 class="section-label">05 — Recent Articles</h2>
     <div>
       <div id="articles-grid" class="articles-grid">
         <div class="articles-fallback">Loading latest articles from <a href="https://dev.to/ifanzalukhu97" target="_blank" rel="noopener">dev.to/ifanzalukhu97</a>…</div>
@@ -129,30 +145,15 @@ layout: default
         <a href="https://builder.aws.com/community/@ifanzalukhu97?tab=articles" target="_blank" rel="noopener">AWS Builder Center →</a>
       </div>
 
-      {% assign sorted_slides = site.slides | sort: "date" | reverse %}
-      {% if sorted_slides.size > 0 %}
-      <div class="subhead">Recent slides</div>
-      <div class="slides-list">
-        {% for slide in sorted_slides limit:4 %}
-        <a class="slide-item" href="{{ slide.url }}">
-          <div>
-            <div class="slide-title">{{ slide.title }}</div>
-            <div class="slide-event">{{ slide.event }}</div>
-          </div>
-          <span class="slide-date mono-meta">{{ slide.date | date: "%b %Y" }} →</span>
-        </a>
-        {% endfor %}
-      </div>
-      {% endif %}
     </div>
   </div>
 </section>
 
 <!-- Tech Stack -->
-<section class="band alt" id="stack">
+<section class="band" id="stack">
   <div class="wrap">
     <div class="split align-end" style="margin-bottom: 36px;">
-      <h2 class="section-label">05 — Tech Stack</h2>
+      <h2 class="section-label">06 — Tech Stack</h2>
       <p class="section-intro">Tools I use in production, grouped by where they sit in the system.</p>
     </div>
 
@@ -244,14 +245,26 @@ layout: default
 </section>
 
 <!-- Certifications & Badges -->
-<section class="band" id="credentials">
+<section class="band alt" id="credentials">
   <div class="wrap">
     <div class="split align-end" style="margin-bottom: 40px;">
-      <h2 class="section-label">06 — Certifications &amp; Badges</h2>
+      <h2 class="section-label">07 — Certifications &amp; Badges</h2>
       <p class="section-intro">Verified credentials and continuous-learning profiles, all independently checkable.</p>
     </div>
     <div class="creds-grid">
       <div>
+        <div class="cert-row">
+          <div><h3><a href="https://www.credly.com/badges/09a13088-193b-4785-a8a3-508f51d00068" target="_blank" rel="noopener">AWS Certified Solutions Architect – Associate ↗</a></h3><p>AWS Certified &middot; valid until Nov 2029</p></div>
+          <span class="mono-meta">Nov 2026</span>
+        </div>
+        <div class="cert-row">
+          <div><h3><a href="https://www.credly.com/badges/2a6d5493-66a5-4eca-a971-75ec662a01ea" target="_blank" rel="noopener">AWS Certified AI Practitioner ↗</a></h3><p>AWS Certified &middot; valid until Nov 2029</p></div>
+          <span class="mono-meta">Nov 2026</span>
+        </div>
+        <div class="cert-row">
+          <div><h3><a href="https://www.udacity.com/certificate/e/b540b14a-900d-11f1-b473-97c4a04d3f51" target="_blank" rel="noopener">Future AWS Agent Engineer Nanodegree ↗</a></h3><p>Udacity &times; AWS scholarship &middot; multi-agent capstone on Amazon Bedrock &middot; <a class="cert-sub" href="https://www.linkedin.com/posts/ifanzalukhu97_just-wrapped-up-the-future-aws-agent-engineer-share-7522475423537057792-I8kS" target="_blank" rel="noopener">LinkedIn post ↗</a></p></div>
+          <span class="mono-meta">Oct 2026</span>
+        </div>
         <div class="cert-row">
           <div><h3>Azure AI Engineer Associate</h3><p>Microsoft Certified</p></div>
           <span class="mono-meta">Certification</span>
@@ -265,7 +278,7 @@ layout: default
           <span class="mono-meta">Certification</span>
         </div>
         <div class="cert-row">
-          <div><h3>AWS SimuLearn — AI Practitioner</h3><p>AWS Training and Certification</p></div>
+          <div><h3>AWS SimuLearn — AI Practitioner</h3><p>AWS Training Badge &middot; 10 SimuLearn solutions built</p></div>
           <span class="mono-meta">Oct 2025</span>
         </div>
         <div class="cert-row">
@@ -292,8 +305,8 @@ layout: default
           <span class="figure">280,875</span>
         </div>
         <div class="stat-card">
-          <div><h3>Credly Verified Badges</h3><p>Google Cloud &amp; AWS</p></div>
-          <span class="figure">24</span>
+          <div><h3>Credly Verified Badges</h3><p>23 Google Cloud &middot; 3 AWS</p></div>
+          <span class="figure">26</span>
         </div>
         <a class="devcard-block" href="https://daily.dev/ifanzalukhu97" target="_blank" rel="noopener">
           <div class="mono-meta">Developer card</div>
@@ -305,11 +318,11 @@ layout: default
 </section>
 
 <!-- Connect -->
-<section class="band alt" id="connect">
+<section class="band" id="connect">
   <div class="wrap" style="padding-top: 8px;">
     <div class="connect-grid">
       <div>
-        <h2 class="section-label" style="margin-bottom: 22px;">07 — Connect</h2>
+        <h2 class="section-label" style="margin-bottom: 22px;">08 — Connect</h2>
         <p class="connect-headline">Let's build something that holds up in production.</p>
         <p class="connect-copy">Open to backend and cloud engineering roles, consulting on .NET and AWS architecture, and speaking invitations.</p>
         <a class="btn-primary" href="mailto:ivan.zalukhu97@gmail.com">ivan.zalukhu97@gmail.com</a>

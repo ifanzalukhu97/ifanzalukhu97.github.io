@@ -10,13 +10,15 @@ inclusion: always
 ifanzalukhu97.github.io/
 ├── _config.yml              # Jekyll configuration (title, description, collections)
 ├── _layouts/
-│   └── default.html         # Single layout — contains ALL CSS + JS inline
-├── _slides/                 # Jekyll collection: slide metadata (not output)
-│   ├── from-problem-to-product.md
-│   └── demo-aws-summit-jkt-2026.md
-├── slides/                  # Built standalone HTML slide decks
-│   ├── from-problem-to-product.html
-│   └── demo-aws-summit-jkt-2026.html
+│   ├── default.html         # Main layout — contains ALL CSS + JS inline
+│   └── talk.html            # Talk detail page (wraps default)
+├── _talks/                  # Jekyll collection: 1 file per talk → /talks/<slug>/
+├── _includes/talk-card.html # Kartu talk (homepage + /talks/)
+├── talks.html               # /talks/ — semua talk, grouped per tahun, terbaru di atas
+├── slides/                  # Standalone decks: <slug>.html atau <slug>/index.html
+│   ├── shared/              # Fonts + vendor JS (three r149, qrcode) yang dipakai >1 deck
+│   └── index.html           # Redirect /slides/ → /talks/
+├── images/talks/            # Thumbnail slide pertama: <slug>.webp (960×540)
 ├── images/                  # Static images (speaker photos, QR codes)
 │   └── .gitkeep
 ├── index.html               # Main landing page (uses default layout)
@@ -42,12 +44,23 @@ ifanzalukhu97.github.io/
 | `index.html` | Satu-satunya page — semua content ada di sini |
 | `_layouts/default.html` | Layout wrapper: `<head>` (CSS, meta, structured data), `<main>{{ content }}</main>`, `<footer>`, `<script>` |
 
-### Slides Collection
+### Talks Collection
 
-- **`_slides/*.md`** — Front matter only (title, date, event, url). Tidak ada body content.
-- **`slides/*.html`** — Standalone HTML presentations, self-contained (CSS + JS inline)
-- Slides tidak di-generate oleh Jekyll — mereka di-commit sebagai static HTML
-- `_slides/` metadata dipakai oleh Liquid template di index.html untuk listing
+- **Talk dan slides = satu kesatuan.** Satu talk = satu file `_talks/<slug>.md` (front matter only). Slides opsional — talk tanpa deck tetap tampil (kartu teks).
+- Front matter:
+  ```yaml
+  title: "Topik"
+  date: 2026-11-20
+  event: "Nama event"
+  venue: "Tempat"          # optional
+  summary: "Ringkasan"     # optional
+  slides_url: /slides/<slug>.html   # optional; kalau ada, wajib ada images/talks/<slug>.webp
+  links:                   # Event & coverage (event page, IG, LinkedIn, Meetup, …)
+    - { label: "Event page", site: "Meetup", url: "https://…" }
+  photos: []               # optional, max 10: { src, caption }
+  ```
+- Output `/talks/<slug>/` (layout `talk`) — termasuk JSON-LD schema.org `Event` supaya mudah ditemukan search engine/agent.
+- **`slides/`** — Deck standalone, tidak di-generate Jekyll. Aset yang sama antar deck taruh di `slides/shared/` (jangan pakai folder berawalan `_`, Jekyll akan skip). Deck single-file (bundle base64) dibiarkan apa adanya.
 
 ### Images
 
@@ -67,19 +80,21 @@ ifanzalukhu97.github.io/
 
 ## Architecture Decisions
 
-1. **Single-page site** — Semua content di `index.html`. Tidak ada multi-page routing.
+1. **Landing page + talk pages** — Semua content utama di `index.html`; halaman tambahan hanya `/talks/` dan `/talks/<slug>/` dari collection `_talks`. Nav link pakai `/#section` supaya jalan dari halaman manapun.
 2. **Inline everything** — CSS dan JS langsung di layout file. Zero external requests untuk styling/scripts.
 3. **No build pipeline** — Hanya Jekyll. No preprocessors, no bundlers.
 4. **Slides are independent** — Setiap slide deck adalah standalone HTML. Tidak share CSS/JS dengan main site.
 5. **Client-side data fetching** — Articles di-fetch via JS dari Dev.to API. Tidak di-generate saat build.
-6. **Collection tanpa output** — `_slides` collection punya `output: false`. Hanya metadata yang dipakai.
+6. **Collection dengan output** — `_talks` collection `output: true`, permalink `/talks/:name/`, layout `talk` via `defaults` di `_config.yml`.
 
 ## How to Add New Content
 
-### New Slide Deck
-1. Create `slides/nama-slide.html` — Standalone HTML presentation
-2. Create `_slides/nama-slide.md` — Front matter: title, date, event, url
-3. Slide akan otomatis muncul di "Recent Slides" section (sorted by date, limit 4)
+### New Talk (dengan atau tanpa slides)
+1. Kalau ada deck: taruh di `slides/<slug>.html` atau `slides/<slug>/` (multi-file; pakai `../shared/` untuk fonts/vendor yang sudah ada; jangan ikutkan PNG kalau sudah ada .webp, `tools/`, README)
+2. Create `_talks/<slug>.md` — lihat front matter di atas
+3. Kalau ada deck, buat thumbnail → `images/talks/<slug>.webp`:
+   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1600,900 --virtual-time-budget=10000 --screenshot=shot.png http://localhost:8000/slides/<slug>/` lalu `cwebp -q 80 -resize 960 540 shot.png -o images/talks/<slug>.webp`
+4. Otomatis muncul di homepage (4 terbaru), `/talks/`, sitemap, WebMCP `list_talks`. Update juga section Talks di `llms.txt`.
 
 ### New Certification Card
 Add di `index.html` dalam `<section class="certifications">`:

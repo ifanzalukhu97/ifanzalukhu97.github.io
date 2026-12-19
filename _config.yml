@@ -4,9 +4,14 @@ url: "https://www.ifanzalukhu97.com"
 baseurl: ""
 
 collections:
-  slides:
-    output: false
+  talks:
+    output: true
+    permalink: /talks/:name/
     sort_by: date
+
+defaults:
+  - scope: { path: "", type: talks }
+    values: { layout: talk }
 
 include:
   - .well-known

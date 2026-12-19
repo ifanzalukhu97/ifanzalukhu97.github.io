@@ -1,0 +1,61 @@
+---
+layout: default
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ page.title | jsonify }},
+  "startDate": "{{ page.date | date: '%Y-%m-%d' }}",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "url": "{{ site.url }}{{ page.url }}",
+  {% if page.summary %}"description": {{ page.summary | jsonify }},{% endif %}
+  {% if page.slides_url %}"image": "{{ site.url }}/images/talks/{{ page.slug }}.webp",{% endif %}
+  "location": { "@type": "Place", "name": {{ page.venue | default: page.event | jsonify }} },
+  "organizer": { "@type": "Organization", "name": {{ page.event | jsonify }} },
+  "performer": { "@type": "Person", "name": "Ifan Jaya Suswanto Zalukhu", "url": "{{ site.url }}/" }{% if page.links.size > 0 %},
+  "sameAs": [{% for l in page.links %}{{ l.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}
+}
+</script>
+<section class="band talk-detail">
+  <div class="wrap">
+    <a class="mono-meta talk-back" href="/talks/">← All talks</a>
+    <p class="eyebrow">{{ page.event }} &middot; {{ page.date | date: "%-d %b %Y" }}</p>
+    <h1 class="talk-h1">{{ page.title }}</h1>
+    {% if page.summary %}<p class="section-intro talk-summary">{{ page.summary }}</p>{% endif %}
+    {% if page.slides_url or page.links.size > 0 %}
+    <div class="talk-actions">
+      {% if page.slides_url %}<a class="primary" href="{{ page.slides_url }}">Open slides →</a>{% endif %}
+      {% for l in page.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.site }} · {{ l.label }} ↗</a>{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if page.slides_url %}
+    <a class="talk-hero" href="{{ page.slides_url }}">
+      <img src="/images/talks/{{ page.slug }}.webp" alt="First slide of {{ page.title }}" width="960" height="540">
+      <span class="talk-play">Open slides →</span>
+    </a>
+    {% endif %}
+
+    <dl class="talk-meta">
+      <div><dt class="mono-meta">Topic</dt><dd>{{ page.title }}</dd></div>
+      <div><dt class="mono-meta">Event</dt><dd>{{ page.event }}</dd></div>
+      {% if page.venue %}<div><dt class="mono-meta">Venue</dt><dd>{{ page.venue }}</dd></div>{% endif %}
+      <div><dt class="mono-meta">Date</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd></div>
+      {% if page.slides_url %}<div><dt class="mono-meta">Slides</dt><dd><a href="{{ page.slides_url }}">Open deck →</a></dd></div>{% endif %}
+    </dl>
+
+
+    {% if page.photos.size > 0 %}
+    <div class="subhead">Documentation</div>
+    <div class="photo-grid talk-photos">
+      {% for ph in page.photos limit:10 %}
+      <figure>
+        <a href="{{ ph.src }}" target="_blank" rel="noopener"><img src="{{ ph.src }}" alt="{{ ph.caption | default: page.event }}" loading="lazy"></a>
+        {% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

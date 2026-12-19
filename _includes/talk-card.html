@@ -1,0 +1,18 @@
+{% assign t = include.talk %}
+<article class="slide-card">
+  <a class="slide-card-main" href="{{ t.url }}">
+    {% if t.slides_url %}
+    <img class="slide-thumb" src="/images/talks/{{ t.slug }}.webp" alt="First slide of {{ t.title }}" width="960" height="540" loading="lazy">
+    {% else %}
+    <div class="slide-thumb slide-thumb-text"><span>{{ t.event }}</span></div>
+    {% endif %}
+    <div class="slide-body">
+      <div class="mono-meta">{{ t.date | date: "%-d %b %Y" }} &middot; {{ t.event }}</div>
+      <div class="slide-title">{{ t.title }}</div>
+    </div>
+  </a>
+  <div class="slide-tags">
+    {% if t.slides_url %}<a class="tag-slides" href="{{ t.slides_url }}">Slides →</a>{% endif %}
+    {% for l in t.links %}<a href="{{ l.url }}" target="_blank" rel="noopener" title="{{ l.label }} — {{ l.site }}">{{ l.site }} · {{ l.label }} ↗</a>{% endfor %}
+  </div>
+</article>
