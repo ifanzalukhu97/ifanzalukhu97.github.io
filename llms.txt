@@ -19,6 +19,7 @@ Key areas of expertise: C# / .NET Core, AWS (ECS, Lambda, SQS), Azure, AI/LLM in
 
 Each talk has a detail page at `/talks/<slug>/` (topic, event, venue, date, event page and coverage links, documentation) with a link to its slide deck. Full list: https://www.ifanzalukhu97.com/talks/
 
+- [Discovering the World of Tech & Cloud](https://www.ifanzalukhu97.com/talks/aws-sbg-usu-tech-cloud/): AWS Student Builder Group USU — Get to Know AWS SBG, Online (Zoom) · 21 Dec 2026 — [Instagram: Event post](https://www.instagram.com/p/DhHbGfrKabM/)
 - [Udah Punya AWS Credits, Kok Masih Kena Charge?](https://www.ifanzalukhu97.com/talks/aws-credits-kiro-bedrock/): AWS User Group Medan · 19 Dec 2026
 - [From Idea to MVP — Build Less, Learn Faster](https://www.ifanzalukhu97.com/talks/from-idea-to-mvp/): Pre-Inkubasi Binus @Medan × Garuda Spark · 11 Dec 2026
 - [Stopping Prompt Injection & Off-Topic Requests with Amazon Bedrock Guardrails](https://www.ifanzalukhu97.com/talks/bedrock-guardrails-prompt-injection/): AWS User Group Medan Meetup — Nov 2026 · 20 Nov 2026 — [Meetup: Event page](https://www.meetup.com/aws-user-group-medan/events/317425412/), [LinkedIn: Photos & recap](https://www.linkedin.com/feed/update/urn:li:activity:7531062323051016192)

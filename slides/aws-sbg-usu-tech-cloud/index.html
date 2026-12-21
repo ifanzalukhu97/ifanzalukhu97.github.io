@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovering the World of Tech &amp; Cloud — Ifan Zalukhu</title>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+
+<div id="stage">
+
+<!-- =====================================================================
+     INTRO
+     ===================================================================== -->
+
+<!-- S1 · Cover -->
+<section class="slide layout-cover" data-id="s01" data-title="Discovering the World of Tech & Cloud" data-chapter="intro" data-scene="cover" data-no-footer>
+  <div class="scene" data-scene-host></div>
+  <div class="cover-illu rise"><div class="illu" data-img="cover" data-desc="Dunia tech &amp; cloud melayang; karakter mirip Ifan kecil berjalan bersama mahasiswa faceless."></div></div>
+  <div class="cover-text rise">
+    <div class="kicker">AWS SBG USU · Community Kickoff</div>
+    <h1 class="cover-title">Discovering the World of <span class="lime">Tech &amp; Cloud</span></h1>
+    <p class="cover-tagline">Introduction to Cloud &amp; Tech Career Journey</p>
+    <p class="cover-by"><span class="lime">Ifan</span> Jaya Suswanto <span class="lime">Zalukhu</span> · AWS Community Builder</p>
+  </div>
+  <aside class="notes">Halo teman-teman AWS SBG USU! Malam ini formatnya talk show, jadi lebih santai: MC lempar pertanyaan, saya jawab dari pengalaman sendiri.
+Topik saya: kenalan sama dunia cloud dan tech career journey, gimana caranya tetap relevan dan siap masuk industri.
+→ Kenalan dulu sebentar.</aside>
+</section>
+
+<!-- S2 · About -->
+<section class="slide layout-mirror layout-about" data-id="s02" data-title="Tentang saya" data-chapter="intro">
+  <div class="figure about-fig"><div class="illu" data-img="ifan-about" data-desc="Avatar half body."></div></div>
+  <div class="text-col rise about-col">
+    <div class="kicker">Hi, I'm Ifan</div>
+    <h2 class="title">Senang belajar &amp; <span class="lime">sharing ke komunitas.</span></h2>
+    <div class="stack about-list">
+      <div class="about-item" data-step="1" style="--d:0ms"><span class="num">01</span><div><b>Principal Engineer · SimpliDOTS</b><span>mulai karier dari Junior Android Developer</span></div></div>
+      <div class="about-item" data-step="1" style="--d:150ms"><span class="num">02</span><div><b>AWS Community Builder</b><span>sharing cloud &amp; AI</span></div></div>
+      <div class="about-item" data-step="1" style="--d:300ms"><span class="num">03</span><div><b>Co-Lead AWS User Group Medan</b><span>dulu mulai dari volunteer</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">Saya Ifan. Sekarang Principal Engineer di SimpliDOTS, tapi mulainya dari Junior Android Developer. Di luar kantor saya AWS Community Builder dan Co-Lead AWS User Group Medan.
+Yang mau saya tekankan: di komunitas pun saya mulainya dari volunteer. Cerita ini nanti nyambung ke pertanyaan kedua.
+→ Sebelum masuk pertanyaan, saya mau tahu dulu posisi teman-teman.</aside>
+</section>
+
+<!-- S3 · Poll -->
+<section class="slide layout-poll" data-id="s03" data-title="Seberapa sering pakai AI buat ngoding?" data-chapter="intro" data-poll>
+  <div class="poll-head rise">
+    <div class="kicker-row" style="justify-content:center"><span class="kicker">Quick poll</span><span class="badge-qq">✋ ANGKAT TANGAN</span></div>
+    <h2 class="title">Seberapa sering kamu <span class="lime">pakai AI</span> buat ngoding?</h2>
+  </div>
+  <div class="poll-illu"><div class="illu" data-img="poll" data-desc="Tiga mahasiswa faceless: kiri ngoding ditemani robot AI kecil, tengah sesekali ngobrol dengan robot, kanan ngoding sendiri dengan tumpukan buku."></div></div>
+  <div class="poll-cards">
+    <div class="card poll-card" data-step="1" style="--d:0ms"><span class="dot" style="background:var(--lime)"></span><p><b>Tiap hari</b>, udah jadi partner</p><span class="poll-count num" data-key="1">0</span></div>
+    <div class="card poll-card" data-step="1" style="--d:120ms"><span class="dot" style="background:var(--cobalt-lt)"></span><p><b>Kadang-kadang</b>, pas stuck</p><span class="poll-count num" data-key="2">0</span></div>
+    <div class="card poll-card" data-step="1" style="--d:240ms"><span class="dot" style="background:var(--coral)"></span><p><b>Belum pernah</b> / masih ragu</p><span class="poll-count num" data-key="3">0</span></div>
+  </div>
+  <aside class="notes">Angkat tangan ya: siapa yang tiap hari pakai AI buat ngoding? Siapa yang kadang-kadang aja, pas stuck? Siapa yang belum pernah atau masih ragu? (Tekan 1/2/3 untuk isi counter, 0 untuk reset.)
+Semua jawaban valid. Ingat jawaban kalian ya, nanti di akhir kita balik ke sini.
+→ Malam ini ada tiga pertanyaan besar.</aside>
+</section>
+
+<!-- S4 · Rundown -->
+<section class="slide layout-rundown" data-id="s04" data-title="3 pertanyaan malam ini" data-chapter="intro">
+  <div class="rundown-head rise">
+    <div class="kicker">Talk show flow</div>
+    <h2 class="title">3 pertanyaan, <span class="lime">1 benang merah</span></h2>
+  </div>
+  <div class="rundown-illu"><div class="illu" data-img="rundown" data-desc="Karakter faceless berjalan di jalur bercahaya melewati 3 gerbang/pedestal: robot AI kecil, papan komunitas dengan orang-orang kecil, dan gedung kantor kecil."></div></div>
+  <div class="timeline">
+    <div class="tl-line"><i></i></div>
+    <div class="tl-item" data-step="1"><span class="tl-dot"></span><span class="num">Q1</span><b>Relevan di era AI</b><span>skill apa yang diperkuat</span></div>
+    <div class="tl-item" data-step="2"><span class="tl-dot"></span><span class="num">Q2</span><b>Pengalaman sebelum kerja</b><span>gimana cara dapetnya</span></div>
+    <div class="tl-item" data-step="3"><span class="tl-dot"></span><span class="num">Q3</span><b>Kampus vs dunia kerja</b><span>beda terbesarnya</span></div>
+  </div>
+  <aside class="notes">Ini peta obrolan kita. Pertama, di tengah AI dan coding assistant, skill apa yang perlu diperkuat. Kedua, gimana dapat pengalaman kalau lowongan entry-level aja minta pengalaman. Ketiga, apa beda terbesar kampus sama dunia kerja.
+Ketiganya nanti nyambung jadi satu pesan di akhir.
+→ Silakan MC, pertanyaan pertama.</aside>
+</section>
+
+<!-- =====================================================================
+     Q1 — AI ERA
+     ===================================================================== -->
+
+<!-- S5 · Q1 card -->
+<section class="slide layout-question" data-id="s05" data-title="Q1 · Skill apa di era AI?" data-chapter="ai" data-scene="question">
+  <div class="scene" data-scene-host></div>
+  <div class="q-wrap rise">
+    <div class="q-num">Q1</div>
+    <div class="kicker-row" style="justify-content:center"><span class="badge-qq">🎤 DARI MC</span></div>
+    <h2 class="q-text">Di tengah perkembangan <span class="lime">AI &amp; coding assistant</span>, kemampuan apa yang perlu diperkuat mahasiswa biar tetap relevan?</h2>
+  </div>
+  <aside class="notes">(Slide ini latar saat MC membacakan pertanyaan.)
+Saya mau buka dengan satu perspektif: cara kita bekerja itu sudah berubah.
+→ Coba bandingkan dulu dan sekarang.</aside>
+</section>
+
+<!-- S6 · Dulu vs sekarang -->
+<section class="slide layout-split" data-id="s06" data-title="Cara kerja kita udah berubah" data-chapter="ai">
+  <div class="split-head rise">
+    <div class="kicker">Opening</div>
+    <h2 class="title">Cara kerja kita <span class="lime">udah berubah</span></h2>
+  </div>
+  <div class="split-cards">
+    <div class="card split-card" data-step="1">
+      <span class="label">Dulu</span>
+      <h3>Programmer dinilai dari…</h3>
+      <ul class="dash-list"><li>seberapa cepat nulis code</li><li>hafal syntax</li><li>selesaikan soal programming</li></ul>
+    </div>
+    <div class="split-arrow" data-step="2">→</div>
+    <div class="card split-card glow" data-step="2">
+      <span class="label lime-l">Sekarang</span>
+      <h3>AI bisa bantu bikin…</h3>
+      <div class="chips"><span class="pill outline-lime">REST API</span><span class="pill outline-lime">DB schema</span><span class="pill outline-lime">Unit test</span><span class="pill outline-lime">Debugging</span></div>
+    </div>
+  </div>
+  <aside class="notes">Beberapa tahun lalu, programmer sering diukur dari seberapa jago nulis code, hafal syntax, dan nyelesaikan soal programming.
+(Klik) Sekarang, banyak dari itu bisa dipercepat AI: bikin REST API, database schema, unit test, bahkan bantu debugging.
+→ Tapi ada satu hal yang menurut saya penting banget dipahami.</aside>
+</section>
+
+<!-- S7 · Generate code != engineer -->
+<section class="slide layout-aicode" data-id="s07" data-title="Generate code ≠ software engineer" data-chapter="ai">
+  <div class="aicode-head rise">
+    <div class="kicker">The real point</div>
+    <h2 class="title">Bisa <span class="lime">generate code</span> ≠ jadi <span class="lime">software engineer</span></h2>
+  </div>
+  <div class="ai-window rise">
+    <div class="ai-prompt"><span class="mono lime">you ›</span> Buatin REST API untuk data mahasiswa</div>
+    <pre class="ai-code"><span class="cl" data-step="1" style="--d:0ms"><i class="k">@app</i>.post("/students")</span><span class="cl" data-step="1" style="--d:120ms"><i class="k">def</i> create_student(data):</span><span class="cl" data-step="1" style="--d:240ms">    q = f"INSERT INTO students VALUES ('{data.name}')"</span><span class="cl" data-step="1" style="--d:360ms">    db.execute(q)</span><span class="cl" data-step="1" style="--d:480ms">    <i class="k">return</i> {"status": "ok"}</span><span class="cl ok" data-step="1" style="--d:620ms"># ✓ jalan. selesai?</span></pre>
+  </div>
+  <div class="q-chips">
+    <span class="qchip" data-step="2" style="--d:0ms">Kenapa pakai architecture ini?</span>
+    <span class="qchip coral-q" data-step="2" style="--d:120ms">Secure nggak? (lihat baris 3 👀)</span>
+    <span class="qchip" data-step="2" style="--d:240ms">Kalau query-nya lambat?</span>
+    <span class="qchip" data-step="3" style="--d:0ms">Concurrency?</span>
+    <span class="qchip" data-step="3" style="--d:120ms">Error pas dipakai ribuan user?</span>
+    <span class="qchip" data-step="3" style="--d:240ms">Sesuai business requirement?</span>
+  </div>
+  <p class="aicode-foot body" data-step="4">AI bantu bikin code. <b class="lime">Kualitas &amp; konsekuensinya tetap tanggung jawab kita.</b></p>
+  <aside class="notes">Kemampuan menghasilkan code dan kemampuan jadi software engineer itu dua hal yang beda.
+(Klik 1) Misal kita minta AI bikin API. Jadi, jalan. Tapi (klik 2) kenapa architecture-nya begitu? Secure nggak? Baris 3 itu rawan SQL injection. Kalau query lambat gimana? (Klik 3) Concurrency? Error pas dipakai ribuan user? Sesuai business requirement nggak?
+(Klik 4) Di sinilah fundamental engineering tetap dibutuhkan.
+→ Jadi, skill apa yang perlu diperkuat?</aside>
+</section>
+
+<!-- S8 · 4 skill -->
+<section class="slide layout-orbit" data-id="s08" data-title="4 skill yang perlu diperkuat" data-chapter="ai">
+  <div class="orbit-head rise">
+    <div class="kicker">Jawaban singkat</div>
+    <h2 class="title">Yang perlu <span class="lime">diperkuat</span></h2>
+  </div>
+  <div class="orbit-illu"><div class="illu" data-img="q1-ai" data-desc="Engineer faceless dan robot AI ramah di satu meja: robot menyusun balok kode bercahaya, engineer memeriksa dengan kaca pembesar."></div></div>
+  <div class="card orbit-card o1" data-step="1"><span class="label">01 · Fundamentals</span><p>Paham cara komputer, data &amp; sistem bekerja</p></div>
+  <div class="card orbit-card o2" data-step="2"><span class="label">02 · Problem solving</span><p>Pecah masalah, kasih context yang tepat</p></div>
+  <div class="card orbit-card o3" data-step="3"><span class="label">03 · Critical thinking</span><p>Evaluasi hasil AI, jangan telan mentah</p></div>
+  <div class="card orbit-card o4 glow" data-step="4"><span class="label">04 · Ownership</span><p>Bertanggung jawab atas kualitas code</p></div>
+  <aside class="notes">Kalau dirangkum, ada empat. (Klik 1) Fundamentals: paham gimana komputer bekerja, data diproses, sistem berkomunikasi. (Klik 2) Problem solving: bisa mecah masalah dan kasih context yang tepat, termasuk ke AI.
+(Klik 3) Critical thinking: hasil AI dievaluasi, bukan langsung di-copy. (Klik 4) Ownership: code-nya mungkin dibuat AI, tapi yang tanggung jawab tetap kita.
+→ Kalau harus dirangkum jadi satu kalimat…</aside>
+</section>
+
+<!-- S9 · Q1 closing -->
+<section class="slide layout-takeaway layout-quote" data-id="s09" data-title="Closing Q1" data-chapter="ai">
+  <div class="takeaway rise">
+    <div class="kicker">Closing Q1</div>
+    <h2 class="new-line">Don't let AI think for you.<br><span class="lime">Let AI help you think better.</span></h2>
+    <p class="quote-id" data-step="1">Jangan cuma bisa nyuruh AI bikin code, tapi nggak tahu cara mastiin code-nya benar.</p>
+  </div>
+  <aside class="notes">Pesan saya untuk pertanyaan pertama: jangan biarkan AI berpikir untuk kita, biarkan AI bantu kita berpikir lebih baik.
+(Klik) Jangan sampai kita cuma bisa nyuruh AI bikin code, tapi nggak tahu gimana mastiin code itu benar.
+→ Kalau MC ada pertanyaan lanjutan, slide berikutnya follow-up. Kalau nggak, tekan S untuk lompat ke Q2.</aside>
+</section>
+
+<!-- S10 · FU: belajar dari dasar -->
+<section class="slide layout-standard layout-bug" data-id="s10" data-title="Follow-up: masih perlu belajar dari dasar?" data-chapter="ai" data-followup>
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q1</span></div>
+    <h2 class="title">AI udah bisa coding, <span class="lime">masih perlu belajar dari dasar?</span></h2>
+    <p class="body">Justru <b>makin perlu</b>. Tanpa fundamental, kita kesulitan saat:</p>
+    <div class="chips"><span class="pill coral">Bug yang AI nggak bisa beresin</span><span class="pill coral">Performance issue</span><span class="pill coral">Security hole</span><span class="pill coral">Logic error</span></div>
+  </div>
+  <div class="bug-card rise">
+    <div class="bug-title mono">eligible_wisuda.py</div>
+    <pre class="ai-code"><span class="cl"><i class="k">def</i> boleh_wisuda(ipk, sks):</span><span class="cl">    <i class="k">return</i> ipk &gt;= 2.0 <b class="bug-op">or</b> sks &gt;= 144</span></pre>
+    <div class="bug-test" data-step="1"><span class="mono">boleh_wisuda(1.2, 150)</span><span class="mono lime">→ True ✓ jalan</span></div>
+    <div class="bug-note" data-step="2"><b class="coral">IPK 1.2 boleh wisuda?</b> Code-nya jalan, nggak error, tapi <b>logic-nya salah</b>: harusnya <span class="mono lime">and</span>.</div>
+  </div>
+  <aside class="notes">Menurut saya justru sekarang fundamental makin perlu. AI bisa bikin code cepat, tapi gimana kita tahu code itu benar?
+Contoh kecil: (klik 1) fungsi ini jalan, nggak error. (Klik 2) Tapi IPK 1.2 bisa wisuda, karena harusnya "and", bukan "or". Code yang kelihatan benar tapi logic-nya salah itu yang paling susah ketahuan.
+Tantangan sebenarnya bukan bikin code baru, tapi paham kenapa code itu jalan atau nggak jalan.
+→ Terus, prompt engineering jadi skill wajib nggak?</aside>
+</section>
+
+<!-- S11 · FU: prompt engineering -->
+<section class="slide layout-prompt" data-id="s11" data-title="Follow-up: prompt engineering wajib?" data-chapter="ai" data-followup>
+  <div class="prompt-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q1</span></div>
+    <h2 class="title">Prompt engineering penting, <span class="lime">problem solving lebih fundamental</span></h2>
+  </div>
+  <div class="prompt-pair">
+    <div class="card prompt-card">
+      <span class="label coral">Prompt seadanya</span>
+      <p class="prompt-text strike" data-strike-step="1">“Buatkan aplikasi menggunakan .NET.”</p>
+    </div>
+    <div class="card prompt-card glow" data-step="1">
+      <span class="label lime-l">Prompt dari orang yang paham masalah</span>
+      <ul class="ctx-list">
+        <li data-step="2" style="--d:0ms"><b>Business requirement</b><span>masalah apa, untuk siapa</span></li>
+        <li data-step="2" style="--d:100ms"><b>Architecture</b><span>monolith? API? cloud apa</span></li>
+        <li data-step="2" style="--d:200ms"><b>Data model</b><span>entity &amp; relasinya</span></li>
+        <li data-step="2" style="--d:300ms"><b>Constraints</b><span>waktu, budget, security</span></li>
+        <li data-step="2" style="--d:400ms"><b>Expected behavior</b><span>input → output, edge case</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Komunikasi dengan AI memang penting, tapi saya nggak lihat prompt engineering sebagai satu-satunya skill yang dikejar. Cara kita kasih instruksi ke AI hari ini mungkin beda lagi beberapa tahun ke depan.
+(Klik 1) Daripada cuma bilang "buatkan aplikasi pakai .NET", (klik 2) kita perlu bisa jelasin business requirement, architecture, data model, constraints, dan expected behavior.
+Semakin paham masalahnya, semakin bagus kita manfaatin AI.
+→ Pertanyaan yang sering bikin deg-degan: AI bakal ngurangin junior developer?</aside>
+</section>
+
+<!-- S12 · FU: junior developer -->
+<section class="slide layout-twocol" data-id="s12" data-title="Follow-up: AI ngurangin junior dev?" data-chapter="ai" data-followup>
+  <div class="twocol-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q1</span></div>
+    <h2 class="title">AI ngurangin junior developer? <span class="lime">Ekspektasinya yang bergeser.</span></h2>
+  </div>
+  <div class="twocol">
+    <div class="card col-card" data-step="1">
+      <span class="label coral">Mulai banyak dibantu AI</span>
+      <ul class="dash-list"><li>CRUD sederhana</li><li>Boilerplate code</li><li>Unit test dasar</li><li>Dokumentasi code</li><li>Debugging simpel</li></ul>
+    </div>
+    <div class="card col-card glow" data-step="2">
+      <span class="label lime-l">Tetap dicari</span>
+      <ul class="dash-list lime-dash"><li>Mau &amp; cepat belajar</li><li>Paham konteks masalah</li><li>Bisa kolaborasi</li><li>Tanggung jawab sama hasil kerja</li></ul>
+    </div>
+  </div>
+  <p class="twocol-foot small" data-step="3">Dampaknya masih berkembang: riset yang ada hasilnya masih beragam, jadi jangan percaya klaim yang terlalu absolut.</p>
+  <aside class="notes">Saya lihat dari dua sisi. (Klik 1) Beberapa pekerjaan yang biasanya dikasih ke junior memang mulai banyak dibantu AI: CRUD, boilerplate, unit test dasar, dokumentasi, debugging simpel.
+(Klik 2) Tapi bukan berarti junior nggak dibutuhkan. Yang dicari bergeser: orang yang mau belajar, paham konteks, bisa kolaborasi, dan tanggung jawab sama hasil kerjanya.
+(Klik 3) Jujur, dampaknya masih berkembang dan risetnya masih beragam, jadi saya nggak mau bilang pasti ngurangin atau pasti nggak.
+→ Terakhir: fundamental atau AI tools dulu?</aside>
+</section>
+
+<!-- S13 · FU: fundamental vs AI tools -->
+<section class="slide layout-calc" data-id="s13" data-title="Follow-up: fundamental atau AI tools?" data-chapter="ai" data-followup>
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q1</span></div>
+    <h2 class="title">Fundamental atau AI tools? <span class="lime">Dua-duanya, beda peran.</span></h2>
+    <div class="formula">
+      <div class="f-row" data-step="2" style="--d:0ms"><b>Fundamental</b><span>→ untuk memahami</span></div>
+      <div class="f-row" data-step="2" style="--d:120ms"><b>AI</b><span>→ untuk mempercepat</span></div>
+      <div class="f-row" data-step="2" style="--d:240ms"><b>Critical thinking</b><span>→ untuk mengevaluasi</span></div>
+      <div class="f-row" data-step="2" style="--d:360ms"><b>Experience</b><span>→ untuk memutuskan</span></div>
+    </div>
+  </div>
+  <div class="calc rise">
+    <div class="calc-screen"><span class="calc-expr mono">12 × 4 =</span><span class="calc-res mono">408</span></div>
+    <div class="calc-keys"><i>7</i><i>8</i><i>9</i><i>×</i><i>4</i><i>5</i><i>6</i><i>−</i><i>1</i><i>2</i><i>3</i><i>+</i><i>0</i><i>.</i><i class="eq">=</i><i>÷</i></div>
+    <div class="calc-note" data-step="1"><b class="coral">Kok 408?</b> Paham matematika → langsung curiga. Begitu juga sama output AI.</div>
+  </div>
+  <aside class="notes">Kalau harus milih, saya pilih fundamental sebagai fondasi, tapi bukan berarti AI tools diabaikan.
+Analoginya kalkulator. (Klik 1) Kalau hasilnya 408 untuk 12 kali 4, orang yang paham matematika langsung curiga. Sama dengan AI: boleh pakai AI nulis code, tapi kita harus paham apa yang lagi dibangun.
+(Klik 2) Kombinasi idealnya: fundamental untuk memahami, AI untuk mempercepat, critical thinking untuk mengevaluasi, experience untuk memutuskan. Jadi bukan fundamental versus AI.
+→ Lanjut ke pertanyaan kedua.</aside>
+</section>
+
+<!-- =====================================================================
+     Q2 — EXPERIENCE
+     ===================================================================== -->
+
+<!-- S14 · Q2 card -->
+<section class="slide layout-question" data-id="s14" data-title="Q2 · Pengalaman sebelum kerja?" data-chapter="exp" data-scene="question">
+  <div class="scene" data-scene-host></div>
+  <div class="q-wrap rise">
+    <div class="q-num">Q2</div>
+    <div class="kicker-row" style="justify-content:center"><span class="badge-qq">🎤 DARI MC</span></div>
+    <h2 class="q-text">Gimana mahasiswa dapat <span class="lime">pengalaman profesional</span>, kalau lowongan entry-level aja minta pengalaman kerja?</h2>
+  </div>
+  <aside class="notes">(Slide ini latar saat MC membacakan pertanyaan.)
+Ini bagian favorit saya, karena banyak dari pengalaman pribadi. Tapi saya mau mulai dengan sedikit challenge ke mindset kita.
+→ Mindset-nya dulu.</aside>
+</section>
+
+<!-- S15 · Mindset -->
+<section class="slide layout-standard layout-mindset" data-id="s15" data-title="Jangan cuma nunggu kesempatan" data-chapter="exp">
+  <div class="text-col rise">
+    <div class="kicker">Mindset dulu</div>
+    <p class="old-line strike" data-strike-step="1">“Pengalaman = harus kerja dulu.”</p>
+    <h2 class="title" data-step="2">Pengalaman bisa dibangun <span class="lime">sebelum kerja pertama.</span></h2>
+    <p class="body" data-step="3">Nunggu lowongan = nunggu kesempatan datang. <b class="lime">Kita bisa ciptakan sendiri.</b></p>
+  </div>
+  <div class="figure"><div class="illu" data-img="q2-mindset" data-desc="Karakter faceless menyusun balok-balok bercahaya jadi tangga/jembatan menuju gedung kantor kecil, bukan menunggu di depan pintu yang tertutup."></div></div>
+  <aside class="notes">Sering kali kita mikir pengalaman profesional cuma bisa didapat setelah kerja di perusahaan. (Klik 1) Itu yang mau saya coret.
+(Klik 2) Pengalaman bisa dibangun jauh sebelum kerja pertama. (Klik 3) Kalau kita cuma nunggu lowongan internship atau entry-level, kita sebenarnya nunggu kesempatan datang. Padahal banyak yang bisa kita lakukan untuk menciptakannya.
+→ Ada lima cara yang menurut saya efektif.</aside>
+</section>
+
+<!-- S16 · 5 cara -->
+<section class="slide layout-cards5" data-id="s16" data-title="5 cara bangun pengalaman" data-chapter="exp">
+  <div class="cards5-head rise">
+    <div class="kicker">Jawaban singkat</div>
+    <h2 class="title">5 cara <span class="lime">bangun pengalaman</span> dari sekarang</h2>
+  </div>
+  <div class="cards5">
+    <div class="card c5" data-step="1" style="--d:0ms"><span class="num">01</span><b>Community</b><span>networking &amp; exposure</span></div>
+    <div class="card c5" data-step="1" style="--d:100ms"><span class="num">02</span><b>Open Source &amp; Volunteering</b><span>kolaborasi, real-world dev</span></div>
+    <div class="card c5" data-step="1" style="--d:200ms"><span class="num">03</span><b>Hackathon</b><span>problem solving &amp; teamwork</span></div>
+    <div class="card c5" data-step="1" style="--d:300ms"><span class="num">04</span><b>Personal Branding</b><span>tunjukkan growth journey</span></div>
+    <div class="card c5" data-step="1" style="--d:400ms"><span class="num">05</span><b>Internship</b><span>langsung di lingkungan profesional</span></div>
+  </div>
+  <p class="cards5-foot body" data-step="2">Yang paling ngaruh di perjalanan saya: <b class="lime">nomor 01.</b></p>
+  <aside class="notes">(Klik 1) Lima cara: community, open source dan volunteering, hackathon, personal branding, dan internship. Masing-masing punya tujuannya sendiri.
+(Klik 2) Dari kelimanya, yang paling ngaruh di perjalanan saya adalah komunitas.
+→ Saya ceritain sedikit.</aside>
+</section>
+
+<!-- S17 · Community journey -->
+<section class="slide layout-flow layout-journey" data-id="s17" data-title="Cerita: dari volunteer ke referral" data-chapter="exp" data-scene="flow">
+  <div class="flow-head rise">
+    <div class="kicker">Personal story</div>
+    <h2 class="title">Dari volunteer, <span class="lime">sampai dapat kerja lewat komunitas</span></h2>
+  </div>
+  <div class="flow-stage">
+    <div class="scene flow-scene" data-scene-host data-flow='{"routes":[
+      {"from":[260,418],"to":[351,325],"color":"lime","on":1},
+      {"from":[611,325],"to":[702,232],"color":"lime","on":2},
+      {"from":[962,232],"to":[1053,139],"color":"lime","on":3},
+      {"from":[1313,139],"to":[1404,46],"color":"lime","on":4}
+    ]}'></div>
+    <div class="node jn" style="left:0;top:372px"><span class="label">Mulai</span><b>Volunteer</b></div>
+    <div class="node jn" data-step="1" style="left:351px;top:279px"><span class="label">Lalu</span><b>Fasilitator</b></div>
+    <div class="node jn" data-step="2" style="left:702px;top:186px"><span class="label">Lalu</span><b>Mentor</b></div>
+    <div class="node jn" data-step="3" style="left:1053px;top:93px"><span class="label">Efeknya</span><b>Dikenal &amp; dipercaya</b></div>
+    <div class="node jn lime-node" data-step="4" style="left:1404px;top:0"><span class="label">Hasilnya</span><b>Referral kerja</b></div>
+  </div>
+  <div class="flow-caption">
+    <p class="body" data-step="5">Kerjaan saya sekarang datang dari <b>referral koneksi komunitas</b>, tanpa proses interview &amp; technical test seperti umumnya.</p>
+    <p class="body" data-step="6"><span class="lime">Tapi bukan otomatis:</span> orang kenal kita karena kita <b>kontribusi</b> duluan.</p>
+  </div>
+  <aside class="notes">Kalau lihat perjalanan saya, keterlibatan di komunitas itu salah satu faktor paling ngaruh. Awalnya cuma volunteer. (Klik) Lalu dapat kesempatan jadi fasilitator, (klik) bantu kegiatan, berbagi, sampai jadi mentor. (Klik) Dari situ saya kenal banyak orang industri, dan mereka juga kenal saya. (Klik) Sampai akhirnya kerjaan saya sekarang datang dari referral.
+(Klik) Saya bisa gabung tanpa interview dan technical test seperti proses rekrutmen pada umumnya.
+(Klik) Tapi ini bukan "join komunitas, otomatis dapat kerja". Orang kenal kita karena kita aktif bantu, berbagi, dan nunjukin kemampuan. Jadi pas ada kesempatan, mereka udah tahu siapa kita dan gimana cara kita kerja.
+→ Jadi networking itu sebenarnya apa?</aside>
+</section>
+
+<!-- S18 · Networking = trust -->
+<section class="slide layout-mirror" data-id="s18" data-title="Networking = trust lewat kontribusi" data-chapter="exp">
+  <div class="figure"><div class="illu" data-img="q2-community" data-desc="Karakter mirip Ifan (rambut hitam berantakan, kaos hitam, jeans gelap, sneakers hitam-putih) menaiki anak tangga: meja volunteer → panggung kecil dengan mic → kursi mentor dikelilingi orang-orang kecil faceless."></div></div>
+  <div class="text-col rise">
+    <div class="kicker">Insight</div>
+    <h2 class="title">Networking = <span class="lime">trust lewat kontribusi</span></h2>
+    <ul class="dash-list lime-dash big-dash">
+      <li data-step="1" style="--d:0ms">Join komunitas: AWS User Group, GDG, dll</li>
+      <li data-step="1" style="--d:100ms">Jadi volunteer di event tech</li>
+      <li data-step="1" style="--d:200ms">Bantu workshop &amp; meetup</li>
+      <li data-step="1" style="--d:300ms">Naik jadi fasilitator / mentor</li>
+    </ul>
+    <p class="small" data-step="2">Nggak harus langsung jadi speaker. <b class="lime">Mulai aja dari volunteer.</b></p>
+  </div>
+  <aside class="notes">Networking bukan cuma kenal banyak orang. Networking itu membangun hubungan dan kepercayaan lewat kontribusi.
+(Klik 1) Caranya: join komunitas seperti AWS User Group, Google Developer Groups, atau komunitas programming lain. Jadi volunteer di event, bantu workshop atau meetup, nanti naik jadi fasilitator atau mentor kalau udah siap.
+(Klik 2) Nggak harus langsung jadi speaker atau expert. Kadang kesempatan datang dari orang yang kita temui saat ngerjain hal yang kita suka.
+→ Selain komunitas, ada cara lain: kontribusi ke project nyata.</aside>
+</section>
+
+<!-- S19 · FU: open source & volunteering -->
+<section class="slide layout-standard layout-pr" data-id="s19" data-title="Follow-up: open source & volunteering" data-chapter="exp" data-followup>
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q2</span></div>
+    <h2 class="title">Open source &amp; volunteering: <span class="lime">rasa kerja beneran</span></h2>
+    <div class="stack">
+      <div class="card" data-step="1"><span class="label">Hacktoberfest</span><p>Baca code orang, Git &amp; PR, feedback maintainer</p></div>
+      <div class="card" data-step="2"><span class="label">Volunteer project COVID-19</span><p>Teknologi buat masalah nyata, ada user beneran</p></div>
+    </div>
+    <p class="small" data-step="3"><b class="lime">Build something other people can actually use.</b></p>
+  </div>
+  <div class="pr-card rise">
+    <div class="pr-top"><span class="pr-states"><span class="pr-state" data-off-step="2">Open</span><span class="pr-state merged" data-step="2">Merged</span></span><b>Fix: handle empty input on signup form</b></div>
+    <div class="pr-meta mono">feature/fix-empty-input → main</div>
+    <div class="pr-thread">
+      <div class="pr-c"><span class="av">M</span><div><b>maintainer</b> <span class="coral">requested changes</span><p>Tambahin test untuk case ini ya 🙏</p></div></div>
+      <div class="pr-c" data-step="1"><span class="av you">Y</span><div><b>you</b> <span class="muted">pushed 1 commit</span><p>Done, test sudah ditambah.</p></div></div>
+      <div class="pr-c" data-step="2"><span class="av">M</span><div><b>maintainer</b> <span class="lime">approved ✓</span><p>LGTM, thanks!</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">Dulu saya beberapa kali ikut Hacktoberfest dan coba kontribusi ke open source. (Klik 1) Dari situ belajar baca code orang, paham struktur project yang udah jalan, pakai Git dan pull request, dan nerima feedback dari maintainer. Ini mirip banget sama kerjaan software engineer sehari-hari. (Contoh PR di kanan cuma ilustrasi.)
+(Klik 2) Waktu pandemi COVID-19, ada komunitas yang bikin project untuk bantu masyarakat, dan saya ikut nawarin diri. Bedanya besar: bikin buat tugas kuliah vs bikin sesuatu yang dipakai orang. Begitu ada user, muncul feedback dan masalah yang sebelumnya nggak kepikiran.
+(Klik 3) Jangan cuma bikin project buat portfolio. Bikin sesuatu yang benar-benar dipakai orang.
+→ Berikutnya: hackathon.</aside>
+</section>
+
+<!-- S20 · FU: hackathon -->
+<section class="slide layout-twocol" data-id="s20" data-title="Follow-up: hackathon" data-chapter="exp" data-followup>
+  <div class="twocol-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q2</span></div>
+    <h2 class="title">Hackathon: <span class="lime">nggak harus menang</span> buat dapat value</h2>
+  </div>
+  <div class="twocol">
+    <div class="card col-card" data-step="1">
+      <span class="label">Yang dilatih</span>
+      <div class="chips"><span class="pill">Pahami problem</span><span class="pill">Diskusi tim</span><span class="pill">Pilih solusi &amp; tech</span><span class="pill">Bagi kerja</span><span class="pill">Prototype</span><span class="pill">Pitching</span></div>
+      <p class="small" style="margin-top:16px">Mirip banget sama dunia kerja.</p>
+    </div>
+    <div class="card col-card glow" data-step="2">
+      <span class="label lime-l">Kalah pun tetap dapat</span>
+      <ul class="dash-list lime-dash"><li>Pengalaman kerja tim</li><li>Ngerasain deadline</li><li>Bangun dari nol</li><li>Kenalan baru</li><li>Feedback mentor &amp; juri</li></ul>
+    </div>
+  </div>
+  <aside class="notes">Saya juga nyaranin ikut hackathon atau kompetisi. (Klik 1) Di sana kita dituntut paham problem statement, diskusi tim, milih solusi dan teknologi, bagi kerja, bikin prototype, dan presentasi ke juri. Semuanya dekat sama dunia kerja.
+(Klik 2) Dan jangan ukur keberhasilan cuma dari menang atau nggak. Kalah pun tetap dapat pengalaman kerja tim, deadline, bangun dari nol, kenalan baru, dan feedback. Semua itu bahan buat portfolio dan personal branding.
+→ Ngomong-ngomong personal branding…</aside>
+</section>
+
+<!-- S21 · FU: personal branding -->
+<section class="slide layout-post" data-id="s21" data-title="Follow-up: personal branding" data-chapter="exp" data-followup>
+  <div class="text-col rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q2</span></div>
+    <h2 class="title">Personal branding: <span class="lime">tunjukkan prosesnya</span>, bukan cuma hasilnya</h2>
+    <div class="chips" data-step="3"><span class="pill outline-lime">GitHub</span><span class="pill outline-lime">Personal website</span><span class="pill outline-lime">Tech blog</span><span class="pill outline-lime">Project docs</span></div>
+    <p class="small" data-step="4">Perusahaan juga lihat <b class="lime">growth mindset</b>: mau belajar, terima feedback, adaptif.</p>
+  </div>
+  <div class="post-stack">
+    <div class="post post-bad">
+      <div class="post-head"><span class="av">K</span><div><b>Kamu</b><span>Mahasiswa · 1h</span></div></div>
+      <p class="strike" data-strike-step="1">Saya sedang belajar AWS.</p>
+    </div>
+    <div class="post post-good" data-step="2">
+      <div class="post-head"><span class="av lime-av">K</span><div><b>Kamu</b><span>Mahasiswa · 1h</span></div></div>
+      <p>Minggu ini nyoba <b>deploy REST API pakai AWS Lambda</b>. Sempat stuck di <b>database connection</b>, setelah beberapa percobaan akhirnya jalan. Ini 3 hal yang saya pelajari 👇</p>
+      <div class="post-foot mono">👍 Like · 💬 Comment · ↗ Share</div>
+    </div>
+  </div>
+  <aside class="notes">Ini bagian yang sering dilupakan. Kadang kita udah punya kemampuan dan pengalaman, tapi orang lain nggak tahu. Nggak harus jadi content creator, cukup dokumentasikan perjalanan belajar.
+(Klik 1) Contoh: jangan cuma nulis "saya sedang belajar AWS". (Klik 2) Coba ceritain: minggu ini deploy REST API pakai Lambda, sempat stuck di database connection, akhirnya beres, ini yang saya pelajari. Jauh lebih menarik karena kelihatan proses belajar dan problem solving-nya.
+(Klik 3) Selain LinkedIn, simpan juga di GitHub, website, blog, atau dokumentasi project. Nggak harus sempurna. (Klik 4) Perusahaan juga lihat growth mindset: mau belajar, terima feedback, adaptif. Jangan cuma tunjukkan apa yang udah dikuasai, tunjukkan juga gimana kamu terus berkembang.
+→ Terakhir: internship.</aside>
+</section>
+
+<!-- S22 · FU: internship -->
+<section class="slide layout-flow layout-intern" data-id="s22" data-title="Follow-up: internship sebagai pintu masuk" data-chapter="exp" data-scene="flow" data-followup>
+  <div class="flow-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q2 · Cerita dari SimpliDOTS</span></div>
+    <h2 class="title">Internship bisa jadi <span class="lime">pintu masuk karier</span></h2>
+  </div>
+  <div class="flow-stage">
+    <div class="scene flow-scene" data-scene-host data-flow='{"routes":[
+      {"from":[340,286],"to":[441,196],"color":"lime","on":1},
+      {"from":[781,196],"to":[882,106],"color":"lime","on":2},
+      {"from":[1222,106],"to":[1324,46],"color":"lime","on":3}
+    ]}'></div>
+    <div class="node jn4" style="left:0;top:240px"><span class="label">Mulai</span><b>Internship</b></div>
+    <div class="node jn4" data-step="1" style="left:441px;top:150px"><span class="label">Performa bagus</span><b>Part-time</b><span class="sub">sambil kuliah</span></div>
+    <div class="node jn4" data-step="2" style="left:882px;top:60px"><span class="label">Setelah lulus</span><b>Full-time</b></div>
+    <div class="node jn4 lime-node" data-step="3" style="left:1324px;top:0"><span class="label">Sekarang</span><b>Lead &amp; Manager</b><span class="sub">ada yang mulai dari intern</span></div>
+  </div>
+  <div class="intern-tips" data-step="4">
+    <span class="label-inline mono lime">Nggak nunggu program kampus:</span>
+    <div class="chips"><span class="pill">Cari perusahaan sesuai minat</span><span class="pill">Pelajari produk &amp; tech-nya</span><span class="pill">Hubungi HR secara profesional</span><span class="pill">Bawa portfolio</span><span class="pill">Mau belajar &amp; kontribusi</span></div>
+  </div>
+  <aside class="notes">Di perusahaan kami cukup sering terima mahasiswa internship. Ada yang lewat program kampus, ada juga yang menghubungi sendiri.
+(Klik 1) Yang performanya bagus, ada yang lanjut part-time karena masih kuliah. (Klik 2) Setelah lulus, beberapa lanjut full-time. (Klik 3) Bahkan beberapa Lead dan Manager di kantor kami sekarang mulainya dari internship.
+(Klik 4) Jadi jangan cuma nunggu program kampus. Cari perusahaan yang sesuai minat, pelajari produknya, hubungi HR secara profesional, tunjukkan portfolio, dan bilang kamu mau belajar sekaligus kontribusi. Nggak semua perusahaan punya kapasitas, tapi setidaknya kita buka peluang.
+→ Kalau saya rangkum pertanyaan kedua…</aside>
+</section>
+
+<!-- S23 · Q2 closing -->
+<section class="slide layout-takeaway layout-quote" data-id="s23" data-title="Closing Q2" data-chapter="exp">
+  <div class="takeaway rise">
+    <div class="kicker">Closing Q2</div>
+    <p class="old-line strike" data-strike-step="1">“Nanti aja, tunggu jago dulu.”</p>
+    <h2 class="new-line" data-step="2">Kesempatan sering datang bukan saat kita siap, <span class="lime">tapi saat kita berani mulai.</span></h2>
+  </div>
+  <aside class="notes">Saya sering lihat mahasiswa nunggu jago dulu sebelum ikut komunitas, hackathon, open source, internship, atau share di LinkedIn. (Klik 1) Itu yang mau saya coret.
+(Klik 2) Kita nggak harus jadi expert untuk mulai kontribusi, justru lewat prosesnya kita belajar. Jangan cuma nunggu perusahaan buka kesempatan, mulailah bangun pengalaman dan tunjukkan apa yang bisa kalian lakukan.
+→ Silakan MC, pertanyaan ketiga. (Tekan S kalau ada slide yang mau dilewati.)</aside>
+</section>
+
+<!-- =====================================================================
+     Q3 — REAL WORLD
+     ===================================================================== -->
+
+<!-- S24 · Q3 card -->
+<section class="slide layout-question" data-id="s24" data-title="Q3 · Kampus vs dunia kerja?" data-chapter="real" data-scene="question">
+  <div class="scene" data-scene-host></div>
+  <div class="q-wrap rise">
+    <div class="q-num">Q3</div>
+    <div class="kicker-row" style="justify-content:center"><span class="badge-qq">🎤 DARI MC</span></div>
+    <h2 class="q-text">Apa <span class="lime">perbedaan terbesar</span> antara yang dipelajari di kuliah dan yang dibutuhkan di dunia kerja?</h2>
+  </div>
+  <aside class="notes">(Slide ini latar saat MC membacakan pertanyaan.)
+Untuk pertanyaan ini saya banyak terinspirasi buku Getting Real dari 37signals, ditambah pengalaman saya sendiri.
+→ Kalau disederhanakan, bedanya di sini.</aside>
+</section>
+
+<!-- S25 · Kampus vs kerja table -->
+<section class="slide layout-table" data-id="s25" data-title="Kampus vs dunia kerja" data-chapter="real">
+  <div class="table-head rise">
+    <div class="kicker">Jawaban singkat</div>
+    <h2 class="title">Kampus: masalahnya <span class="muted-t">udah jelas</span>. Kerja: <span class="lime">masalahnya aja belum jelas.</span></h2>
+  </div>
+  <div class="cmp-table">
+    <div class="cmp-row cmp-h"><span>Di kampus</span><span></span><span class="lime">Di dunia kerja</span></div>
+    <div class="cmp-row" data-step="1"><span>Problem udah didefinisikan</span><i>→</i><b>Gali &amp; pahami problem-nya</b></div>
+    <div class="cmp-row" data-step="2"><span>Bikin code baru</span><i>→</i><b>Baca &amp; kembangkan existing code</b></div>
+    <div class="cmp-row" data-step="3"><span>Kerja sendiri / kelompok kecil</span><i>→</i><b>Kolaborasi lintas role &amp; stakeholder</b></div>
+    <div class="cmp-row" data-step="4"><span>Fokus selesaikan tugas</span><i>→</i><b>Fokus business value &amp; user impact</b></div>
+    <div class="cmp-row" data-step="5"><span>Kondisi terkontrol</span><i>→</i><b>Banyak uncertainty</b></div>
+  </div>
+  <aside class="notes">Di kuliah, umumnya masalahnya udah jelas: apa yang dibuat, requirement-nya, output-nya. Di dunia kerja, sering kita bahkan belum tahu masalah sebenarnya apa.
+(Klik satu-satu) Problem harus digali. Lebih sering baca dan ngembangin code yang udah ada. Kolaborasi dengan banyak role. Fokusnya business value, bukan sekadar tugas selesai. Dan banyak uncertainty.
+→ Saya kasih contoh uncertainty dari pengalaman pertama saya kerja.</aside>
+</section>
+
+<!-- S26 · Android story -->
+<section class="slide layout-mirror layout-android" data-id="s26" data-title="Cerita: works on my device" data-chapter="real">
+  <div class="figure"><div class="illu" data-img="q3-android" data-desc="Karakter mirip Ifan (rambut hitam berantakan, kaos hitam) bingung memegang HP yang normal, sementara di sekelilingnya beberapa HP melayang dengan cahaya merah/coral tanda error."></div></div>
+  <div class="text-col rise">
+    <div class="kicker">Personal story · Junior Android Dev</div>
+    <h2 class="title">“Di HP saya <span class="lime">jalan kok</span>…”</h2>
+    <div class="stack">
+      <p class="body" data-step="1">Di user: <b class="coral">force close</b> di device tertentu, bug yang <b>nggak selalu bisa direproduksi</b>.</p>
+      <div class="chips" data-step="2"><span class="pill">Android version</span><span class="pill">Device &amp; hardware</span><span class="pill">Memory</span><span class="pill">Network</span><span class="pill">User behavior</span><span class="pill">Permission</span></div>
+      <p class="small" data-step="3">Nggak mungkin minta user ganti HP. <b class="lime">Solusinya harus dari sisi aplikasi.</b></p>
+    </div>
+  </div>
+  <aside class="notes">Waktu pertama kerja sebagai Junior Android Developer, ada pengalaman yang sering banget kejadian: aplikasi jalan normal di device yang saya pakai buat development.
+(Klik 1) Tapi di user: force close di device tertentu, fitur error di satu HP tapi normal di HP lain, bug yang nggak selalu bisa direproduksi.
+(Klik 2) Ternyata banyak faktornya: versi Android, device dan hardware, memory, kondisi network, perilaku user, permission.
+(Klik 3) Dan kita nggak mungkin minta semua user ganti HP. Solusinya harus dari sisi aplikasi.
+→ Terus gimana nyelesainnya?</aside>
+</section>
+
+<!-- S27 · Debug with data -->
+<section class="slide layout-dash" data-id="s27" data-title="Jangan jadi dukun waktu debugging" data-chapter="real">
+  <div class="text-col rise">
+    <div class="kicker">Problem solving</div>
+    <h2 class="title">Jangan jadi <span class="lime">dukun</span> waktu debugging 🔮</h2>
+    <ul class="dash-list lime-dash big-dash">
+      <li data-step="1" style="--d:0ms">Logging &amp; analytics</li>
+      <li data-step="1" style="--d:100ms">Crash reporting (mis. Firebase Crashlytics)</li>
+      <li data-step="1" style="--d:200ms">Kumpulkan info device &amp; OS</li>
+      <li data-step="2" style="--d:0ms">Cari pola → reproduce → fix</li>
+    </ul>
+  </div>
+  <div class="dash-card rise">
+    <div class="dash-top"><b>Crash report</b><span class="pill small-pill">contoh ilustrasi</span></div>
+    <div class="bars">
+      <div class="bar-row"><span class="mono">Android 8</span><div class="bar"><i style="--w:88%" class="hot"></i></div></div>
+      <div class="bar-row"><span class="mono">Android 10</span><div class="bar"><i style="--w:22%"></i></div></div>
+      <div class="bar-row"><span class="mono">Android 12</span><div class="bar"><i style="--w:12%"></i></div></div>
+      <div class="bar-row"><span class="mono">Android 14</span><div class="bar"><i style="--w:6%"></i></div></div>
+    </div>
+    <div class="dash-insight" data-step="2"><b class="lime">Pola ketemu:</b> crash numpuk di OS lama, RAM kecil → mulai dari sana.</div>
+  </div>
+  <aside class="notes">Di sinilah kita belajar problem solving yang lebih sistematis. (Klik 1) Pasang logging dan analytics, crash reporting seperti Firebase Crashlytics, kumpulkan info device dan OS version.
+(Klik 2) Lalu cari pola dari error-nya, coba reproduce berdasarkan data. Grafik di kanan cuma contoh ilustrasi, bukan data asli.
+Intinya: jangan jadi dukun waktu debugging. Pakai data. Di dunia kerja, engineer nggak selalu dikasih jawaban; kadang solusi yang kepikiran di awal juga ternyata bukan yang tepat.
+→ Beda lain yang besar: kita nggak kerja sendirian.</aside>
+</section>
+
+<!-- S28 · ZIP to Git -->
+<section class="slide layout-git" data-id="s28" data-title="Dari kirim ZIP ke Git workflow" data-chapter="real">
+  <div class="git-head rise">
+    <div class="kicker">Collaboration</div>
+    <h2 class="title">Dari kirim <span class="muted-t">.zip</span> ke <span class="lime">Git workflow</span></h2>
+  </div>
+  <div class="zip-stack rise">
+    <div class="zip strike" data-strike-step="1" style="--sd:0ms">📦 tugas_akhir.zip</div>
+    <div class="zip strike" data-strike-step="1" style="--sd:120ms">📦 tugas_akhir_v2.zip</div>
+    <div class="zip strike" data-strike-step="1" style="--sd:240ms">📦 tugas_akhir_FINAL.rar</div>
+    <div class="zip strike" data-strike-step="1" style="--sd:360ms">📦 tugas_akhir_FINAL_fix_beneran.rar</div>
+  </div>
+  <div class="git-graph" data-step="1">
+    <svg viewBox="0 0 1000 380" aria-hidden="true">
+      <path class="g-line main" d="M40 300 H960"/>
+      <path class="g-line feat" d="M160 300 C220 300 220 160 280 160 H560 C620 160 620 300 680 300"/>
+      <path class="g-line feat2" d="M380 300 C440 300 440 60 500 60 H720 C780 60 780 300 840 300"/>
+      <circle cx="40" cy="300" r="14" class="g-dot"/><circle cx="160" cy="300" r="14" class="g-dot"/><circle cx="380" cy="300" r="14" class="g-dot"/>
+      <circle cx="680" cy="300" r="18" class="g-dot merge"/><circle cx="840" cy="300" r="18" class="g-dot conflict"/>
+      <circle cx="360" cy="160" r="12" class="g-dot f"/><circle cx="480" cy="160" r="12" class="g-dot f"/><circle cx="600" cy="60" r="12" class="g-dot f2"/>
+    </svg>
+    <span class="g-tag t-main mono">main</span>
+    <span class="g-tag t-f mono">feature/login</span>
+    <span class="g-tag t-f2 mono">feature/report</span>
+    <span class="g-badge b-pr" data-step="2">Pull request + code review ✓</span>
+    <span class="g-badge b-conf" data-step="3">⚠ Merge conflict</span>
+  </div>
+  <p class="git-foot body" data-step="3">Satu codebase, banyak developer: <b>branch, PR, review, resolve conflict</b> tanpa hapus kerjaan orang lain.</p>
+  <aside class="notes">Pas ngerjain project kuliah, mungkin ada yang terbiasa kirim hasil lewat ZIP atau RAR, gabung code manual, simpan versi di folder berbeda. Atau udah pakai Git, tapi sendirian dan langsung commit ke main. Nggak salah kok waktu belajar.
+(Klik 1) Di perusahaan, banyak developer kerja di satu codebase. Kita kenal branch dan branching strategy. (Klik 2) Pull request dan code review. (Klik 3) Dan merge conflict, waktu dua orang ngubah bagian code yang sama. Kita harus bisa resolve tanpa ngilangin perubahan orang lain.
+Kelihatan sepele, tapi ini kegiatan sehari-hari software engineer.
+→ Kalau MC mau lanjut, ada beberapa follow-up. Kalau nggak, tekan S ke closing Q3.</aside>
+</section>
+
+<!-- S29 · FU: requirement -->
+<section class="slide layout-ask" data-id="s29" data-title="Follow-up: requirement perlu digali" data-chapter="real" data-followup>
+  <div class="ask-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q3 · Getting Real: What's your problem?</span></div>
+    <h2 class="title">Requirement di dunia kerja <span class="lime">perlu digali</span></h2>
+  </div>
+  <div class="ask-left">
+    <div class="ask-kampus card" data-step="0"><span class="label">Tugas kuliah</span><p>“Buat aplikasi perpustakaan: login, pinjam, kembalikan buku.”</p></div>
+    <div class="bubble in ask-bubble" data-step="1"><span class="mono small-who">stakeholder</span>Kami pengen proses peminjaman buku <b>lebih gampang</b>.</div>
+  </div>
+  <div class="ask-qs">
+    <span class="qchip" data-step="2" style="--d:0ms">Siapa yang pakai?</span>
+    <span class="qchip" data-step="2" style="--d:100ms">Masalahnya sekarang apa?</span>
+    <span class="qchip" data-step="2" style="--d:200ms">Proses yang berjalan gimana?</span>
+    <span class="qchip" data-step="2" style="--d:300ms">Beneran butuh fitur baru?</span>
+    <span class="qchip" data-step="2" style="--d:400ms">Ada solusi lebih simpel?</span>
+  </div>
+  <p class="ask-foot body" data-step="3">Kadang solusi terbaik bukan nulis code lebih banyak, <b class="lime">tapi sadar code itu nggak perlu ditulis.</b></p>
+  <aside class="notes">Di kuliah requirement-nya jelas: bikin aplikasi perpustakaan dengan login, pinjam, dan kembalikan buku.
+(Klik 1) Di dunia kerja, stakeholder bisa cuma bilang "kami pengen peminjaman lebih gampang". (Klik 2) Kita harus gali: siapa yang pakai, masalahnya apa, proses sekarang gimana, beneran butuh fitur baru, ada solusi yang lebih simpel?
+Bisa jadi masalahnya bukan di aplikasi, tapi di proses bisnis. Ini prinsip "What's your problem?" dan "Build less" di Getting Real.
+(Klik 3) Kadang solusi terbaik itu sadar bahwa code-nya nggak perlu ditulis. Teknologi itu alat, bukan tujuan.
+→ Hal lain yang jarang diajarin: baca code orang dan dokumentasi.</aside>
+</section>
+
+<!-- S30 · FU: read code, docs, review -->
+<section class="slide layout-cards3" data-id="s30" data-title="Follow-up: baca code, dokumentasi, review" data-chapter="real" data-followup>
+  <div class="cards3-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q3 · Collaboration</span></div>
+    <h2 class="title">Code yang bagus = code yang <span class="lime">bisa dilanjutkan orang lain</span></h2>
+  </div>
+  <div class="cards3">
+    <div class="card c3" data-step="1"><span class="label">Baca code orang</span><h3>Lebih sering baca daripada nulis</h3><p>Bug fixing, refactor, nambah fitur, termasuk <b>code hasil AI</b>.</p></div>
+    <div class="card c3" data-step="2"><span class="label">Dokumentasi &amp; komunikasi</span><h3>Jangan cuma di kepala</h3><p>Apa yang diubah, kenapa, cara run &amp; test, known issues.</p></div>
+    <div class="card c3 glow" data-step="3"><span class="label">Code review &amp; pairing</span><h3>Kasih &amp; terima feedback</h3><p>Jelasin alasan solusi, jaga konsistensi, belajar dari yang lain.</p></div>
+  </div>
+  <aside class="notes">(Klik 1) Di kuliah kita lebih sering bikin code baru. Di kerja, lebih sering baca dan paham existing code: bug fixing, nambah fitur, refactor. Sekarang juga makin sering ketemu code hasil AI, yang tetap harus kita baca dan evaluasi.
+(Klik 2) Bayangin ngerjain fitur dua minggu, lalu dilanjut orang lain. Kalau semua info cuma di kepala kita, itu masalah. Biasakan nulis apa yang diubah, kenapa, cara run dan test-nya.
+(Klik 3) Code kita direview, dan kita juga review code orang. Dari situ belajar kasih feedback yang konstruktif dan nerima kritik.
+→ Satu lagi yang menurut saya penting: jangan terlalu technology-oriented.</aside>
+</section>
+
+<!-- S31 · FU: tech vs business -->
+<section class="slide layout-cost" data-id="s31" data-title="Follow-up: technology vs business" data-chapter="real" data-followup>
+  <div class="cost-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q3 · Business oriented</span></div>
+    <h2 class="title">Pilih teknologi dari <span class="lime">kebutuhan</span>, bukan dari yang lagi keren</h2>
+  </div>
+  <div class="cost-cols">
+    <div class="card cost-card" data-step="1">
+      <span class="label">Opsi A · bikin semuanya</span>
+      <div class="chips"><span class="pill">Android · Kotlin</span><span class="pill">iOS · Swift</span><span class="pill">Web · React</span></div>
+      <div class="meter"><span>Effort &amp; maintenance</span><div class="bar"><i class="hot" style="--w:92%"></i></div></div>
+    </div>
+    <div class="card cost-card glow" data-step="2">
+      <span class="label lime-l">Opsi B · sesuai kebutuhan</span>
+      <div class="chips"><span class="pill outline-lime">Responsive web</span><span class="pill outline-lime">WebView di app yang udah ada</span></div>
+      <div class="meter"><span>Effort &amp; maintenance</span><div class="bar"><i style="--w:38%"></i></div></div>
+    </div>
+  </div>
+  <p class="cost-foot small" data-step="3">WebView nggak selalu lebih baik: ada trade-off <b>performance, UX, offline, akses device</b>. Poinnya: putuskan dari kebutuhan.</p>
+  <p class="cost-quote" data-step="4">User nggak peduli microservices atau monolith. <span class="lime">Mereka peduli kerjaannya kebantu.</span></p>
+  <aside class="notes">Waktu belajar, kita sering fokus ke teknologi: pengen microservices karena populer, Kubernetes karena pengen belajar, AI karena lagi tren. Nggak salah, tapi di perusahaan pertanyaannya beda: masalah apa yang mau diselesaikan, dan solusi paling efektif apa?
+(Klik 1) Contoh: fitur yang harus bisa diakses di Android, iOS, dan Web. Bisa aja bikin tiga aplikasi native, tapi effort, maintenance, dan konsistensinya besar. (Klik 2) Setelah paham kebutuhannya, ternyata cukup responsive web yang dibuka lewat WebView di app yang udah ada. Delivery lebih cepat.
+(Klik 3) Bukan berarti WebView selalu lebih baik, ada trade-off. (Klik 4) Tapi user pada akhirnya nggak peduli architecture kita, mereka peduli kerjaannya kebantu. Engineering harus dukung business value.
+→ Prinsip-prinsip ini banyak saya ambil dari Getting Real.</aside>
+</section>
+
+<!-- S32 · FU: Getting Real -->
+<section class="slide layout-grid6" data-id="s32" data-title="Follow-up: prinsip Getting Real" data-chapter="real" data-followup>
+  <div class="grid6-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q3 · Bacaan</span></div>
+    <h2 class="title">6 prinsip <span class="lime">Getting Real</span> yang kepakai di kerja</h2>
+    <p class="tag-gr">Getting Real · 37signals</p>
+  </div>
+  <div class="grid6">
+    <div class="card g6" data-step="1" style="--d:0ms"><b>What's Your Problem?</b><span>Pahami masalah sebelum milih solusi</span></div>
+    <div class="card g6" data-step="1" style="--d:100ms"><b>Build Less</b><span>Jangan bikin fitur yang belum dibutuhkan</span></div>
+    <div class="card g6" data-step="1" style="--d:200ms"><b>Embrace Constraints</b><span>Batasan waktu &amp; budget bikin kreatif</span></div>
+    <div class="card g6" data-step="2" style="--d:0ms"><b>Lower Your Cost of Change</b><span>Software yang gampang diubah</span></div>
+    <div class="card g6" data-step="2" style="--d:100ms"><b>Test in the Wild</b><span>Uji ke user beneran, bukan asumsi</span></div>
+    <div class="card g6" data-step="2" style="--d:200ms"><b>Rinse and Repeat</b><span>Launch, feedback, iterasi</span></div>
+  </div>
+  <aside class="notes">Buat yang suka baca, Getting Real dari 37signals ini bukan buku teknis programming, tapi soal bikin software yang lebih simpel dan fokus ke masalah.
+(Klik 1) What's your problem, build less, embrace constraints. (Klik 2) Lower your cost of change, test in the wild, rinse and repeat.
+Hampir semua cerita saya tadi nyambung ke salah satu prinsip ini.
+→ Terakhir untuk Q3: cara ngukur keberhasilan juga beda.</aside>
+</section>
+
+<!-- S33 · FU: measuring success -->
+<section class="slide layout-twocol" data-id="s33" data-title="Follow-up: cara ukur keberhasilan" data-chapter="real" data-followup>
+  <div class="twocol-head rise">
+    <div class="kicker-row"><span class="badge-fu">FOLLOW-UP</span><span class="kicker">Q3</span></div>
+    <h2 class="title">Dari <span class="muted-t">task selesai</span> ke <span class="lime">impact</span></h2>
+  </div>
+  <div class="twocol">
+    <div class="card col-card" data-step="1">
+      <span class="label">Kampus nanya</span>
+      <ul class="dash-list"><li>Requirement tugas terpenuhi?</li><li>Aplikasinya jalan?</li><li>Sesuai instruksi dosen?</li><li>Selesai tepat waktu?</li></ul>
+    </div>
+    <div class="card col-card glow" data-step="2">
+      <span class="label lime-l">Dunia kerja nanya</span>
+      <ul class="dash-list lime-dash"><li>Beneran dipakai?</li><li>Masalah user selesai?</li><li>Reliable &amp; performance oke?</li><li>Biaya operasional masuk akal?</li><li>Bisa dikembangkan ke depan?</li></ul>
+    </div>
+  </div>
+  <aside class="notes">(Klik 1) Di kuliah, project dianggap berhasil kalau requirement tugas terpenuhi, aplikasinya jalan, sesuai instruksi, dan tepat waktu.
+(Klik 2) Di kerja pertanyaannya lebih luas: dipakai nggak, masalah user selesai nggak, reliable, performance-nya oke, biaya operasionalnya masuk akal, bisa dikembangkan nggak.
+Bisa aja project selesai secara teknis tapi nggak ngasih value ke user. Software development itu bukan cuma nyelesaiin task, tapi menghasilkan impact.
+→ Closing pertanyaan ketiga.</aside>
+</section>
+
+<!-- S34 · Q3 closing -->
+<section class="slide layout-takeaway layout-quote" data-id="s34" data-title="Closing Q3" data-chapter="real">
+  <div class="takeaway rise">
+    <div class="kicker">Closing Q3</div>
+    <p class="old-line strike" data-strike-step="1">Belajar bikin aplikasi yang jalan.</p>
+    <h2 class="new-line" data-step="2">Belajar bikin aplikasi yang <span class="lime">menyelesaikan masalah.</span></h2>
+    <p class="quote-id" data-step="3">Kampus kasih fondasi cara software dibangun. Dunia kerja ngajarin bikin software yang benar-benar dibutuhkan orang.</p>
+  </div>
+  <aside class="notes">(Klik 1) Jangan cuma belajar bikin aplikasi yang jalan. (Klik 2) Belajarlah bikin aplikasi yang menyelesaikan masalah.
+(Klik 3) Kuliah memberi fondasi untuk paham gimana software dibangun. Di dunia kerja, kita belajar bikin software yang benar-benar dibutuhkan orang lain.
+→ Kalau tiga pertanyaan tadi digabung, benang merahnya begini.</aside>
+</section>
+
+<!-- =====================================================================
+     WRAP
+     ===================================================================== -->
+
+<!-- S35 · Framework -->
+<section class="slide layout-flow layout-journey layout-frame" data-id="s35" data-title="Learn → Build → Share → Contribute → Grow" data-chapter="wrap" data-scene="flow">
+  <div class="flow-head rise">
+    <div class="kicker">Benang merah</div>
+    <h2 class="title">Learn → Build → Share → Contribute → <span class="lime">Grow</span></h2>
+  </div>
+  <div class="flow-stage">
+    <div class="scene flow-scene" data-scene-host data-flow='{"routes":[
+      {"from":[260,418],"to":[351,325],"color":"lime","on":1},
+      {"from":[611,325],"to":[702,232],"color":"lime","on":2},
+      {"from":[962,232],"to":[1053,139],"color":"lime","on":3},
+      {"from":[1313,139],"to":[1404,46],"color":"lime","on":4}
+    ]}'></div>
+    <div class="node jn" style="left:0;top:372px"><span class="label">Q1</span><b>Learn</b><span class="sub">fundamental, cloud, AI</span></div>
+    <div class="node jn" data-step="1" style="left:351px;top:279px"><span class="label">Q2</span><b>Build</b><span class="sub">project untuk masalah nyata</span></div>
+    <div class="node jn" data-step="2" style="left:702px;top:186px"><span class="label">Q2</span><b>Share</b><span class="sub">LinkedIn, GitHub, blog</span></div>
+    <div class="node jn" data-step="3" style="left:1053px;top:93px"><span class="label">Q2</span><b>Contribute</b><span class="sub">komunitas, OSS, intern</span></div>
+    <div class="node jn lime-node" data-step="4" style="left:1404px;top:0"><span class="label">Q3</span><b>Grow</b><span class="sub">feedback, adaptasi</span></div>
+  </div>
+  <aside class="notes">Saya rangkum jadi satu alur: Learn, belajar fundamental, cloud, AI. Itu jawaban Q1.
+(Klik 1–3) Build, bikin project yang nyelesaiin masalah nyata. Share, bagikan proses belajar. Contribute, di komunitas, open source, hackathon, atau internship. Itu jawaban Q2.
+(Klik 4) Grow, terus terima feedback dan beradaptasi di lingkungan profesional. Itu Q3.
+→ Jadi pesan utama saya malam ini…</aside>
+</section>
+
+<!-- S36 · Key takeaway -->
+<section class="slide layout-takeaway" data-id="s36" data-title="Key takeaway" data-chapter="wrap" data-scene="takeaway">
+  <div class="tk-backdrop"><div class="illu" data-img="cover" data-desc=""></div></div>
+  <div class="scene" data-scene-host style="inset:0;opacity:.28"></div>
+  <div class="takeaway rise">
+    <div class="kicker">Key takeaway</div>
+    <p class="old-line strike" data-strike-step="1">“Belajar teknologi aja udah cukup.”</p>
+    <h2 class="new-line" data-step="2">Build something, share what you learn, contribute to others, <span class="lime">and keep growing.</span></h2>
+    <div class="bubble out callback" data-step="3">Yang tadi jawab “tiap hari pakai AI”: mantap. Sekarang pastikan <b class="lime">kamu yang pegang kemudi</b> 🙌</div>
+  </div>
+  <aside class="notes">(Klik 1) Belajar teknologi aja nggak cukup. (Klik 2) Build something, share what you learn, contribute to others, and keep growing.
+(Klik 3) Ingat gambar dunia tech &amp; cloud di awal, dan poll tadi? Yang tiap hari pakai AI, bagus, lanjutkan, tapi pastikan kamu yang pegang kemudi. Yang belum pernah, nggak apa-apa, mulai dengan fundamental yang kuat lalu pakai AI untuk mempercepat.
+→ Terima kasih, silakan kalau ada pertanyaan.</aside>
+</section>
+
+<!-- S37 · Thanks -->
+<section class="slide layout-thanks3" data-id="s37" data-title="Terima kasih + Q&A" data-chapter="wrap" data-open="contactUrl">
+  <div class="text-col thanks-col rise">
+    <div class="kicker">Q&amp;A</div>
+    <h2 class="cover-title thanks-title">Terima kasih! 🙌</h2>
+    <p class="cover-tagline">Yuk mulai dari satu langkah kecil: join komunitas.</p>
+    <div class="thanks-links">
+      <div class="qr" data-url-key="contactUrl"></div>
+      <div class="stack thanks-meta">
+        <span class="mono lime">ifanzalukhu97.com</span>
+        <span class="mono muted">AWS User Group Medan</span>
+        <span class="pill small-pill">D → buka website</span>
+      </div>
+    </div>
+  </div>
+  <div class="thanks-avatar"><div class="illu" data-img="ifan-about" data-desc="Avatar half body."></div></div>
+  <aside class="notes">Itu dari saya. Terima kasih banyak AWS SBG USU dan teman-teman semua. Kalau mau ngobrol lebih lanjut, scan QR-nya atau sapa saya di AWS User Group Medan.
+Silakan kalau ada pertanyaan!</aside>
+</section>
+
+<!-- Footer (diisi oleh deck.js) -->
+<div id="footer">
+  <div id="progress"></div>
+  <div class="f-left"><span class="f-count"></span><div class="f-chips"></div><span class="f-hint">S skip · P presenter · ? help</span></div>
+  <div class="f-right"><span class="f-prev"></span><span class="f-dots"></span><span class="f-next"></span></div>
+</div>
+
+</div><!-- /#stage -->
+
+<div id="blank"></div>
+<div id="toast"></div>
+<div id="notes-overlay"><div class="n-title"></div><div class="n-body"></div></div>
+<div id="grid-overlay"></div>
+<div id="help">
+  <b>→ / Space</b>next step / slide<br>
+  <b>←</b>back<br>
+  <b>S</b>skip slide follow-up → slide inti berikutnya<br>
+  <b>P</b>presenter view<br>
+  <b>N</b>notes overlay<br>
+  <b>G</b>grid semua slide (lompat ke mana aja)<br>
+  <b>B</b>blank screen<br>
+  <b>F</b>fullscreen<br>
+  <b>D</b>buka link slide (website, S37)<br>
+  <b>1 2 3 · 0</b>poll counter · reset (S3)<br>
+  <b>?</b>tutup bantuan
+</div>
+
+<script src="../shared/vendor/three.min.js"></script>
+<script src="../shared/vendor/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/zoom.js"></script>
+</body>
+</html>
