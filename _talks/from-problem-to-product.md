@@ -2,7 +2,13 @@
 title: "From Problem to Product"
 date: 2026-06-22
 event: "IEC 2026"
-venue: "Universitas Satya Terra Bhinneka, Medan"
+venue: "Auditorium Bung Karno, Universitas Satya Terra Bhinneka, Medan"
+start_time: "09:00"
+end_time: "12:00"
+city: "Medan"
+region: "Sumatera Utara"
+organizer: { name: "SatyaDiLab", url: "https://www.instagram.com/satyadilab/" }
+price: 20000
 summary: "How AI changes the way we build digital solutions — from a real problem to a working product."
 slides_url: /slides/from-problem-to-product.html
 links:

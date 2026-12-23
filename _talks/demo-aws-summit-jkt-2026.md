@@ -3,6 +3,9 @@ title: "Kiro for .NET: MS SQL Server Optimization in Hours, Not Days"
 date: 2026-08-06
 event: "AWS Summit Jakarta 2026"
 venue: "Demo booth"
+city: "Jakarta"
+region: "DKI Jakarta"
+organizer: { name: "Amazon Web Services", url: "https://aws.amazon.com/" }
 summary: "An AI-assisted workflow for diagnosing and fixing slow SQL Server queries on .NET Core — from raw query to root cause to a working fix."
 slides_url: /slides/demo-aws-summit-jkt-2026.html
 links:

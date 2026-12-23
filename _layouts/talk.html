@@ -1,22 +1,42 @@
 ---
 layout: default
 ---
+{% comment %} Event markup only when the location is known (city or online_url): Google requires it, and internal/unconfirmed talks should not claim a public event. {% endcomment %}
+{% if page.city or page.online_url %}
+{% assign day = page.date | date: "%Y-%m-%d" %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Event",
   "name": {{ page.title | jsonify }},
-  "startDate": "{{ page.date | date: '%Y-%m-%d' }}",
+  "description": {{ page.summary | default: page.title | jsonify }},
+  "startDate": "{{ day }}{% if page.start_time %}T{{ page.start_time }}:00+07:00{% endif %}",
+  "endDate": "{{ day }}{% if page.end_time %}T{{ page.end_time }}:00+07:00{% endif %}",
   "eventStatus": "https://schema.org/EventScheduled",
   "url": "{{ site.url }}{{ page.url }}",
-  {% if page.summary %}"description": {{ page.summary | jsonify }},{% endif %}
   {% if page.slides_url %}"image": "{{ site.url }}/images/talks/{{ page.slug }}.webp",{% endif %}
-  "location": { "@type": "Place", "name": {{ page.venue | default: page.event | jsonify }} },
-  "organizer": { "@type": "Organization", "name": {{ page.event | jsonify }} },
+  {% if page.online_url %}"eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "location": { "@type": "VirtualLocation", "url": {{ page.online_url | jsonify }} },
+  {% else %}"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": {{ page.venue | default: page.city | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      {% if page.address %}"streetAddress": {{ page.address | jsonify }},{% endif %}
+      {% if page.postal_code %}"postalCode": {{ page.postal_code | jsonify }},{% endif %}
+      "addressLocality": {{ page.city | jsonify }},
+      "addressRegion": {{ page.region | jsonify }},
+      "addressCountry": "ID"
+    }
+  },
+  {% endif %}{% if page.price %}"offers": { "@type": "Offer", "price": {{ page.price }}, "priceCurrency": "IDR", "url": {{ page.links[0].url | jsonify }} },{% endif %}
+  "organizer": { "@type": "Organization", "name": {{ page.organizer.name | jsonify }}, "url": {{ page.organizer.url | jsonify }} },
   "performer": { "@type": "Person", "name": "Ifan Jaya Suswanto Zalukhu", "url": "{{ site.url }}/" }{% if page.links.size > 0 %},
   "sameAs": [{% for l in page.links %}{{ l.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}
 }
 </script>
+{% endif %}
 <section class="band talk-detail">
   <div class="wrap">
     <a class="mono-meta talk-back" href="/talks/">← All talks</a>
@@ -40,8 +60,10 @@ layout: default
     <dl class="talk-meta">
       <div><dt class="mono-meta">Topic</dt><dd>{{ page.title }}</dd></div>
       <div><dt class="mono-meta">Event</dt><dd>{{ page.event }}</dd></div>
-      {% if page.venue %}<div><dt class="mono-meta">Venue</dt><dd>{{ page.venue }}</dd></div>{% endif %}
-      <div><dt class="mono-meta">Date</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd></div>
+      {% if page.venue %}<div><dt class="mono-meta">Venue</dt><dd>{{ page.venue }}{% if page.address %}<br>{{ page.address }}, {{ page.city }}{% endif %}</dd></div>{% endif %}
+      <div><dt class="mono-meta">Date</dt><dd>{{ page.date | date: "%-d %B %Y" }}{% if page.start_time %}<br>{{ page.start_time }}–{{ page.end_time }} WIB{% endif %}</dd></div>
+      {% if page.organizer %}<div><dt class="mono-meta">Organizer</dt><dd><a href="{{ page.organizer.url }}" target="_blank" rel="noopener">{{ page.organizer.name }}</a></dd></div>{% endif %}
+      {% if page.price %}<div><dt class="mono-meta">Admission</dt><dd>{% if page.price == 0 %}Free{% else %}Rp{{ page.price }}{% endif %}</dd></div>{% endif %}
       {% if page.slides_url %}<div><dt class="mono-meta">Slides</dt><dd><a href="{{ page.slides_url }}">Open deck →</a></dd></div>{% endif %}
     </dl>
 

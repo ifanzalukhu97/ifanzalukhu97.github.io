@@ -53,13 +53,20 @@ ifanzalukhu97.github.io/
   date: 2026-11-20
   event: "Nama event"
   venue: "Tempat"          # optional
-  summary: "Ringkasan"     # optional
+  summary: "Ringkasan"     # dipakai juga untuk meta description + JSON-LD
+  start_time: "18:00"      # optional, WIB; isi berpasangan dengan end_time
+  end_time: "21:00"
+  city: "Medan"            # event offline: city + region wajib (address, postal_code optional)
+  region: "Sumatera Utara"
+  online_url: "https://…"  # event online: pakai ini, bukan city
+  organizer: { name: "Nama", url: "https://…" }   # wajib kalau city/online_url diisi
+  price: 0                 # optional, IDR; hanya kalau harga tiket memang diketahui
   slides_url: /slides/<slug>.html   # optional; kalau ada, wajib ada images/talks/<slug>.webp
   links:                   # Event & coverage (event page, IG, LinkedIn, Meetup, …)
     - { label: "Event page", site: "Meetup", url: "https://…" }
   photos: []               # optional, max 10: { src, caption }
   ```
-- Output `/talks/<slug>/` (layout `talk`) — termasuk JSON-LD schema.org `Event` supaya mudah ditemukan search engine/agent.
+- Output `/talks/<slug>/` (layout `talk`) — termasuk JSON-LD schema.org `Event` (hanya kalau `city`/`online_url` diisi; sesi internal atau yang belum terkonfirmasi jangan diisi).
 - **`slides/`** — Deck standalone, tidak di-generate Jekyll. Aset yang sama antar deck taruh di `slides/shared/` (jangan pakai folder berawalan `_`, Jekyll akan skip). Deck single-file (bundle base64) dibiarkan apa adanya.
 
 ### Images

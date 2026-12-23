@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>{% if page.layout == "talk" %}{{ page.title }} — {{ page.event }} · Ifan Zalukhu{% elsif page.title %}{{ page.title }} · Ifan Zalukhu{% else %}Ifan Zalukhu — Senior .NET Backend Engineer &amp; AWS Community Builder{% endif %}</title>
-  <meta name="description" content="Ifan Jaya Suswanto Zalukhu — Senior C# .NET Backend Engineer, Principal Engineer at SimpliDOTS, AWS Community Builder. Designing scalable systems and setting technical direction.">
+  <meta name="description" content="{% if page.summary %}{{ page.summary | escape }}{% else %}Ifan Jaya Suswanto Zalukhu — Senior C# .NET Backend Engineer, Principal Engineer at SimpliDOTS, AWS Community Builder. Designing scalable systems and setting technical direction.{% endif %}">
   <meta name="keywords" content="Ifan Zalukhu, .NET Backend Engineer, AWS Community Builder, C# Developer, AI Automation, Principal Engineer">
   <link rel="canonical" href="https://www.ifanzalukhu97.com{{ page.url | replace: 'index.html', '' }}">
 
