@@ -6,6 +6,8 @@ venue: "Gedung Z Lt. 5, Politeknik Negeri Medan"
 city: "Medan"
 region: "Sumatera Utara"
 organizer: { name: "BEM Politeknik Negeri Medan", url: "https://www.instagram.com/bempolmed/" }
+price: 0
+registration_opened: 2026-10-09
 summary: "You don't need to code to build the first version of your idea. Start with the problem, build the smallest test, and use AI to accelerate, from prototype to MVP."
 slides_url: /slides/you-have-the-idea.html
 links:

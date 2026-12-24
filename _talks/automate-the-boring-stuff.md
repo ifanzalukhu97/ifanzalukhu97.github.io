@@ -10,6 +10,8 @@ city: "Medan"
 region: "Sumatera Utara"
 postal_code: "20111"
 organizer: { name: "Sekolah Beta", url: "https://linktr.ee/sekolahbeta.id" }
+price: 0
+registration_opened: 2026-10-06
 summary: "How tech and non-tech teams can use AI and automation to cut repetitive work: spotting the boring stuff, choosing between automation, AI, or a human, and starting with one workflow."
 slides_url: /slides/automate-the-boring-stuff.html
 links:

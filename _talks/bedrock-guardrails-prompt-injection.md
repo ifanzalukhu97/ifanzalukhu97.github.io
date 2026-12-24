@@ -11,6 +11,7 @@ region: "Sumatera Utara"
 postal_code: "20111"
 organizer: { name: "AWS User Group Medan", url: "https://www.meetup.com/aws-user-group-medan/" }
 price: 0
+registration_opened: 2026-11-14
 summary: "AI agents are easy to build and just as easy to push off track. How Amazon Bedrock Guardrails protects an agent with prompt-attack filters and denied topics — with a live demo and an honest look at what Guardrails can't handle on its own."
 slides_url: /slides/bedrock-guardrails-prompt-injection.html
 links:

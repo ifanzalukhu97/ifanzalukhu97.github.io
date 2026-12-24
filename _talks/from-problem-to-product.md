@@ -9,6 +9,7 @@ city: "Medan"
 region: "Sumatera Utara"
 organizer: { name: "SatyaDiLab", url: "https://www.instagram.com/satyadilab/" }
 price: 20000
+registration_opened: 2026-06-15
 summary: "How AI changes the way we build digital solutions — from a real problem to a working product."
 slides_url: /slides/from-problem-to-product.html
 links:

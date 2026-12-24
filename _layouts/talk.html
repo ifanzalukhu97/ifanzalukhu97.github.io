@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-{% comment %} Event markup only when the location is known (city or online_url): Google requires it, and internal/unconfirmed talks should not claim a public event. {% endcomment %}
+{% comment %} Event markup only when the location is known (city or online_url): Google requires it, and internal/closed/unconfirmed talks should not claim a public event. {% endcomment %}
 {% if page.city or page.online_url %}
 {% assign day = page.date | date: "%Y-%m-%d" %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,7 +31,7 @@ layout: default
       "addressCountry": "ID"
     }
   },
-  {% endif %}{% if page.price %}"offers": { "@type": "Offer", "price": {{ page.price }}, "priceCurrency": "IDR", "url": {{ page.links[0].url | jsonify }} },{% endif %}
+  {% endif %}{% if page.price %}"offers": { "@type": "Offer", "price": {{ page.price }}, "priceCurrency": "IDR", "url": {{ page.links[0].url | jsonify }}, "availability": "https://schema.org/{% if day < today %}SoldOut{% else %}InStock{% endif %}", "validFrom": "{{ page.registration_opened | date: '%Y-%m-%d' }}" },{% endif %}
   "organizer": { "@type": "Organization", "name": {{ page.organizer.name | jsonify }}, "url": {{ page.organizer.url | jsonify }} },
   "performer": { "@type": "Person", "name": "Ifan Jaya Suswanto Zalukhu", "url": "{{ site.url }}/" }{% if page.links.size > 0 %},
   "sameAs": [{% for l in page.links %}{{ l.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}
@@ -63,7 +64,7 @@ layout: default
       {% if page.venue %}<div><dt class="mono-meta">Venue</dt><dd>{{ page.venue }}{% if page.address %}<br>{{ page.address }}, {{ page.city }}{% endif %}</dd></div>{% endif %}
       <div><dt class="mono-meta">Date</dt><dd>{{ page.date | date: "%-d %B %Y" }}{% if page.start_time %}<br>{{ page.start_time }}–{{ page.end_time }} WIB{% endif %}</dd></div>
       {% if page.organizer %}<div><dt class="mono-meta">Organizer</dt><dd><a href="{{ page.organizer.url }}" target="_blank" rel="noopener">{{ page.organizer.name }}</a></dd></div>{% endif %}
-      {% if page.price %}<div><dt class="mono-meta">Admission</dt><dd>{% if page.price == 0 %}Free{% else %}Rp{{ page.price }}{% endif %}</dd></div>{% endif %}
+      {% if page.price %}<div><dt class="mono-meta">Admission</dt><dd>{% if page.price == 0 %}Free{% else %}Rp{{ page.price }}{% endif %}{% if page.audience %} · {{ page.audience }}{% endif %}</dd></div>{% endif %}
       {% if page.slides_url %}<div><dt class="mono-meta">Slides</dt><dd><a href="{{ page.slides_url }}">Open deck →</a></dd></div>{% endif %}
     </dl>
 
