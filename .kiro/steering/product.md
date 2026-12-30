@@ -38,6 +38,7 @@ Personal landing page dan portfolio site untuk **Ifan Jaya Suswanto Zalukhu** â€
 | Tech Stack | Categorized pills (Backend, DB, AWS, Azure, DevOps, etc.) |
 | Developer Card | daily.dev DevCard |
 | Certifications & Badges | Cert cards + links ke profil platform |
+| FAQ | Pertanyaan tentang .NET, n8n, generative AI, komunitas, kolaborasi (`_data/faq.yml`) |
 | Connect | Links ke semua platform (LinkedIn, GitHub, Medium, etc.) |
 
 ## Business Objectives
@@ -52,4 +53,4 @@ Personal landing page dan portfolio site untuk **Ifan Jaya Suswanto Zalukhu** â€
 - **Certifications/Badges:** Di-update periodik via `/update-badges-certs` command
 - **Articles:** Auto-fetch realtime dari Dev.to API (client-side JS)
 - **Talks:** Metadata di `_talks/`, deck HTML (opsional) di `slides/`
-- **General content:** Update manual di `index.html`
+- **General content:** Update manual di `_includes/home.html` (EN + ID)

@@ -1,0 +1,116 @@
+# Satu sumber untuk section FAQ (/ dan /id/), JSON-LD FAQPage, dan llms.txt.
+# Jawaban = HTML sederhana (p, ul, li, a). Link internal pakai path absolut (/talks/...).
+- group: { en: "About Ifan", id: "Tentang Ifan" }
+  items:
+    - q:
+        en: "Who is Ifan Zalukhu?"
+        id: "Siapa Ifan Zalukhu?"
+      a:
+        en: >-
+          <p>Ifan Jaya Suswanto Zalukhu is a Principal Engineer at SimpliDOTS, based in Medan, North Sumatra, Indonesia. He specializes in C#/.NET backend engineering, cloud and DevOps on AWS and Azure, n8n workflow automation, and generative AI.</p>
+          <p>He is also an AWS Community Builder in AI Engineering, an organizer of AWS User Group Medan, and a core team member of Google Developer Group (GDG) Medan.</p>
+        id: >-
+          <p>Ifan Jaya Suswanto Zalukhu adalah Principal Engineer di SimpliDOTS yang tinggal di Medan, Sumatera Utara, Indonesia. Sehari-hari banyak mengerjakan backend C#/.NET, cloud dan DevOps di AWS dan Azure, otomasi workflow dengan n8n, dan generative AI.</p>
+          <p>Di komunitas, Ifan adalah AWS Community Builder bidang AI Engineering, organizer AWS User Group Medan, dan core team Google Developer Group (GDG) Medan.</p>
+    - q:
+        en: "Where is Ifan based, and does he work remotely?"
+        id: "Ifan tinggal di mana, dan apakah bisa kerja remote?"
+      a:
+        en: >-
+          <p>Ifan is based in Medan, Indonesia (UTC+7) and has worked fully remotely since 2020 with async-first, distributed teams. He is open to remote engineering roles and selected consulting work with teams in Indonesia and abroad.</p>
+        id: >-
+          <p>Ifan tinggal di Medan, Indonesia (WIB, UTC+7) dan sudah bekerja remote sejak 2020. Terbuka untuk pekerjaan remote maupun konsultasi dengan tim di Indonesia atau luar negeri.</p>
+
+- group: { en: ".NET backend", id: "Backend .NET" }
+  items:
+    - q:
+        en: "Does Ifan offer .NET development and consulting in Medan, Indonesia?"
+        id: "Apakah Ifan menerima jasa development dan konsultasi .NET di Medan?"
+      a:
+        en: >-
+          <p>Yes, for selected projects. Ifan works on scalable backends with C#, .NET, and ASP.NET Core: REST APIs, microservices, database optimization, third-party integrations, and cloud infrastructure on AWS or Azure. He is based in Medan and works with teams elsewhere remotely.</p>
+        id: >-
+          <p>Ya, selama waktunya cocok. Yang biasa dikerjakan: REST API, microservices, optimasi database, integrasi dengan sistem lain, dan deployment ke AWS atau Azure, dengan C#, .NET, dan ASP.NET Core. Untuk tim di luar Medan, kerja samanya bisa remote.</p>
+    - q:
+        en: "Can Ifan help fix slow SQL Server queries in a .NET application?"
+        id: "Bisa bantu mengatasi query SQL Server yang lambat di aplikasi .NET?"
+      a:
+        en: >-
+          <p>Yes. He investigates slow queries, traces them back to the Entity Framework Core or LINQ code that generates them, and improves indexes and data access patterns.</p>
+          <p>He demonstrated an AI-assisted version of this workflow at AWS Summit Jakarta 2026: <a href="/talks/demo-aws-summit-jkt-2026/">Kiro for .NET: MS SQL Server Optimization in Hours, Not Days</a>.</p>
+        id: >-
+          <p>Bisa. Biasanya dimulai dengan mencari kode Entity Framework Core atau LINQ yang menghasilkan query lambat itu, lalu memperbaiki index atau cara aplikasi mengambil datanya.</p>
+          <p>Contoh prosesnya dengan bantuan AI pernah didemokan di AWS Summit Jakarta 2026: <a href="/talks/demo-aws-summit-jkt-2026/">Kiro for .NET: MS SQL Server Optimization in Hours, Not Days</a>.</p>
+
+- group: { en: "n8n & automation", id: "n8n & otomasi" }
+  items:
+    - q:
+        en: "Does Ifan offer n8n workflow automation services in Medan, Indonesia?"
+        id: "Apakah Ifan menerima jasa otomasi workflow dengan n8n di Medan?"
+      a:
+        en: >-
+          <p>Yes. Ifan uses n8n to connect applications and remove repetitive work, through API integrations, scheduled jobs, notifications, and AI steps where they help. Businesses in Medan and remote teams can contact him to discuss a workflow.</p>
+          <p>He shared how SimpliDOTS adopted n8n across its internal teams in <a href="/talks/automate-the-boring-stuff/">Automate the Boring Stuff</a>, and taught an <a href="https://github.com/ifanzalukhu97/usu-workshop-genai-n8n-gemini" target="_blank" rel="noopener">n8n and Gemini AI workshop</a> at Universitas Sumatera Utara.</p>
+        id: >-
+          <p>Ya. n8n bisa dipakai untuk menghubungkan aplikasi dan mengurangi pekerjaan repetitif, misalnya lewat integrasi API, scheduler, dan notifikasi. AI ditambahkan kalau memang perlu. Silakan hubungi Ifan untuk ngobrol dulu soal kebutuhannya, baik di Medan maupun remote.</p>
+          <p>Pengalaman memakai n8n di tim internal SimpliDOTS dibagikan di talk <a href="/talks/automate-the-boring-stuff/">Automate the Boring Stuff</a>. Ada juga materi <a href="https://github.com/ifanzalukhu97/usu-workshop-genai-n8n-gemini" target="_blank" rel="noopener">workshop n8n dan Gemini AI</a> dari Universitas Sumatera Utara yang bisa dipelajari.</p>
+    - q:
+        en: "What business processes can be automated with n8n?"
+        id: "Proses bisnis apa saja yang bisa diotomasi dengan n8n?"
+      a:
+        en: >-
+          <p>Work that is repetitive and predictable is the best place to start:</p>
+          <ul><li>Reminders and follow-ups, such as renewals that are almost due</li><li>Copying data between applications, spreadsheets, and databases</li><li>Processing form submissions and forwarding them to the right team</li><li>Recurring reports and email or chat notifications</li><li>Summarizing feedback or categorizing customer questions with AI</li></ul>
+          <p>High-risk decisions, such as approving a large refund, should stay with a person.</p>
+        id: >-
+          <p>Paling cocok mulai dari pekerjaan yang repetitif dan polanya jelas, misalnya:</p>
+          <ul><li>Reminder dan follow-up, seperti langganan yang hampir jatuh tempo</li><li>Memindahkan data antar aplikasi, spreadsheet, dan database</li><li>Meneruskan isian form ke tim yang perlu menindaklanjuti</li><li>Laporan rutin serta notifikasi email atau chat</li><li>Merangkum feedback atau mengelompokkan pertanyaan customer dengan AI</li></ul>
+          <p>Untuk keputusan yang berisiko, seperti menyetujui refund besar, sebaiknya tetap dicek orang.</p>
+
+- group: { en: "Generative AI", id: "Generative AI" }
+  items:
+    - q:
+        en: "Can Ifan help build generative AI features or AI agents?"
+        id: "Bisa bantu membuat fitur generative AI atau AI agent?"
+      a:
+        en: >-
+          <p>Yes. His work covers LLM integration, AI steps inside business workflows, and agents on Amazon Bedrock. For his Future AWS Agent Engineer Nanodegree capstone he built a multi-agent system with orchestration, retrieval (RAG), and guardrails.</p>
+          <p>He also speaks about keeping agents safe: <a href="/talks/bedrock-guardrails-prompt-injection/">Stopping Prompt Injection with Amazon Bedrock Guardrails</a>.</p>
+        id: >-
+          <p>Bisa, mulai dari integrasi LLM ke aplikasi, menambahkan AI ke workflow, sampai membuat agent di Amazon Bedrock. Salah satu contohnya adalah project akhir Nanodegree Future AWS Agent Engineer: sistem multi-agent dengan RAG dan guardrails.</p>
+          <p>Soal keamanan agent, ada talk <a href="/talks/bedrock-guardrails-prompt-injection/">Stopping Prompt Injection with Amazon Bedrock Guardrails</a>.</p>
+    - q:
+        en: "Does Ifan work with Kiro and spec-driven development?"
+        id: "Apakah Ifan memakai Kiro dan spec-driven development?"
+      a:
+        en: >-
+          <p>Yes. Ifan uses Kiro and Kiro Crew for AI-assisted engineering, including spec-driven development, code review, and multi-agent workflows. His talk <a href="/talks/spec-driven-development-kiro/">Why AI Needs Specs, Not Better Prompts</a> explains the approach.</p>
+        id: >-
+          <p>Ya. Kiro dan Kiro Crew dipakai untuk spec-driven development, code review, dan mencoba workflow multi-agent. Penjelasannya ada di talk <a href="/talks/spec-driven-development-kiro/">Why AI Needs Specs, Not Better Prompts</a>.</p>
+
+- group: { en: "Community & collaboration", id: "Komunitas & kolaborasi" }
+  items:
+    - q:
+        en: "Which technology communities in Medan is Ifan part of?"
+        id: "Ifan aktif di komunitas teknologi apa saja di Medan?"
+      a:
+        en: >-
+          <ul><li><a href="https://www.meetup.com/aws-user-group-medan/" target="_blank" rel="noopener">AWS User Group Medan</a>: Organizer</li><li><a href="https://gdg.community.dev/gdg-medan/" target="_blank" rel="noopener">Google Developer Group (GDG) Medan</a>: Core Team</li><li><a href="https://builder.aws.com/community/@ifanzalukhu97" target="_blank" rel="noopener">AWS Community Builder</a>: AI Engineering</li></ul>
+        id: >-
+          <ul><li><a href="https://www.meetup.com/aws-user-group-medan/" target="_blank" rel="noopener">AWS User Group Medan</a>: Organizer</li><li><a href="https://gdg.community.dev/gdg-medan/" target="_blank" rel="noopener">Google Developer Group (GDG) Medan</a>: Core Team</li><li><a href="https://builder.aws.com/community/@ifanzalukhu97" target="_blank" rel="noopener">AWS Community Builder</a>: AI Engineering</li></ul>
+    - q:
+        en: "Can I invite Ifan to speak or run a workshop?"
+        id: "Bisa mengundang Ifan untuk sharing atau mengisi workshop?"
+      a:
+        en: >-
+          <p>Yes. He speaks at conferences, meetups, and campuses, in person in Medan or online, on .NET, AWS, automation, and practical AI. Past sessions and slides are on the <a href="/talks/">talks page</a>.</p>
+        id: >-
+          <p>Bisa, untuk meetup, kampus, atau konferensi, langsung di Medan maupun online. Topiknya seputar .NET, AWS, otomasi, dan AI. Sesi sebelumnya beserta slide-nya ada di <a href="/talks/">halaman talks</a>.</p>
+    - q:
+        en: "How can I start working with Ifan?"
+        id: "Kalau mau kerja sama, mulai dari mana?"
+      a:
+        en: >-
+          <p>Send an <a href="mailto:ivan.zalukhu97@gmail.com">email</a> or a <a href="https://linkedin.com/in/ifanzalukhu97" target="_blank" rel="noopener">LinkedIn message</a> with a short description of the project, the goal, and the kind of collaboration you have in mind.</p>
+        id: >-
+          <p>Kirim <a href="mailto:ivan.zalukhu97@gmail.com">email</a> atau <a href="https://linkedin.com/in/ifanzalukhu97" target="_blank" rel="noopener">pesan LinkedIn</a> saja. Ceritakan singkat soal project-nya, tujuannya, dan bantuan seperti apa yang dibutuhkan.</p>

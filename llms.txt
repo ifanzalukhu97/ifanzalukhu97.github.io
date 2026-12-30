@@ -1,20 +1,32 @@
+---
+layout: null
+permalink: /llms.txt
+---
 # Ifan Jaya Suswanto Zalukhu
 
-> Senior C# .NET Backend Engineer, Principal Engineer at SimpliDOTS, and AWS Community Builder (AI Engineering). Based in Indonesia, working fully remote for ~6 years.
+> Principal Engineer at SimpliDOTS based in Medan, Indonesia (UTC+7). Works on C#/.NET backends, n8n workflow automation, generative AI, and cloud/DevOps on AWS and Azure. AWS Community Builder (AI Engineering), organizer of AWS User Group Medan, and core team member of GDG Medan. Fully remote since 2020.
 
 Ifan designs and ships scalable backend systems — high-performance APIs, microservices architectures across SaaS and supply chain domains. As Principal Engineer he owns architecture, technical direction, and major technical decisions while staying hands-on in the code, and actively contributes to the developer community through speaking engagements, workshops, and open-source.
 
-Key areas of expertise: C# / .NET Core, AWS (ECS, Lambda, SQS), Azure, AI/LLM integration, n8n workflow automation, Docker, and technical leadership (architecture, technical standards, engineering productivity).
+Key areas of expertise: C# / .NET Core, AWS (ECS, Lambda, SQS), Azure, generative AI and LLM integration, AI agents on Amazon Bedrock, n8n workflow automation, SQL Server optimization, Docker, and technical leadership (architecture, technical standards, engineering productivity).
 
 ## Links
 
-- [Personal website](https://www.ifanzalukhu97.com): Landing page with portfolio, certifications, tech stack, and community involvement
+- [Personal website](https://www.ifanzalukhu97.com): Landing page with portfolio, certifications, tech stack, FAQ, and community involvement
+- [Versi Bahasa Indonesia](https://www.ifanzalukhu97.com/id/): Profil, keahlian, dan FAQ dalam Bahasa Indonesia
 - [LinkedIn](https://linkedin.com/in/ifanzalukhu97): Professional profile and connections
 - [GitHub](https://github.com/ifanzalukhu97): Open-source projects and code
 - [Dev.to articles](https://dev.to/ifanzalukhu97): Technical blog posts on .NET, AI, and cloud
 - [Medium](https://medium.com/@ifanzalukhu97): Additional technical writing
 - [AWS Community Builder profile](https://builder.aws.com/community/@ifanzalukhu97): AWS articles and badges
 
+## FAQ
+{% capture nl %}
+{% endcapture %}{% capture bullet %}{{ nl }}- {% endcapture %}{% for g in site.data.faq %}{% for f in g.items %}
+### {{ f.q.en }}
+
+{{ f.a.en | replace: "</p> <p>", nl | replace: "</p> <ul>", nl | replace: "</ul> <p>", nl | replace: "<li>", bullet | strip_html | strip }}
+{% endfor %}{% endfor %}
 ## Talks
 
 Each talk has a detail page at `/talks/<slug>/` (topic, event, venue, date, event page and coverage links, documentation) with a link to its slide deck. Full list: https://www.ifanzalukhu97.com/talks/

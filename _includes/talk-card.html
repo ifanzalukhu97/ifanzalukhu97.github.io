@@ -7,7 +7,7 @@
     <div class="slide-thumb slide-thumb-text"><span>{{ t.event }}</span></div>
     {% endif %}
     <div class="slide-body">
-      <div class="mono-meta">{{ t.date | date: "%-d %b %Y" }} &middot; {{ t.event }}</div>
+      <div class="mono-meta">{% assign card_date = t.date | date: "%-d %b %Y" %}{% if page.lang == "id" %}{% assign card_date = card_date | replace: "May", "Mei" | replace: "Aug", "Agu" | replace: "Oct", "Okt" | replace: "Dec", "Des" %}{% endif %}{{ card_date }} &middot; {{ t.event }}</div>
       <div class="slide-title">{{ t.title }}</div>
     </div>
   </a>

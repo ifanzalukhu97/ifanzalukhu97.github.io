@@ -26,7 +26,7 @@ inclusion: always
 - **Vanilla JavaScript** — Untuk fetch articles dari Dev.to API dan interaktivitas slides
 - **CSS Custom Properties** — Design system via `:root` variables
 - **Responsive design** — Media queries, no CSS framework (no Bootstrap/Tailwind)
-- **Dark theme** — Default, dengan color scheme: `#0d1117` background, `#aaff00` accent
+- **Dark theme** — Default (light theme via toggle, disimpan di `localStorage["site-theme"]`), dengan color scheme: `#0d1117` background, `#aaff00` accent
 
 ## Design System (CSS Variables)
 
@@ -75,6 +75,7 @@ inclusion: always
 
 - Open Graph meta tags
 - Twitter Card meta tags
-- JSON-LD Person schema
+- JSON-LD Person, ProfilePage, FAQPage, Event
+- hreflang EN (`/`) dan ID (`/id/`)
 - Canonical URL
 - Meta description & keywords

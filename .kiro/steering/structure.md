@@ -21,7 +21,10 @@ ifanzalukhu97.github.io/
 ├── images/talks/            # Thumbnail slide pertama: <slug>.webp (960×540)
 ├── images/                  # Static images (speaker photos, QR codes)
 │   └── .gitkeep
-├── index.html               # Main landing page (uses default layout)
+├── index.html               # / (English) — front matter SEO + include home.html
+├── id/index.html            # /id/ (Bahasa Indonesia) — front matter SEO + include home.html
+├── _includes/home.html      # Isi homepage untuk kedua bahasa
+├── _data/faq.yml            # FAQ EN + ID → section FAQ, JSON-LD FAQPage, llms.txt
 ├── CNAME                    # Custom domain: www.ifanzalukhu97.com
 ├── Gemfile                  # Ruby dependencies (jekyll, webrick)
 ├── Gemfile.lock             # Locked dependency versions
@@ -41,7 +44,7 @@ ifanzalukhu97.github.io/
 
 | File | Role |
 |------|------|
-| `index.html` | Satu-satunya page — semua content ada di sini |
+| `_includes/home.html` | Semua content homepage, dua bahasa berdampingan: `{% if id %}Indonesia{% else %}English{% endif %}` |
 | `_layouts/default.html` | Layout wrapper: `<head>` (CSS, meta, structured data), `<main>{{ content }}</main>`, `<footer>`, `<script>` |
 
 ### Talks Collection
@@ -82,14 +85,14 @@ ifanzalukhu97.github.io/
 |------|-----------|---------|
 | Slide files | `kebab-case.html` | `from-problem-to-product.html` |
 | Slide metadata | `kebab-case.md` | `from-problem-to-product.md` |
-| Images | Descriptive, spaces OK | `GDG-Sharing-2.jpg` |
+| Images | Descriptive, spaces OK | `GDG-Sharing-2.webp` |
 | CSS classes | `kebab-case` | `.cert-card`, `.slide-item` |
 | CSS variables | `--kebab-case` | `--bg-primary`, `--accent` |
 | Sections | Semantic class names | `.hero`, `.about`, `.certifications` |
 
 ## Architecture Decisions
 
-1. **Landing page + talk pages** — Semua content utama di `index.html`; halaman tambahan hanya `/talks/` dan `/talks/<slug>/` dari collection `_talks`. Nav link pakai `/#section` supaya jalan dari halaman manapun.
+1. **Landing page + talk pages** — Semua content utama di `_includes/home.html` (dirender di `/` dan `/id/`); halaman tambahan hanya `/talks/` dan `/talks/<slug>/` dari collection `_talks`. Nav link pakai `/#section` supaya jalan dari halaman manapun.
 2. **Inline everything** — CSS dan JS langsung di layout file. Zero external requests untuk styling/scripts.
 3. **No build pipeline** — Hanya Jekyll. No preprocessors, no bundlers.
 4. **Slides are independent** — Setiap slide deck adalah standalone HTML. Tidak share CSS/JS dengan main site.
@@ -106,7 +109,7 @@ ifanzalukhu97.github.io/
 4. Otomatis muncul di homepage (4 terbaru), `/talks/`, sitemap, WebMCP `list_talks`. Update juga section Talks di `llms.txt`.
 
 ### New Certification Card
-Add di `index.html` dalam `<section class="certifications">`:
+Add di `_includes/home.html` dalam `<section class="certifications">`:
 ```html
 <div class="cert-card">
   <div class="cert-icon">🎖️</div>
@@ -116,14 +119,19 @@ Add di `index.html` dalam `<section class="certifications">`:
 ```
 
 ### New Connect Link
-Add di `index.html` dalam `<section class="connect">`:
+Add di `_includes/home.html` dalam `<section class="connect">`:
 ```html
 <a class="connect-link" href="URL" target="_blank" rel="noopener">EMOJI platform.com/username</a>
 ```
 
+### Teks / FAQ Baru
+- Setiap teks baru di homepage wajib ada versi EN dan ID.
+- FAQ: edit `_data/faq.yml` saja. Halaman, schema, dan `llms.txt` ikut ter-update.
+- Warna: pakai CSS variables (tema terang di `:root[data-theme="light"]`). `--accent` untuk teks/border, `--accent-fill` + `--on-accent` untuk tombol.
+
 ## Things to Preserve
 
-- HTML structure dan class names di `index.html` — agent `update-badges-certs` depends on them
+- HTML structure dan class names di `_includes/home.html` — agent `update-badges-certs` depends on them
 - Section order di landing page
 - CSS variable names (design system)
 - Dev.to API fetch logic di layout script

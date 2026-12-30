@@ -1,0 +1,372 @@
+{% comment %} Isi homepage untuk / (en) dan /id/ (id). Teks dua bahasa ditulis berdampingan: {% raw %}{% if id %}Indonesia{% else %}English{% endif %}{% endraw %}. {% endcomment %}
+{% assign lang = page.lang | default: "en" %}{% if lang == "id" %}{% assign id = true %}{% else %}{% assign id = false %}{% endif %}
+<!-- Hero -->
+<section class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Principal Engineer &middot; .NET Backend &middot; AWS Community Builder</p>
+      <h1>Ifan Jaya<br>Suswanto Zalukhu</h1>
+      <p class="hero-hook">{% if id %}Membangun sistem yang andal. Mengurangi kerja yang berulang.{% else %}Building reliable systems. Automating what's next.{% endif %}</p>
+      <p class="tagline">{% if id %}Membangun backend .NET dan workflow praktis dengan n8n dan generative AI, supaya pekerjaan repetitif berkurang dan tim bisa fokus ke hal yang lebih penting.{% else %}I build scalable .NET backends and practical workflows with n8n and generative AI that help teams eliminate repetitive work and focus on what matters.{% endif %}</p>
+      <div class="cta-group">
+        <a class="btn-primary" href="mailto:ivan.zalukhu97@gmail.com">{% if id %}Hubungi via Email{% else %}Let's Talk{% endif %}</a>
+        <a class="btn-secondary" href="https://linkedin.com/in/ifanzalukhu97" target="_blank" rel="noopener">{% if id %}Connect di LinkedIn{% else %}Connect on LinkedIn{% endif %}</a>
+      </div>
+      {% assign yrs = 'now' | date: "%Y" | minus: 2020 %}
+      {% assign remote_yrs = 'now' | date: "%Y" | minus: 2020 %}
+      <dl class="stats">
+        <div><dt>{{ yrs }}+</dt><dd>{% if id %}Tahun C# / .NET{% else %}Years C# / .NET{% endif %}</dd></div>
+        <div><dt>{{ remote_yrs }}</dt><dd>{% if id %}Tahun full remote{% else %}Years fully remote{% endif %}</dd></div>
+        <div><dt>AWS</dt><dd>Community Builder</dd></div>
+        <div><dt>AWS UG</dt><dd>Organizer, Medan</dd></div>
+        <div><dt>GDG</dt><dd>Core Team, Medan</dd></div>
+      </dl>
+    </div>
+    <div>
+      <img class="portrait"
+           src="/images/portrait.webp"
+           alt="{% if id %}Ifan Jaya Suswanto Zalukhu, Principal Engineer .NET di Medan, Indonesia{% else %}Ifan Jaya Suswanto Zalukhu, .NET Principal Engineer in Medan, Indonesia{% endif %}"
+           width="420" height="560" fetchpriority="high">
+      <p class="portrait-note">Medan, Indonesia — UTC+7<br>{% if id %}Terbuka untuk kerja remote async-first{% else %}Available for async-first remote work{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="band" id="about">
+  <div class="wrap split">
+    <h2 class="section-label">01 — {% if id %}Tentang{% else %}About{% endif %}</h2>
+    <div>
+      <p class="lede">{% if id %}Sehari-hari di backend .NET, sambil terus belajar AI dan otomasi.{% else %}A hands-on technical leader who creates leverage through architecture, not headcount.{% endif %}</p>
+      <div class="about-cols">
+        <p>{% if id %}Lebih dari 6 tahun bekerja dengan C# dan .NET, mulai dari API sampai microservices untuk produk SaaS dan supply chain. Saat ini menjadi Principal Engineer di SimpliDOTS: ikut merancang sistem, menentukan arah teknis bersama tim, dan tetap menulis kode.{% else %}With 6+ years in C# and .NET, I design and ship scalable backend systems — from high-performance APIs to complex microservices architectures across SaaS and supply chain domains. As Principal Engineer at SimpliDOTS, I own architecture, technical direction, and the hard technical decisions — while staying deep in the code.{% endif %}</p>
+        <p>{% if id %}Sudah sekitar enam tahun bekerja remote bersama tim yang juga remote. Belakangan ini banyak mencoba AI dan otomasi untuk mengurangi pekerjaan yang repetitif, supaya tim punya lebih banyak waktu untuk hal yang memang perlu dipikirkan.{% else %}I've been fully remote for roughly six years, thriving in async-first distributed teams. Lately I'm focused on applying AI and workflow automation to eliminate repetitive engineering work — so teams spend their attention on problems that actually need judgement.{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What I Do -->
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 44px;">
+      <h2 class="section-label">02 — {% if id %}Bidang yang Dikerjakan{% else %}What I Do{% endif %}</h2>
+      <p class="section-intro">{% if id %}Empat bidang yang paling sering dikerjakan, dari Medan maupun secara remote.{% else %}Four areas where I do my best work, from Medan with teams across Indonesia and remotely.{% endif %}</p>
+    </div>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-index"><span>01</span><i></i></div>
+        <h3>{% if id %}Backend .NET{% else %}.NET Backend Systems{% endif %}</h3>
+        <p>{% if id %}API, microservices, dan integrasi antar sistem dengan .NET Core, dibuat supaya stabil dan mudah di-maintenance.{% else %}Scalable microservices, high-performance APIs, and complex integrations with .NET Core — built for reliability and maintainability, not for the demo.{% endif %}</p>
+        <div class="card-tech">.NET Core &middot; ASP.NET &middot; EF Core &middot; SQL Server</div>
+      </article>
+      <article class="card">
+        <div class="card-index"><span>02</span><i></i></div>
+        <h3>{% if id %}Generative AI &amp; Otomasi n8n{% else %}Generative AI &amp; n8n Automation{% endif %}</h3>
+        <p>{% if id %}Integrasi LLM, workflow n8n, dan AI-assisted development untuk pekerjaan developer sehari-hari.{% else %}LLM integration, n8n workflow automation, and AI-assisted developer tooling that removes repetitive work from the delivery path.{% endif %}</p>
+        <div class="card-tech">LLM / GPT &middot; n8n &middot; Copilot &middot; Kiro</div>
+      </article>
+      <article class="card">
+        <div class="card-index"><span>03</span><i></i></div>
+        <h3>Cloud &amp; DevOps</h3>
+        <p>{% if id %}Menjalankan aplikasi di AWS dan Azure, deployment dengan container, dan CI/CD, disesuaikan dengan traffic dan budget.{% else %}Running applications on AWS and Azure, with containerized deployments, CI/CD, and event-driven services sized to real traffic and budgets.{% endif %}</p>
+        <div class="card-tech">ECS &middot; Lambda &middot; SQS &middot; App Service &middot; Docker &middot; CI/CD</div>
+      </article>
+      <article class="card">
+        <div class="card-index"><span>04</span><i></i></div>
+        <h3>{% if id %}Technical Leadership{% else %}Technical Leadership{% endif %}</h3>
+        <p>{% if id %}Ikut menentukan arah teknis dan standar engineering, review, serta berbagi dan belajar bareng tim.{% else %}Architecture direction, technical standards, and the hard technical decisions. Creating leverage by raising the bar for the whole team rather than directing from outside it.{% endif %}</p>
+        <div class="card-tech">{% if id %}Desain sistem &middot; Standar &middot; Review &middot; Mentoring{% else %}Architecture &middot; Standards &middot; Technical risk &middot; Mentoring{% endif %}</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Talks & Slides -->
+<section class="band alt" id="talks">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 40px;">
+      <h2 class="section-label">03 — Talks &amp; Slides</h2>
+      <p class="section-intro">{% if id %}Talk dan workshop di konferensi, meetup, dan kampus, lengkap dengan slide, halaman event, dan dokumentasinya.{% else %}Talks and workshops at conferences, meetups, and campuses — each with its slides, event page, and coverage.{% endif %}</p>
+    </div>
+    {% assign latest_talks = site.talks | sort: "date" | reverse %}
+    <div class="slides-grid">
+      {% for t in latest_talks limit:4 %}{% include talk-card.html talk=t %}{% endfor %}
+    </div>
+    <div class="read-more-links slides-more"><a href="/talks/">{% if id %}Lihat semua {{ site.talks.size }} talk →{% else %}All {{ site.talks.size }} talks →{% endif %}</a></div>
+  </div>
+</section>
+
+<!-- Community & Volunteering -->
+<section class="band" id="community">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 40px;">
+      <h2 class="section-label">04 — {% if id %}Komunitas &amp; Volunteering{% else %}Community &amp; Volunteering{% endif %}</h2>
+      <p class="section-intro">{% if id %}Ikut membantu komunitas teknologi di Medan: AWS User Group Medan, GDG Medan, dan Build with AI.{% else %}Organizing and volunteering across the Medan tech community — AWS User Group Medan, GDG Medan, and Build with AI.{% endif %}</p>
+    </div>
+    <div class="photo-grid">
+      <figure>
+        <a href="/images/GDG-Sharing.webp" target="_blank" rel="noopener"><img src="/images/GDG-Sharing.webp" alt="Ifan speaking at GDG DevFest Medan 2024" loading="lazy"></a>
+        <figcaption>GDG DevFest Medan 2024</figcaption>
+      </figure>
+      <figure>
+        <a href="/images/GDG-Sharing-2.webp" target="_blank" rel="noopener"><img src="/images/GDG-Sharing-2.webp" alt="Ifan presenting at GDG DevFest Medan 2024" loading="lazy"></a>
+        <figcaption>{% if id %}Sesi DevFest{% else %}DevFest — session{% endif %}</figcaption>
+      </figure>
+      <figure>
+        <a href="https://raw.githubusercontent.com/ifanzalukhu97/workshop-bwai-medan-2025/main/Docs/DSCF0326.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/ifanzalukhu97/workshop-bwai-medan-2025/main/Docs/DSCF0326.jpg" alt="Ifan leading the Build with AI Medan 2025 workshop" loading="lazy"></a>
+        <figcaption>Build with AI Medan 2025</figcaption>
+      </figure>
+      <figure>
+        <a href="https://raw.githubusercontent.com/ifanzalukhu97/workshop-bwai-medan-2025/main/Docs/DSCF0263.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/ifanzalukhu97/workshop-bwai-medan-2025/main/Docs/DSCF0263.jpg" alt="Audience at the Build with AI Medan 2025 workshop" loading="lazy"></a>
+        <figcaption>{% if id %}Peserta workshop{% else %}Workshop audience{% endif %}</figcaption>
+      </figure>
+    </div>
+    <div class="roles-grid">
+      <a class="role-card" href="https://builder.aws.com/community/@ifanzalukhu97?tab=badges" target="_blank" rel="noopener"><span class="mono-meta">AI Engineering</span><h3>AWS Community Builder&nbsp;↗</h3></a>
+      <a class="role-card" href="https://www.meetup.com/aws-user-group-medan/" target="_blank" rel="noopener"><span class="mono-meta">Organizer</span><h3>AWS User Group Medan&nbsp;↗</h3></a>
+      <a class="role-card" href="https://gdg.community.dev/gdg-medan/" target="_blank" rel="noopener"><span class="mono-meta">Core Team</span><h3>Google Developer Group Medan&nbsp;↗</h3></a>
+    </div>
+    <div class="badges">
+      <a class="badge badge-link" href="https://gdg.community.dev/events/details/google-gdg-medan-presents-google-cloud-roadshows-x-build-with-ai-medan-2025/" target="_blank" rel="noopener">GDG DevFest Speaker</a>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Articles -->
+<section class="band alt" id="writing">
+  <div class="wrap split">
+    <h2 class="section-label">05 — {% if id %}Artikel Terbaru{% else %}Recent Articles{% endif %}</h2>
+    <div>
+      <div id="articles-grid" class="articles-grid">
+        <div class="articles-fallback">{% if id %}Memuat artikel terbaru dari{% else %}Loading latest articles from{% endif %} <a href="https://dev.to/ifanzalukhu97" target="_blank" rel="noopener">dev.to/ifanzalukhu97</a>…</div>
+      </div>
+      <div class="read-more-links">
+        <a href="https://dev.to/ifanzalukhu97" target="_blank" rel="noopener">Dev.to →</a>
+        <a href="https://medium.com/@ifanzalukhu97" target="_blank" rel="noopener">Medium →</a>
+        <a href="https://builder.aws.com/community/@ifanzalukhu97?tab=articles" target="_blank" rel="noopener">AWS Builder Center →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="band" id="stack">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 36px;">
+      <h2 class="section-label">06 — Tech Stack</h2>
+      <p class="section-intro">{% if id %}Tools yang dipakai sehari-hari di production.{% else %}Tools I use in production, grouped by where they sit in the system.{% endif %}</p>
+    </div>
+
+    <div class="tech-category split">
+      <h3>Backend / .NET</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">C#</span>
+        <span class="tech-pill">.NET Core 3.1–9</span>
+        <span class="tech-pill">.NET Framework 4.6</span>
+        <span class="tech-pill">ASP.NET Core</span>
+        <span class="tech-pill">Web API</span>
+        <span class="tech-pill">MVC</span>
+        <span class="tech-pill">Entity Framework Core</span>
+        <span class="tech-pill">LINQ</span>
+        <span class="tech-pill">REST API</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>Database</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">MS SQL Server</span>
+        <span class="tech-pill">Azure SQL</span>
+        <span class="tech-pill">T-SQL</span>
+        <span class="tech-pill">Stored Procedures</span>
+        <span class="tech-pill">Query Optimization</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>Cloud — AWS</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">ECS</span>
+        <span class="tech-pill">Lambda</span>
+        <span class="tech-pill">SQS</span>
+        <span class="tech-pill">CloudWatch</span>
+        <span class="tech-pill">S3</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>Cloud — Azure</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">App Service</span>
+        <span class="tech-pill">WebJobs</span>
+        <span class="tech-pill">Blob Storage</span>
+        <span class="tech-pill">Azure DevOps</span>
+        <span class="tech-pill">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>DevOps &amp; Infrastructure</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">Docker</span>
+        <span class="tech-pill">CI/CD Pipelines</span>
+        <span class="tech-pill">Containerized Deployments</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>Messaging &amp; Integration</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">RabbitMQ</span>
+        <span class="tech-pill">Amazon SQS</span>
+        <span class="tech-pill">REST API Integration</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>Testing</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">xUnit</span>
+        <span class="tech-pill">Integration Tests</span>
+        <span class="tech-pill">Cypress (E2E)</span>
+      </div>
+    </div>
+
+    <div class="tech-category split">
+      <h3>{% if id %}AI &amp; Otomasi{% else %}AI &amp; Automation{% endif %}</h3>
+      <div class="tech-pills">
+        <span class="tech-pill">LLM / GPT</span>
+        <span class="tech-pill">GitHub Copilot</span>
+        <span class="tech-pill">n8n Workflows</span>
+        <span class="tech-pill">Kiro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications & Badges -->
+<section class="band alt" id="credentials">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 40px;">
+      <h2 class="section-label">07 — {% if id %}Sertifikasi &amp; Badge{% else %}Certifications &amp; Badges{% endif %}</h2>
+      <p class="section-intro">{% if id %}Sertifikasi dan profil belajar, semuanya bisa dicek lewat link masing-masing.{% else %}Verified credentials and continuous-learning profiles, all independently checkable.{% endif %}</p>
+    </div>
+    <div class="creds-grid">
+      <div>
+        <div class="cert-row">
+          <div><h3><a href="https://www.credly.com/badges/09a13088-193b-4785-a8a3-508f51d00068" target="_blank" rel="noopener">AWS Certified Solutions Architect – Associate ↗</a></h3><p>AWS Certified &middot; {% if id %}berlaku sampai{% else %}valid until{% endif %} Nov 2029</p></div>
+          <span class="mono-meta">Nov 2026</span>
+        </div>
+        <div class="cert-row">
+          <div><h3><a href="https://www.credly.com/badges/2a6d5493-66a5-4eca-a971-75ec662a01ea" target="_blank" rel="noopener">AWS Certified AI Practitioner ↗</a></h3><p>AWS Certified &middot; {% if id %}berlaku sampai{% else %}valid until{% endif %} Nov 2029</p></div>
+          <span class="mono-meta">Nov 2026</span>
+        </div>
+        <div class="cert-row">
+          <div><h3><a href="https://www.udacity.com/certificate/e/b540b14a-900d-11f1-b473-97c4a04d3f51" target="_blank" rel="noopener">Future AWS Agent Engineer Nanodegree ↗</a></h3><p>Udacity &times; AWS scholarship &middot; multi-agent capstone on Amazon Bedrock &middot; <a class="cert-sub" href="https://www.linkedin.com/posts/ifanzalukhu97_just-wrapped-up-the-future-aws-agent-engineer-share-7522475423537057792-I8kS" target="_blank" rel="noopener">LinkedIn post ↗</a></p></div>
+          <span class="mono-meta">{% if id %}Okt{% else %}Oct{% endif %} 2026</span>
+        </div>
+        <div class="cert-row">
+          <div><h3>Azure AI Engineer Associate</h3><p>Microsoft Certified</p></div>
+          <span class="mono-meta">{% if id %}Sertifikasi{% else %}Certification{% endif %}</span>
+        </div>
+        <div class="cert-row">
+          <div><h3>Azure AI Fundamentals</h3><p>Microsoft Certified</p></div>
+          <span class="mono-meta">{% if id %}Sertifikasi{% else %}Certification{% endif %}</span>
+        </div>
+        <div class="cert-row">
+          <div><h3>Foundation of Generative AI</h3><p>Professional Certification</p></div>
+          <span class="mono-meta">{% if id %}Sertifikasi{% else %}Certification{% endif %}</span>
+        </div>
+        <div class="cert-row">
+          <div><h3>AWS SimuLearn — AI Practitioner</h3><p>AWS Training Badge &middot; {% if id %}menyelesaikan 10 solusi SimuLearn{% else %}10 SimuLearn solutions built{% endif %}</p></div>
+          <span class="mono-meta">{% if id %}Okt{% else %}Oct{% endif %} 2025</span>
+        </div>
+        <div class="cert-row">
+          <div><h3>AWS Community Builder</h3><p>AI Engineering cohort</p></div>
+          <span class="mono-meta">{% if id %}Aktif{% else %}Active{% endif %}</span>
+        </div>
+        <div class="cert-links">
+          <a href="https://www.credly.com/users/ifanzalukhu97" target="_blank" rel="noopener">Credly →</a>
+          <span class="sep">&middot;</span>
+          <a href="https://skillsprofile.skillbuilder.aws/user/ifanzalukhu97/certification-badges" target="_blank" rel="noopener">AWS Skill Builder →</a>
+          <span class="sep">&middot;</span>
+          <a href="https://www.skills.google/public_profiles/ed12b36a-c4cb-466b-bfb8-83f5fd0b74d1" target="_blank" rel="noopener">Google Skills →</a>
+          <span class="sep">&middot;</span>
+          <a href="https://learn.microsoft.com/en-us/users/ifanzalukhu97" target="_blank" rel="noopener">Microsoft Learn →</a>
+        </div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div><h3>Google Cloud Skills Boost</h3><p>Diamond League &middot; 47 badges</p></div>
+          <span class="figure">26,604</span>
+        </div>
+        <div class="stat-card">
+          <div><h3>Microsoft Learn</h3><p>Level 12 &middot; 184 badges &middot; 33 trophies</p></div>
+          <span class="figure">280,875</span>
+        </div>
+        <div class="stat-card">
+          <div><h3>Credly Verified Badges</h3><p>23 Google Cloud &middot; 3 AWS</p></div>
+          <span class="figure">26</span>
+        </div>
+        <a class="devcard-block" href="https://daily.dev/ifanzalukhu97" target="_blank" rel="noopener">
+          <div class="mono-meta">Developer card</div>
+          <img class="devcard-img" src="https://api.daily.dev/devcards/v2/NfqzIu4ln.png?type=wide&r=fze" width="652" height="250" alt="Ifan Jaya Suswanto Zalukhu's daily.dev developer card" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ: konten di _data/faq.yml -->
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="split align-end" style="margin-bottom: 36px;">
+      <h2 class="section-label">08 — FAQ</h2>
+      <p class="section-intro">{% if id %}Pertanyaan yang sering muncul soal .NET, otomasi n8n, generative AI, dan kerja sama.{% else %}Short answers about .NET, n8n automation, generative AI, and working with me.{% endif %}</p>
+    </div>
+    {% for g in site.data.faq %}
+    <div class="faq-group split">
+      <h3>{{ g.group[lang] }}</h3>
+      <div>
+        {% for f in g.items %}
+        <details{% if forloop.first and forloop.parentloop.first %} open{% endif %}>
+          <summary>{{ f.q[lang] }}</summary>
+          <div class="faq-answer">{{ f.a[lang] }}</div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Connect -->
+<section class="band alt" id="connect">
+  <div class="wrap" style="padding-top: 8px;">
+    <div class="connect-grid">
+      <div>
+        <h2 class="section-label" style="margin-bottom: 22px;">09 — {% if id %}Kontak{% else %}Connect{% endif %}</h2>
+        <p class="connect-headline">{% if id %}Punya project atau ide? Yuk, ngobrol dulu.{% else %}Let's build something that holds up in production.{% endif %}</p>
+        <p class="connect-copy">{% if id %}Terbuka untuk pekerjaan backend .NET dan cloud, project otomasi n8n dan generative AI, konsultasi, serta undangan sharing.{% else %}Open to backend and cloud engineering roles, consulting on .NET, cloud, and DevOps, n8n and generative AI projects, and speaking invitations.{% endif %}</p>
+        <a class="btn-primary" href="mailto:ivan.zalukhu97@gmail.com">ivan.zalukhu97@gmail.com</a>
+      </div>
+      <div class="connect-links">
+        <a class="connect-link" href="https://linkedin.com/in/ifanzalukhu97" target="_blank" rel="noopener"><span>linkedin.com/in/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://github.com/ifanzalukhu97" target="_blank" rel="noopener"><span>github.com/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://dev.to/ifanzalukhu97" target="_blank" rel="noopener"><span>dev.to/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://medium.com/@ifanzalukhu97" target="_blank" rel="noopener"><span>medium.com/@ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://builder.aws.com/community/@ifanzalukhu97" target="_blank" rel="noopener"><span>builder.aws.com/@ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://www.credly.com/users/ifanzalukhu97" target="_blank" rel="noopener"><span>credly.com/users/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://www.hackerrank.com/ifanzalukhu97" target="_blank" rel="noopener"><span>hackerrank.com/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://g.dev/Ifanzalukhu97" target="_blank" rel="noopener"><span>g.dev/Ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://learn.microsoft.com/en-us/users/ifanzalukhu97" target="_blank" rel="noopener"><span>learn.microsoft.com/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://daily.dev/ifanzalukhu97" target="_blank" rel="noopener"><span>daily.dev/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://www.skills.google/public_profiles/ed12b36a-c4cb-466b-bfb8-83f5fd0b74d1" target="_blank" rel="noopener"><span>skills.google/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://skillsprofile.skillbuilder.aws/user/ifanzalukhu97/certification-badges" target="_blank" rel="noopener"><span>skillbuilder.aws/ifanzalukhu97</span><span class="arrow">↗</span></a>
+        <a class="connect-link" href="https://www.dicoding.com/users/ifanzalukhu97/academies" target="_blank" rel="noopener"><span>dicoding.com/users/ifanzalukhu97</span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>

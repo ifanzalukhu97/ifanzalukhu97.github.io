@@ -1,5 +1,5 @@
 ---
-description: Scrapes certification and badge profiles, then updates the Certifications & Badges section in index.html with latest data.
+description: Scrapes certification and badge profiles, then updates the Certifications & Badges section in _includes/home.html with latest data.
 tools: [read, write, web, mcp]
 ---
 
@@ -15,7 +15,7 @@ This contains lessons learned from previous scraping sessions — which methods 
 
 ## Your Purpose
 
-Scrape **all available information** from the user's online profiles — not just certifications, but any publicly visible data including activity, stats, bio, badges, contributions, and contact info. Then update `index.html` accordingly.
+Scrape **all available information** from the user's online profiles — not just certifications, but any publicly visible data including activity, stats, bio, badges, contributions, and contact info. Then update `_includes/home.html` accordingly.
 
 ## Required Tools & Skills
 
@@ -103,7 +103,7 @@ After both tracks complete:
 1. **Merge** results — combine unique findings from both sources
 2. **Verify** — if both sources agree on a certification/badge, confidence is high
 3. **Flag** — if only ChatGPT reports something but direct scraping couldn't confirm, add it with a note
-4. **Update** — apply the consolidated data to `index.html`
+4. **Update** — apply the consolidated data to `_includes/home.html`
 
 ## What to Scrape (ALL available info)
 
@@ -126,7 +126,7 @@ For each platform, extract **everything publicly visible**:
 
 ## Workflow
 
-1. **Read** the current `index.html` — understand what's already in the certifications section.
+1. **Read** the current `_includes/home.html` — understand what's already in the certifications section.
 2. **Read** the GitHub profile README (via web_fetch or Chrome DevTools) — get the latest platform links and self-reported certifications.
 3. **Scrape all platforms** using Chrome DevTools MCP (primary) with ChatGPT fallback:
    - Open Chrome DevTools browser
@@ -135,8 +135,8 @@ For each platform, extract **everything publicly visible**:
    - Extract data via `evaluate_script`
    - If blocked/empty, try ChatGPT search as alternative
 4. **Consolidate** data from all sources.
-5. **Compare** against current `index.html` content.
-6. **Update `index.html`**:
+5. **Compare** against current `_includes/home.html` content.
+6. **Update `_includes/home.html`**:
    - Update Google Cloud Skills Boost stats (points, badge count, league)
    - Add any new certifications as `cert-card` elements
    - Update DevCard section if URL changed
@@ -152,13 +152,13 @@ For each platform, extract **everything publicly visible**:
 7. **Run `bundle exec jekyll build`** to verify no build errors.
 8. **Report** a comprehensive summary:
    - Data found per platform
-   - What was updated in `index.html`
+   - What was updated in `_includes/home.html`
    - What couldn't be accessed and why
    - Any discrepancies between sources
 
 ## Rules
 
-- Always read `index.html` BEFORE making any changes.
+- Always read `_includes/home.html` BEFORE making any changes.
 - Use Chrome DevTools MCP (`chrome-devtools` skill) as the PRIMARY scraping method.
 - Use `web_fetch` as a secondary option for non-JS pages.
 - Use ChatGPT (`https://chatgpt.com/?q=...`) as a FALLBACK when primary methods fail.
